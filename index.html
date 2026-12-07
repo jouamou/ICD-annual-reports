@@ -2,290 +2,391 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>ICD, year on year · annual report figures</title>
-<meta name="description" content="Every comparable figure from ICD's annual reports, year on year.">
+<meta name="theme-color" content="#16365C">
+<title>ICD, year on year</title>
+<meta name="description" content="Every comparable figure from ICD's annual reports, one year at a time.">
 <style>
 :root {
   color-scheme: light;
-  --plane: #F1F5F7;
+  --shell: #16365C;
+  --shell-2: #1D4370;
+  --shell-ink: #FFFFFF;
+  --shell-ink-2: #A9BCD3;
+  --shell-bar: rgba(255, 255, 255, .24);
+  --shell-sel: #3DBDBF;
+  --shell-cmp: #F2C852;
+  --ground: #F1F5F7;
   --surface: #FFFFFF;
+  --raise: #F6F8FA;
   --ink: #16365C;
   --ink-2: #4E6078;
-  --ink-3: #6B7C92;
-  --grid: #E8EBEF;
-  --axis: #C3CDD8;
-  --hair: rgba(22, 54, 92, .12);
-  --mark: #B9C6D4;          /* every other year */
-  --mark-line: #5C7290;     /* stock line */
-  --a: #24589E;             /* compared year A (validated with --b, light surface) */
-  --b: #009497;             /* compared year B */
-  --b-wash: rgba(0, 148, 151, .10);
+  --ink-3: #5B6D84;
+  --line: #DFE6ED;
+  --line-2: #C3CDD8;
+  --sel: #009497;          /* this year (validated with --cmp) */
+  --cmp: #9A7414;          /* compared year */
+  --sel-wash: rgba(0, 148, 151, .09);
   --up: #126F71;
   --down: #A8442C;
-  --chip: #E8F4F4;
-  --band: #16365C;
-  --band-ink: #FFFFFF;
-  --band-ink-2: #A2AFBE;
-  --gold: #F2C852;
+  --mark: #BCC8D5;
+  --mark-line: #5C7290;
   --focus: #F2C852;
-  /* approvals mix: one colour per category, in order (validated: light #FFFFFF surface) */
   --m1: #24589E; --m2: #E07A5F; --m3: #009497; --m4: #C99A1E; --m5: #8A6BC1;
   --m1-ink: #FFFFFF; --m2-ink: #0B1A2E; --m3-ink: #0B1A2E; --m4-ink: #0B1A2E; --m5-ink: #FFFFFF;
   --font: "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --r: 16px;
-  --wrap: 1240px;
-  --gut: clamp(16px, 4vw, 48px);
+  --r: 14px;
+  --shadow: 0 1px 2px rgba(15, 38, 67, .05), 0 10px 28px -14px rgba(15, 38, 67, .28);
+  --ease: cubic-bezier(.22, 1, .36, 1);
+  --rail-h: 86px;
 }
 @media (prefers-color-scheme: dark) {
   :root {
     color-scheme: dark;
-    --plane: #0A1628;
+    --shell: #0F2643;
+    --shell-2: #16335A;
+    --shell-bar: rgba(255, 255, 255, .2);
+    --ground: #0A1628;
     --surface: #102440;
+    --raise: #13294A;
     --ink: #E8EBEF;
     --ink-2: #A9B6C6;
     --ink-3: #8C9BB0;
-    --grid: #1D3556;
-    --axis: #34507A;
-    --hair: rgba(232, 235, 239, .10);
-    --mark: #33507A;
-    --mark-line: #7F96B5;
-    --a: #B88A22;           /* validated with --b on the dark surface */
-    --b: #1FA3A5;
-    --b-wash: rgba(31, 163, 165, .14);
+    --line: #1D3556;
+    --line-2: #2C4A72;
+    --sel: #1FA3A5;
+    --cmp: #B88A22;
+    --sel-wash: rgba(31, 163, 165, .14);
     --up: #5FCFD0;
     --down: #F29A82;
-    --chip: #143A4A;
-    --band: #0F2643;
+    --mark: #33507A;
+    --mark-line: #7F96B5;
     --m1: #4F86D9; --m2: #D9775B; --m3: #1FA3A5; --m4: #B88A22; --m5: #9C80D6;
     --m1-ink: #0B1A2E; --m5-ink: #0B1A2E;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 12px 30px -14px rgba(0, 0, 0, .6);
   }
 }
 * { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--plane); color: var(--ink); font: 15px/1.5 var(--font); }
-.wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--gut); }
-a { color: inherit; }
-button, select { font: inherit; color: inherit; }
-:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 6px; }
+html { -webkit-text-size-adjust: 100%; scrollbar-color: var(--line-2) transparent; }
+body { margin: 0; background: var(--ground); color: var(--ink); font: 15px/1.45 var(--font); caret-color: var(--sel); }
+::selection { background: rgba(0, 148, 151, .22); }
+button, select, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+a { color: inherit; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 8px; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-
-/* header band */
-.band { background: var(--band); color: var(--band-ink); padding: 44px 0 36px; }
-.band .kicker { margin: 0 0 10px; color: var(--band-ink-2); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; }
-.band h1 { margin: 0; font-size: clamp(34px, 5vw, 56px); line-height: 1.02; font-weight: 700; letter-spacing: -.02em; }
-.band h1 span { color: var(--gold); }
-.band .lede { margin: 14px 0 0; max-width: 62ch; color: #D5DDE7; font-size: 17px; }
-.band .meta { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 20px; font-size: 13px; color: var(--band-ink-2); }
-.band .meta a { color: #fff; }
-
-/* filter row */
-.filters { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--plane) 88%, transparent);
-  backdrop-filter: saturate(1.4) blur(10px); -webkit-backdrop-filter: saturate(1.4) blur(10px); border-bottom: 1px solid var(--hair); }
-.filters .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; padding-top: 12px; padding-bottom: 12px; }
-.pick { display: flex; align-items: center; gap: 8px; font-weight: 600; }
-.pick label { font-weight: 400; color: var(--ink-2); }
-.sel { position: relative; }
-.sel select { appearance: none; -webkit-appearance: none; border: 1px solid var(--hair); background: var(--surface); border-radius: 999px;
-  padding: 7px 34px 7px 14px; font-weight: 600; cursor: pointer; }
-.sel::after { content: ""; position: absolute; right: 14px; top: 50%; width: 7px; height: 7px; margin-top: -6px;
-  border-right: 2px solid var(--ink-2); border-bottom: 2px solid var(--ink-2); transform: rotate(45deg); pointer-events: none; }
-.key { display: inline-block; width: 10px; height: 10px; border-radius: 3px; }
-.key.a { background: var(--a); } .key.b { background: var(--b); }
-.presets { display: flex; flex-wrap: wrap; gap: 6px; }
-.chipbtn { border: 1px solid var(--hair); background: transparent; border-radius: 999px; padding: 6px 12px; font-size: 13px; cursor: pointer; color: var(--ink-2); }
-.chipbtn:hover { background: var(--surface); color: var(--ink); }
-.chipbtn[aria-pressed="true"] { background: var(--ink); color: var(--surface); border-color: var(--ink); }
-.views { margin-left: auto; display: flex; border: 1px solid var(--hair); border-radius: 999px; padding: 3px; background: var(--surface); }
-.views button { border: 0; background: transparent; padding: 5px 14px; border-radius: 999px; font-size: 13px; font-weight: 600; cursor: pointer; color: var(--ink-2); }
-.views button[aria-pressed="true"] { background: var(--ink); color: var(--surface); }
-
-/* headline */
-.headline { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 2fr); gap: 16px; margin: 28px 0 8px; }
-.hero, .tile, .card { background: var(--surface); border-radius: var(--r); box-shadow: 0 1px 2px rgba(15, 38, 67, .05); border: 1px solid var(--hair); }
-.hero { padding: 24px 26px; display: flex; flex-direction: column; }
-.hero .lab { font-size: 14px; color: var(--ink-2); }
-.hero .val { font-size: clamp(48px, 6vw, 68px); font-weight: 700; letter-spacing: -.03em; line-height: 1; margin: 10px 0 12px; }
-.hero .line { font-size: 15px; color: var(--ink-2); }
-.hero .spark { margin-top: auto; padding-top: 16px; }
-.tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-.tile { padding: 16px 18px; text-align: left; cursor: pointer; border: 1px solid var(--hair); }
-.tile:hover, .card:hover { border-color: color-mix(in srgb, var(--b) 45%, transparent); }
-.tile .lab { font-size: 13px; color: var(--ink-2); }
-.tile .val { font-size: 28px; font-weight: 700; letter-spacing: -.02em; margin: 4px 0 2px; }
-.delta { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
-.delta.up { color: var(--up); } .delta.down { color: var(--down); } .delta.flat, .delta.na { color: var(--ink-3); font-weight: 400; }
-.delta .arr { font-size: 10px; }
-.small { font-size: 12px; color: var(--ink-3); }
-
-/* groups and cards */
-.group { margin: 40px 0 0; }
-.group h2 { font-size: 22px; letter-spacing: -.01em; margin: 0 0 4px; }
-.group .gdesc { margin: 0 0 16px; color: var(--ink-2); max-width: 75ch; }
-.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-.card { padding: 18px 18px 12px; display: flex; flex-direction: column; cursor: pointer; text-align: left; }
-.card .top { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
-.card h3 { font-size: 15px; margin: 0; font-weight: 600; }
-.card .unit { font-size: 12px; color: var(--ink-3); white-space: nowrap; }
-.card .nums { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin: 8px 0 2px; }
-.card .vb { font-size: 26px; font-weight: 700; letter-spacing: -.02em; }
-.card .va { font-size: 13px; color: var(--ink-2); }
-.card .chart { margin-top: 6px; }
-.card .foot { display: flex; justify-content: space-between; font-size: 12px; color: var(--ink-3); margin-top: 2px; }
-.card.empty .vb { color: var(--ink-3); font-size: 16px; font-weight: 400; }
 svg { display: block; overflow: visible; }
-svg text { fill: var(--ink-3); font: 11px var(--font); font-variant-numeric: tabular-nums; }
-.hit { fill: transparent; cursor: pointer; }
-.hit:hover + .hl, .hit:focus + .hl { opacity: 1; }
-.hl { opacity: 0; fill: var(--ink); fill-opacity: .05; pointer-events: none; }
+.ico { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.num { font-variant-numeric: tabular-nums; }
 
-/* approvals mix */
-.mixgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-.mixcard { background: var(--surface); border: 1px solid var(--hair); border-radius: var(--r); padding: 18px 18px 12px; box-shadow: 0 1px 2px rgba(15, 38, 67, .05); }
-.mixcard h3 { margin: 0; font-size: 15px; font-weight: 600; }
-.mixcard .mdesc { font-size: 12px; color: var(--ink-3); margin: 4px 0 14px; }
-.segrow { display: grid; grid-template-columns: 104px minmax(0, 1fr); align-items: center; gap: 10px; margin: 6px 0; }
+/* ---------- shell: app bar + year rail ---------- */
+.bar { background: var(--shell); color: var(--shell-ink); }
+.bar-in { max-width: 1320px; margin: 0 auto; height: 52px; display: flex; align-items: center; justify-content: space-between; padding: 0 8px 0 16px; }
+.brand { font-weight: 700; font-size: 16px; letter-spacing: -.01em; text-decoration: none; }
+.bar-act { display: flex; gap: 2px; }
+.ibtn { width: 40px; height: 40px; border: 0; border-radius: 10px; background: transparent; display: grid; place-items: center; color: inherit; }
+.ibtn:hover { background: rgba(255, 255, 255, .1); }
+.bar-act .lbl { display: none; }
+@media (min-width: 720px) {
+  .bar-act .ibtn { width: auto; padding: 0 12px; gap: 8px; display: inline-flex; align-items: center; font-size: 14px; }
+  .bar-act .lbl { display: inline; }
+}
+.rail { position: sticky; top: 0; z-index: 20; background: var(--shell); color: var(--shell-ink); border-bottom: 1px solid rgba(0, 0, 0, .12); }
+.rail-in { max-width: 1320px; margin: 0 auto; }
+.rail-cap { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 2px 16px 0; font-size: 12px; color: var(--shell-ink-2); }
+.rail-cap b { color: var(--shell-ink); font-weight: 600; }
+.rail-key { display: flex; gap: 12px; white-space: nowrap; }
+.rail-key span { display: inline-flex; align-items: center; gap: 5px; }
+.rail-key i { width: 8px; height: 8px; border-radius: 2px; display: inline-block; }
+.rail-track { display: flex; gap: 2px; overflow-x: auto; padding: 4px 12px 8px; scrollbar-width: none; scroll-snap-type: x proximity; }
+.rail-track::-webkit-scrollbar { display: none; }
+.yc { flex: 1 0 34px; min-width: 34px; height: 60px; border: 0; border-radius: 8px; background: transparent; color: var(--shell-ink-2); position: relative; padding: 0; scroll-snap-align: center; }
+.yc:hover { background: rgba(255, 255, 255, .07); }
+.yc .bz { position: absolute; left: 50%; width: 12px; margin-left: -6px; top: 4px; height: 36px; }
+.yc .bv { position: absolute; left: 0; right: 0; background: var(--shell-bar); border-radius: 2px; transition: top .25s var(--ease), height .25s var(--ease); }
+.yc .bv.neg { background: rgba(255, 255, 255, .14); }
+.yc .bz.none::after { content: ""; position: absolute; left: 2px; right: 2px; bottom: 0; height: 2px; background: rgba(255, 255, 255, .18); border-radius: 1px; }
+.yc .yl { position: absolute; left: 0; right: 0; bottom: 3px; font-size: 11px; text-align: center; font-variant-numeric: tabular-nums; }
+.yc.is-sel { background: rgba(61, 189, 191, .16); color: var(--shell-ink); }
+.yc.is-sel .bv { background: var(--shell-sel); }
+.yc.is-sel .yl { font-weight: 700; }
+.yc.is-cmp .bv { background: var(--shell-cmp); }
+.yc.is-cmp .yl { color: var(--shell-cmp); font-weight: 600; }
+
+/* ---------- layout ---------- */
+.layout { max-width: 1320px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr); }
+.story { padding: 18px 16px 40px; min-width: 0; }
+@media (min-width: 1024px) {
+  .layout { grid-template-columns: minmax(0, 600px) minmax(0, 1fr); gap: 28px; padding: 0 24px; }
+  .story { padding: 24px 0 56px; }
+}
+
+/* ---------- year head ---------- */
+.yhead { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 4px 12px; }
+.yhead h1 { margin: 0; font-size: 30px; line-height: 1.1; letter-spacing: -.02em; }
+.ynav { display: flex; gap: 6px; }
+.rbtn { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line-2); background: var(--surface); display: grid; place-items: center; color: var(--ink); }
+.rbtn:hover:not(:disabled) { border-color: var(--sel); color: var(--sel); }
+.rbtn:disabled { opacity: .35; cursor: default; }
+.period { grid-column: 1 / -1; margin: 0; font-size: 13px; color: var(--ink-3); }
+.summary { margin: 14px 0 0; font-size: 17px; line-height: 1.5; color: var(--ink); max-width: 62ch; }
+.summary b { font-weight: 700; font-variant-numeric: tabular-nums; }
+.summary .w-up { color: var(--up); font-weight: 600; }
+.summary .w-down { color: var(--down); font-weight: 600; }
+
+/* ---------- tools ---------- */
+.tools { margin: 20px 0 12px; display: grid; gap: 10px; }
+.search { position: relative; display: block; }
+.search .ico { position: absolute; left: 13px; top: 50%; margin-top: -10px; color: var(--ink-3); pointer-events: none; }
+.search input { width: 100%; height: 46px; border: 1px solid var(--line-2); border-radius: 12px; background: var(--surface); padding: 0 44px 0 42px; font-size: 16px; color: var(--ink); }
+.search input::placeholder { color: var(--ink-3); }
+.search input:focus { outline: none; border-color: var(--sel); box-shadow: 0 0 0 3px var(--sel-wash); }
+.search input::-webkit-search-cancel-button { display: none; }
+.qclear { position: absolute; right: 4px; top: 3px; width: 40px; height: 40px; border: 0; background: transparent; border-radius: 10px; display: none; place-items: center; color: var(--ink-3); }
+.search.has-q .qclear { display: grid; }
+.tools-row { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; justify-content: space-between; }
+.vs { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--ink-2); }
+.vs .key { width: 10px; height: 10px; border-radius: 3px; background: var(--cmp); }
+.sel { position: relative; display: inline-block; }
+.sel select { appearance: none; -webkit-appearance: none; height: 38px; border: 1px solid var(--line-2); border-radius: 10px; background: var(--surface); padding: 0 32px 0 12px; font-weight: 600; font-size: 14px; color: var(--ink); }
+.sel .ico { position: absolute; right: 8px; top: 50%; margin-top: -8px; width: 16px; height: 16px; pointer-events: none; color: var(--ink-3); }
+.segc { display: inline-flex; padding: 3px; border-radius: 10px; background: var(--surface); border: 1px solid var(--line-2); }
+.segc button { border: 0; background: transparent; height: 30px; padding: 0 12px; border-radius: 7px; font-size: 13px; font-weight: 600; color: var(--ink-2); }
+.segc button[aria-pressed="true"] { background: var(--ink); color: var(--surface); }
+
+/* ---------- list ---------- */
+.list { list-style: none; margin: 0; padding: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; }
+.list > li + li { border-top: 1px solid var(--line); }
+.list .grp { padding: 14px 16px 6px; font-size: 13px; font-weight: 700; color: var(--ink-2); background: var(--raise); }
+.row { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) 64px minmax(92px, auto); gap: 12px; align-items: center; text-align: left; border: 0; background: transparent; padding: 12px 16px; min-height: 64px; color: inherit; }
+.row:hover { background: var(--raise); }
+.row[aria-current="true"] { background: var(--sel-wash); }
+.r-name { font-weight: 600; font-size: 15px; display: block; }
+.r-sub { display: block; font-size: 12px; color: var(--ink-3); margin-top: 2px; font-variant-numeric: tabular-nums; }
+.r-val { text-align: right; }
+.r-v { display: block; font-weight: 700; font-size: 16px; font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+.row.na .r-v { color: var(--ink-3); font-weight: 400; font-size: 14px; }
+.row.na .r-name { color: var(--ink-2); }
+.r-spark svg { width: 64px; height: 26px; }
+.empty { padding: 22px 16px; color: var(--ink-2); }
+.empty p { margin: 0 0 10px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { border: 1px solid var(--line-2); background: var(--surface); border-radius: 999px; height: 32px; padding: 0 12px; font-size: 13px; color: var(--ink); }
+.chip:hover { border-color: var(--sel); }
+@media (max-width: 380px) { .r-spark { display: none; } .row { grid-template-columns: minmax(0, 1fr) auto; } }
+
+.delta { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.delta svg { width: 9px; height: 9px; fill: currentColor; }
+.delta.good { color: var(--up); } .delta.bad { color: var(--down); }
+.delta.neutral { color: var(--ink-2); } .delta.flat, .delta.na { color: var(--ink-3); font-weight: 400; }
+
+/* ---------- approvals mix ---------- */
+.mix { margin-top: 32px; }
+.mix h2 { font-size: 20px; margin: 0; letter-spacing: -.01em; }
+.mix > p { margin: 4px 0 12px; color: var(--ink-2); font-size: 14px; }
+.mixgrid { display: grid; gap: 12px; }
+.mixcard { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 16px; }
+.mixcard h3 { margin: 0 0 10px; font-size: 15px; }
+.segrow { display: grid; grid-template-columns: 96px minmax(0, 1fr); align-items: center; gap: 10px; margin: 6px 0; }
 .segrow .yl { font-size: 13px; color: var(--ink-2); display: flex; align-items: center; gap: 6px; }
-.segrow.b .yl { color: var(--ink); font-weight: 700; }
+.segrow .yl i { width: 8px; height: 8px; border-radius: 2px; display: inline-block; flex: none; }
+.segrow.s-sel .yl { color: var(--ink); font-weight: 700; }
 .seg { display: flex; gap: 2px; height: 28px; }
 .seg > div { min-width: 0; border-radius: 4px; display: flex; align-items: center; padding-left: 6px; font-size: 12px; font-weight: 600; white-space: nowrap; }
 .seg > .none { color: var(--ink-3); font-weight: 400; font-size: 13px; padding-left: 0; }
-.mixcap { font-size: 12px; color: var(--ink-3); margin: 14px 0 4px; }
-.mixlegend { list-style: none; padding: 0; margin: 0 0 8px; display: grid; gap: 3px; }
-.mixlegend li { display: grid; grid-template-columns: 12px minmax(0, 1fr) auto 76px; gap: 8px; align-items: center; font-size: 13px; }
+.mixcap { font-size: 12px; color: var(--ink-3); margin: 12px 0 4px; }
+.mixlegend { list-style: none; padding: 0; margin: 0; display: grid; gap: 4px; }
+.mixlegend li { display: grid; grid-template-columns: 12px minmax(0, 1fr) auto 72px; gap: 8px; align-items: center; font-size: 13px; }
 .mixlegend .sw { width: 12px; height: 12px; border-radius: 3px; }
 .mixlegend .v { font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; }
 .mixlegend .d { font-variant-numeric: tabular-nums; text-align: right; color: var(--ink-2); font-size: 12px; }
-.mixcard .foot { display: flex; justify-content: space-between; gap: 10px; font-size: 12px; color: var(--ink-3); margin-top: 2px; }
+.mixsrc { font-size: 12px; color: var(--ink-3); margin-top: 10px; }
+
+.foot { margin-top: 36px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 13px; color: var(--ink-3); display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.foot button { border: 0; background: none; padding: 0; color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+
+/* ---------- figure detail ---------- */
+.detail { background: var(--surface); }
+.d-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 8px 8px 4px; border-bottom: 1px solid var(--line); background: var(--surface); position: sticky; top: 0; z-index: 2; }
+.back { display: inline-flex; align-items: center; gap: 2px; height: 40px; border: 0; background: transparent; border-radius: 10px; padding: 0 10px 0 4px; font-weight: 600; color: var(--ink); }
+.back:hover { background: var(--raise); }
+.d-top .ibtn { color: var(--ink); }
+.d-top .ibtn:hover { background: var(--raise); }
+.d-body { padding: 18px 16px 28px; }
+.d-body h2 { margin: 0; font-size: 24px; line-height: 1.15; letter-spacing: -.015em; }
+.d-desc { margin: 6px 0 0; font-size: 14px; color: var(--ink-2); max-width: 64ch; }
+.d-val { margin: 18px 0 4px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+.d-big { font-size: 44px; line-height: 1; font-weight: 700; letter-spacing: -.03em; }
+.d-in { font-size: 15px; color: var(--ink-2); }
+.d-ch { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: 14px; color: var(--ink-2); }
+.d-ch .delta { font-size: 14px; }
+.d-chart { margin: 18px -4px 0; }
+.d-hint { font-size: 12px; color: var(--ink-3); margin: 4px 0 0; }
+.d-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 18px 0 0; padding: 14px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.d-facts div { font-size: 12px; color: var(--ink-3); min-width: 0; }
+.d-facts b { display: block; font-size: 17px; color: var(--ink); font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+.d-src { margin: 14px 0 0; font-size: 13px; color: var(--ink-2); }
+.d-src strong { color: var(--ink); }
+.d-act { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 0; }
+.abtn { display: inline-flex; align-items: center; gap: 8px; height: 42px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--line-2); background: var(--surface); font-weight: 600; font-size: 14px; color: var(--ink); }
+.abtn:hover { border-color: var(--sel); }
+.abtn.pri { background: var(--ink); border-color: var(--ink); color: var(--surface); }
+.abtn.pri:hover { background: var(--sel); border-color: var(--sel); color: #fff; }
+.abtn .ico { width: 18px; height: 18px; }
+.d-years { margin-top: 20px; }
+.d-years summary { cursor: pointer; font-weight: 600; font-size: 14px; padding: 8px 0; color: var(--ink); }
+.ytable { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+.ytable th, .ytable td { text-align: right; padding: 7px 6px; border-bottom: 1px solid var(--line); }
+.ytable th:first-child, .ytable td:first-child { text-align: left; }
+.ytable tr.t-sel td { background: var(--sel-wash); font-weight: 700; }
+.ytable tr.t-cmp td:first-child { color: var(--cmp); font-weight: 700; }
+.ytable td.s { text-align: left; color: var(--ink-3); font-size: 12px; }
+.d-nav { display: flex; justify-content: space-between; gap: 10px; margin-top: 22px; }
+.d-nav button { display: inline-flex; align-items: center; gap: 4px; border: 0; background: transparent; height: 40px; border-radius: 10px; padding: 0 8px; font-size: 14px; font-weight: 600; color: var(--ink-2); max-width: 48%; }
+.d-nav button span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.d-nav button:hover { background: var(--raise); color: var(--ink); }
+.d-nav button:disabled { visibility: hidden; }
+.chart text { fill: var(--ink-3); font: 11px var(--font); font-variant-numeric: tabular-nums; }
+.chart .lab { fill: var(--ink); font-weight: 700; font-size: 12px; }
+.hit { fill: transparent; cursor: pointer; }
+.hit:hover + .hl { opacity: 1; }
+.hl { opacity: 0; fill: var(--ink); fill-opacity: .05; pointer-events: none; }
+.present-exit { display: none; }
+
+/* phone and tablet: the detail is a full-screen sheet */
+@media (max-width: 1023px) {
+  .detail { position: fixed; inset: 0; z-index: 50; overflow-y: auto; overscroll-behavior: contain; transform: translateY(100%); visibility: hidden; transition: transform .3s var(--ease), visibility 0s linear .3s; padding-bottom: env(safe-area-inset-bottom); }
+  .detail.open { transform: none; visibility: visible; transition: transform .3s var(--ease), visibility 0s; }
+  body.sheet-open { overflow: hidden; }
+}
+/* desktop: the detail is a panel beside the year story */
+@media (min-width: 1024px) {
+  .detail { position: sticky; top: calc(var(--rail-h) + 16px); margin: 24px 0; align-self: start; max-height: calc(100vh - var(--rail-h) - 32px); overflow-y: auto; border: 1px solid var(--line); border-radius: var(--r); box-shadow: var(--shadow); }
+  .back { display: none; }
+  .d-top { justify-content: flex-end; border-bottom: 0; padding: 8px 8px 0; position: static; }
+  .d-body { padding: 4px 24px 28px; }
+  .mixgrid { grid-template-columns: minmax(0, 1fr); }
+}
+/* present mode: one figure, big, for a meeting room screen */
+.detail.present { position: fixed; inset: 0; z-index: 60; margin: 0; max-height: none; border-radius: 0; border: 0; box-shadow: none; transform: none; visibility: visible; overflow-y: auto; }
+.detail.present .d-body { max-width: 1200px; margin: 0 auto; padding: 4vh 4vw; }
+.detail.present .d-body h2 { font-size: clamp(28px, 3.4vw, 48px); }
+.detail.present .d-big { font-size: clamp(56px, 8vw, 120px); }
+.detail.present .d-ch, .detail.present .d-ch .delta { font-size: clamp(16px, 1.6vw, 22px); }
+.detail.present .d-act, .detail.present .d-years, .detail.present .d-nav, .detail.present .back, .detail.present .d-hint, .detail.present .d-desc { display: none; }
+.detail.present .present-exit { display: inline-flex; }
+.detail.present .chart text { font-size: 13px; }
+
+/* ---------- dialogs, tooltip, toast ---------- */
+dialog { border: 0; padding: 0; border-radius: 16px; width: min(1100px, calc(100vw - 16px)); max-height: calc(100vh - 16px); background: var(--surface); color: var(--ink); box-shadow: 0 30px 80px -20px rgba(10, 22, 40, .5); }
+dialog::backdrop { background: rgba(10, 22, 40, .5); }
+.dlg-h { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 12px 10px 20px; border-bottom: 1px solid var(--line); position: sticky; top: 0; background: var(--surface); z-index: 3; }
+.dlg-h h2 { margin: 0; font-size: 18px; }
+.dlg-h .ibtn { color: var(--ink); }
+.dlg-h .ibtn:hover { background: var(--raise); }
+.dlg-b { padding: 16px 20px 22px; font-size: 14px; color: var(--ink-2); }
+.dlg-b h3 { color: var(--ink); font-size: 15px; margin: 18px 0 6px; }
+.dlg-b ul { margin: 0; padding-left: 18px; }
+.dlg-b li { margin: 4px 0; }
+.dl-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.tablewrap { overflow: auto; max-height: calc(100vh - 140px); }
+table.matrix { border-collapse: separate; border-spacing: 0; font-size: 13px; font-variant-numeric: tabular-nums; min-width: 100%; }
+.matrix th, .matrix td { padding: 8px 10px; white-space: nowrap; border-bottom: 1px solid var(--line); text-align: right; }
+.matrix thead th { position: sticky; top: 0; background: var(--surface); z-index: 2; color: var(--ink-2); font-weight: 600; }
+.matrix th.row-h { position: sticky; left: 0; background: var(--surface); text-align: left; z-index: 1; color: var(--ink); min-width: 190px; white-space: normal; }
+.matrix thead th.row-h { z-index: 3; }
+.matrix tr.g th { background: var(--raise); text-align: left; color: var(--ink-2); font-size: 13px; position: sticky; left: 0; }
+.matrix td.na { color: var(--ink-3); }
+.matrix td.c-sel { background: var(--sel-wash); font-weight: 700; }
+.matrix td.c-cmp { box-shadow: inset 0 -2px 0 var(--cmp); }
+.matrix th.c-sel { color: var(--sel); } .matrix th.c-cmp { color: var(--cmp); }
+.mx-tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding: 10px 20px; border-bottom: 1px solid var(--line); }
+#tip { position: fixed; z-index: 80; pointer-events: none; background: var(--surface); color: var(--ink); border: 1px solid var(--line-2); box-shadow: var(--shadow); border-radius: 10px; padding: 9px 11px; font-size: 13px; max-width: 280px; opacity: 0; transition: opacity .12s; }
+#tip.on { opacity: 1; }
+#tip .tv { font-size: 17px; font-weight: 700; }
+#tip .ty { color: var(--ink-2); font-weight: 600; }
+#tip .ts { color: var(--ink-3); font-size: 12px; margin-top: 4px; }
 #tip .trow { display: flex; align-items: center; gap: 6px; margin-top: 3px; }
 #tip .trow.on { font-weight: 700; }
 #tip .tkey { width: 12px; height: 3px; border-radius: 2px; flex: none; }
-
-/* table view */
-.tablewrap { margin-top: 28px; background: var(--surface); border-radius: var(--r); border: 1px solid var(--hair); overflow: auto; max-height: 78vh; }
-table.matrix { border-collapse: separate; border-spacing: 0; font-size: 13px; font-variant-numeric: tabular-nums; min-width: 100%; }
-.matrix th, .matrix td { padding: 8px 10px; white-space: nowrap; border-bottom: 1px solid var(--grid); text-align: right; }
-.matrix thead th { position: sticky; top: 0; background: var(--surface); z-index: 2; font-weight: 600; color: var(--ink-2); }
-.matrix th.row { position: sticky; left: 0; background: var(--surface); text-align: left; z-index: 1; font-weight: 600; color: var(--ink); max-width: 240px; white-space: normal; min-width: 200px; }
-.matrix thead th.row { z-index: 3; }
-.matrix tr.g th { background: var(--plane); text-align: left; color: var(--ink-2); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; position: sticky; left: 0; }
-.matrix td.isa { box-shadow: inset 0 -3px 0 var(--a); }
-.matrix td.isb { box-shadow: inset 0 -3px 0 var(--b); }
-.matrix td.na { color: var(--ink-3); }
-.matrix td.pos { color: var(--up); } .matrix td.neg { color: var(--down); }
-.matrix td[data-src] { cursor: help; }
-.tabletools { display: flex; gap: 10px; align-items: center; margin-top: 28px; flex-wrap: wrap; }
-
-/* notes */
-.notes { margin: 56px 0 0; padding: 28px 0 64px; border-top: 1px solid var(--hair); color: var(--ink-2); font-size: 14px; }
-.notes h2 { color: var(--ink); font-size: 18px; margin: 0 0 10px; }
-.notes ul { padding-left: 18px; margin: 0 0 16px; }
-.notes li { margin: 4px 0; }
-.srcs { columns: 2 320px; font-size: 13px; }
-
-/* tooltip */
-#tip { position: fixed; z-index: 30; pointer-events: none; background: var(--surface); color: var(--ink); border: 1px solid var(--hair);
-  box-shadow: 0 10px 30px -10px rgba(15, 38, 67, .35); border-radius: 10px; padding: 10px 12px; font-size: 13px; max-width: 280px; opacity: 0; transition: opacity .12s; }
-#tip.on { opacity: 1; }
-#tip .tv { font-size: 18px; font-weight: 700; letter-spacing: -.01em; }
-#tip .ty { color: var(--ink-2); font-weight: 600; }
-#tip .ts { color: var(--ink-3); font-size: 12px; margin-top: 6px; }
-
-/* detail dialog */
-dialog { border: 0; padding: 0; border-radius: 20px; width: min(980px, calc(100vw - 24px)); max-height: calc(100vh - 32px); background: var(--surface); color: var(--ink);
-  box-shadow: 0 30px 80px -20px rgba(10, 22, 40, .5); }
-dialog::backdrop { background: rgba(10, 22, 40, .45); }
-.dhead { display: flex; justify-content: space-between; gap: 16px; padding: 22px 24px 8px; position: sticky; top: 0; background: var(--surface); z-index: 2; }
-.dhead h2 { margin: 0; font-size: 22px; }
-.dhead p { margin: 4px 0 0; color: var(--ink-2); max-width: 70ch; }
-.x { border: 1px solid var(--hair); background: transparent; border-radius: 999px; width: 38px; height: 38px; cursor: pointer; font-size: 20px; line-height: 1; flex: none; }
-.dbody { padding: 8px 24px 24px; }
-.dstats { display: flex; flex-wrap: wrap; gap: 10px 28px; margin: 6px 0 14px; }
-.dstats div { font-size: 13px; color: var(--ink-2); }
-.dstats b { display: block; color: var(--ink); font-size: 20px; letter-spacing: -.01em; }
-.dtable { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; margin-top: 18px; }
-.dtable th, .dtable td { text-align: right; padding: 7px 8px; border-bottom: 1px solid var(--grid); }
-.dtable th:first-child, .dtable td:first-child, .dtable td.s, .dtable th.s { text-align: left; }
-.dtable td.s { color: var(--ink-3); font-size: 12px; white-space: normal; }
-.dtable tr.isa td:first-child { box-shadow: inset 3px 0 0 var(--a); }
-.dtable tr.isb td:first-child { box-shadow: inset 3px 0 0 var(--b); }
-
-@media (max-width: 1000px) {
-  .headline, .mixgrid { grid-template-columns: 1fr; }
-  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.toast { position: fixed; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom)); transform: translate(-50%, 12px); opacity: 0; z-index: 90; background: var(--ink); color: var(--surface); padding: 11px 16px; border-radius: 12px; font-size: 14px; font-weight: 600; box-shadow: var(--shadow); transition: opacity .2s var(--ease), transform .2s var(--ease); pointer-events: none; max-width: calc(100vw - 32px); }
+.toast.on { opacity: 1; transform: translate(-50%, 0); }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0s !important; }
 }
-@media (max-width: 640px) {
-  .filters { position: static; }
-  .pick { flex-wrap: wrap; width: 100%; gap: 6px 8px; }
-  .pick .sel { flex: 1 1 120px; min-width: 0; }
-  .sel select { width: 100%; }
-  .filters .wrap { gap: 8px 10px; }
-  .tiles, .cards { grid-template-columns: 1fr; }
-  .views { margin-left: 0; }
-  .band { padding: 32px 0 26px; }
-  .dhead, .dbody { padding-left: 16px; padding-right: 16px; }
-  .dtable td.s, .dtable th.s { display: none; }
-}
-@media (prefers-reduced-motion: reduce) { #tip { transition: none; } }
 @media print {
-  .filters, .views, #tip { display: none; }
+  .rail, .bar, .tools, .detail, .foot { display: none !important; }
   body { background: #fff; }
-  .card, .tile, .hero { break-inside: avoid; }
 }
 </style>
 </head>
 <body>
-<header class="band">
-  <div class="wrap">
-    <p class="kicker">Islamic Corporation for the Development of the Private Sector</p>
-    <h1>ICD, year&nbsp;on&nbsp;year<span>.</span></h1>
-    <p class="lede" id="lede"></p>
-    <div class="meta" id="meta"></div>
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="#" id="home">ICD, year on year</a>
+    <div class="bar-act">
+      <button type="button" class="ibtn" id="btnTable" aria-label="All figures in a table"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M3.5 9.5h17M3.5 14.5h17M9.5 4.5v15"/></svg><span class="lbl">All figures</span></button>
+      <button type="button" class="ibtn" id="btnInfo" aria-label="Sources and notes"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8h.01"/></svg><span class="lbl">Sources</span></button>
+    </div>
   </div>
 </header>
 
-<nav class="filters" aria-label="Choose the years to compare">
-  <div class="wrap">
-    <div class="pick">
-      <label for="ya">Compare</label>
-      <span class="key a" aria-hidden="true"></span>
-      <span class="sel"><select id="ya"></select></span>
-      <label for="yb">with</label>
-      <span class="key b" aria-hidden="true"></span>
-      <span class="sel"><select id="yb"></select></span>
-    </div>
-    <div class="presets" role="group" aria-label="Quick choices" id="presets"></div>
-    <div class="views" role="group" aria-label="View">
-      <button type="button" data-view="cards" aria-pressed="true">Cards</button>
-      <button type="button" data-view="table" aria-pressed="false">Table</button>
-    </div>
+<nav class="rail" aria-label="Choose a year">
+  <div class="rail-in">
+    <div class="rail-cap"><span id="railCap"></span><span class="rail-key" id="railKey"></span></div>
+    <div class="rail-track" id="rail"></div>
   </div>
 </nav>
 
-<main class="wrap">
-  <div id="cardsView">
-    <section class="headline" aria-label="Headline figures">
-      <div class="hero" id="hero"></div>
-      <div class="tiles" id="tiles"></div>
-    </section>
-    <div id="groups"></div>
-  </div>
-  <div id="tableView" hidden>
-    <div class="tabletools">
-      <div class="views" role="group" aria-label="Table values">
-        <button type="button" data-tmode="value" aria-pressed="true">Figures</button>
-        <button type="button" data-tmode="change" aria-pressed="false">Change on previous year</button>
+<main class="layout">
+  <section class="story" aria-labelledby="yearTitle">
+    <div class="yhead">
+      <h1 id="yearTitle"></h1>
+      <div class="ynav">
+        <button type="button" class="rbtn" id="prevY" aria-label="Previous year"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button type="button" class="rbtn" id="nextY" aria-label="Next year"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
       </div>
-      <span class="small">Hover a cell for its source page. The two compared years are underlined.</span>
+      <p class="period" id="period"></p>
     </div>
-    <div class="tablewrap"><table class="matrix" id="matrix"></table></div>
-  </div>
-  <section class="notes" id="notes"></section>
+    <p class="summary" id="summary"></p>
+
+    <div class="tools">
+      <label class="search" id="searchBox">
+        <span class="sr">Find a figure</span>
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="Find a figure or a year, e.g. profit" autocomplete="off" spellcheck="false">
+        <button type="button" class="qclear" id="qclear" aria-label="Clear the search"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </label>
+      <div class="tools-row">
+        <label class="vs"><span class="key" aria-hidden="true"></span>Compared with
+          <span class="sel"><select id="cmp"></select><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
+        </label>
+        <div class="segc" role="group" aria-label="Order of the figures">
+          <button type="button" data-sort="change" aria-pressed="true">Biggest change</button>
+          <button type="button" data-sort="topic" aria-pressed="false">By topic</button>
+        </div>
+      </div>
+    </div>
+
+    <ol class="list" id="list" aria-label="Figures for the chosen year"></ol>
+    <section class="mix" id="mix" aria-labelledby="mixTitle"></section>
+
+    <div class="foot">
+      <span id="footCount"></span>
+      <a href="figures.csv" download>Figures (CSV)</a>
+      <a href="mix.csv" download>Approvals split (CSV)</a>
+      <button type="button" id="footInfo">Sources and notes</button>
+    </div>
+  </section>
+
+  <aside class="detail" id="detail" aria-labelledby="dTitle"></aside>
 </main>
 
+<dialog id="tableDlg" aria-labelledby="tableTitle"></dialog>
+<dialog id="infoDlg" aria-labelledby="infoTitle"></dialog>
 <div id="tip" role="tooltip" aria-hidden="true"></div>
-<dialog id="detail" aria-labelledby="dtitle"></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>const DATA = {"years":[{"y":2000,"label":"1421H (2000)","period":"8 Jul 2000 – Mar 2001: ICD's first period, about 9 months"},{"y":2001,"label":"1422H (2001)","period":"26 Mar 2001 – 14 Mar 2002"},{"y":2002,"label":"1423H (2002)","period":"Mar 2002 – Mar 2003"},{"y":2003,"label":"1424H (2003)","period":"Mar 2003 – 21 Feb 2004"},{"y":2004,"label":"1425H (2004)","period":"Feb 2004 – Feb 2005 (no report supplied)"},{"y":2005,"label":"1426H (2005)","period":"Feb 2005 – Jan 2006"},{"y":2006,"label":"1427H (2006)","period":"Jan 2006 – Jan 2007 (no report supplied)"},{"y":2007,"label":"1428H (2007)","period":"20 Jan 2007 – 9 Jan 2008"},{"y":2008,"label":"1429H (2008)","period":"Jan 2008 – Dec 2008 (no report supplied)"},{"y":2009,"label":"1430H (2009)","period":"Dec 2008 – Dec 2009"},{"y":2010,"label":"1431H (2010)","period":"Dec 2009 – Dec 2010 (no report supplied)"},{"y":2011,"label":"1432H (2011)","period":"Dec 2010 – 25 Nov 2011"},{"y":2012,"label":"1433H (2012)","period":"Nov 2011 – Nov 2012 (no report supplied)"},{"y":2013,"label":"1434H (2013)","period":"Nov 2012 – Nov 2013"},{"y":2014,"label":"1435H (2014)","period":"Nov 2013 – Oct 2014"},{"y":2015,"label":"1436H (2015)","period":"Oct 2014 – 13 Oct 2015"},{"y":2016,"label":"2016 (15 months)","period":"14 Oct 2015 – 31 Dec 2016: 15 months, when ICD moved to the calendar year"},{"y":2017,"label":"2017","period":"1 Jan – 31 Dec 2017"},{"y":2018,"label":"2018","period":"1 Jan – 31 Dec 2018"},{"y":2019,"label":"2019","period":"1 Jan – 31 Dec 2019"},{"y":2020,"label":"2020","period":"1 Jan – 31 Dec 2020"},{"y":2021,"label":"2021","period":"1 Jan – 31 Dec 2021"},{"y":2022,"label":"2022","period":"1 Jan – 31 Dec 2022"},{"y":2023,"label":"2023","period":"1 Jan – 31 Dec 2023"},{"y":2024,"label":"2024","period":"1 Jan – 31 Dec 2024"},{"y":2025,"label":"2025","period":"1 Jan – 31 Dec 2025"}],"groups":[{"id":"ops","name":"Operations","desc":"What ICD approved and paid out in each year, and in total since it started."},{"id":"bs","name":"Balance sheet","desc":"Size and strength at the end of each year."},{"id":"inc","name":"Income and costs","desc":"What ICD earned and spent in each year. Returns are computed on this page from the reported figures."},{"id":"cap","name":"Capital and members","desc":"The capital that members paid in or committed, and the number of member countries."}],"metrics":[{"id":"approvals","group":"ops","name":"Approvals in the year","unit":"usdm","unitLabel":"USD","kind":"flow","good":"up","desc":"Amount of new financing and investment that ICD approved during the year.","values":{"2024":{"v":663.0,"src":"AR 2024","page":"29","note":"The chart on the same page shows 633; the text, the snapshot (page 28) and the product split give 663"},"2022":{"v":525.83,"src":"AR 2022","page":"16"},"2021":{"v":243.6,"src":"AR 2021","page":"19"},"2023":{"v":531.66,"src":"AR 2023","page":"18"},"2020":{"v":306.6,"src":"AR 2020","page":"22","note":"Includes a USD 250 million COVID-19 package"},"2019":{"v":147.5,"src":"AR 2019","page":"9"},"2018":{"v":483.2,"src":"AR 2018","page":"15","note":"The AR 2024 chart (page 29) shows 473.2"},"2017":{"v":930.8,"src":"AR 2017","page":"11","note":"The AR 2019 chart shows 936 and the AR 2024 chart 841.5"},"2016":{"v":824.42,"src":"AR 2016","page":"14","note":"15 months. The AR 2019 chart shows 764"},"2015":{"v":686.5,"src":"AR 2015","page":"7","note":"The AR 2019 chart shows 631 for calendar 2015"},"2014":{"v":525.7,"src":"AR 2014","page":"8","note":"The 2015 report restates it as 503.4"},"2013":{"v":429.65,"src":"AR 2013","page":"7","note":"31 new projects and 8 capital increases"},"2012":{"v":419.0,"src":"AR 2014","page":"8","note":"Five-year highlights"},"2011":{"v":372.26,"src":"AR 2011","page":"21"},"2010":{"v":235.6,"src":"AR 2014","page":"8","note":"Five-year highlights"},"2009":{"v":391.36,"src":"AR 2009","page":"23","note":"24 new projects and 4 capital increases"},"2008":{"v":354.16,"src":"AR 2009","page":"23","note":"Table of approvals 1421H to 1430H"},"2025":{"v":555.6,"src":"AR 2025","page":"18"},"2000":{"v":35.3,"src":"AR 2000","page":"22","note":"5 operations. The table in the 1430H report (page 23) gives 7 projects, USD 35.29 million"},"2001":{"v":37.2,"src":"AR 2001","page":"24"},"2002":{"v":63.57,"src":"AR 2002","page":"25"},"2003":{"v":57.03,"src":"AR 2003","page":"25","note":"The table in the 1430H report gives 56.43"},"2004":{"v":107.43,"src":"AR 2009","page":"23","note":"Table of approvals 1421H to 1430H"},"2005":{"v":117.4,"src":"AR 2005","page":"15","note":"The table in the 1430H report gives 159.84"},"2006":{"v":143.4,"src":"AR 2009","page":"23","note":"Table of approvals 1421H to 1430H. The 1428H highlights show 102.5"},"2007":{"v":200.09,"src":"AR 2007","page":"10","note":"24 new projects and 3 increases in existing equity. The 1430H table gives 213.42"}}},{"id":"approvals_n","group":"ops","name":"Projects approved in the year","unit":"count","unitLabel":"Number","kind":"flow","good":"up","desc":"Number of operations that ICD approved during the year.","values":{"2024":{"v":24.0,"src":"AR 2024","page":"28"},"2022":{"v":19.0,"src":"AR 2022","page":"15","note":"15 finance, 2 energy and 2 industry and mining projects"},"2021":{"v":11.0,"src":"AR 2021","page":"17"},"2023":{"v":26.0,"src":"AR 2023","page":"17","note":"21 finance, 3 industry and mining, 1 transportation and 1 energy project"},"2020":{"v":8.0,"src":"AR 2020","page":"20"},"2019":{"v":11.0,"src":"AR 2019","page":"8","note":"6 line of finance, 3 term finance and 2 institutional equity projects"},"2018":{"v":19.0,"src":"AR 2018","page":"15","note":"Plus one regional project"},"2017":{"v":44.0,"src":"AR 2017","page":"10"},"2016":{"v":38.0,"src":"AR 2016","page":"10","note":"15 months"},"2015":{"v":34.0,"src":"AR 2015","page":"8"},"2014":{"v":37.0,"src":"AR 2014","page":"8"},"2013":{"v":31.0,"src":"AR 2013","page":"7","note":"New projects; 8 capital increases in existing equity come on top"},"2012":{"v":26.0,"src":"AR 2014","page":"8","note":"Five-year highlights"},"2011":{"v":18.0,"src":"AR 2014","page":"8","note":"Five-year highlights"},"2010":{"v":16.0,"src":"AR 2014","page":"8","note":"Five-year highlights"},"2009":{"v":24.0,"src":"AR 2009","page":"23"},"2008":{"v":33.0,"src":"AR 2009","page":"23","note":"Table of approvals 1421H to 1430H"},"2025":{"v":22.0,"src":"AR 2025","page":"17"},"2000":{"v":5.0,"src":"AR 2000","page":"22","note":"The table in the 1430H report gives 7"},"2001":{"v":5.0,"src":"AR 2001","page":"5","note":"Five investment operations"},"2002":{"v":11.0,"src":"AR 2002","page":"25","note":"The table in the 1430H report gives 12"},"2003":{"v":11.0,"src":"AR 2003","page":"25","note":"The table in the 1430H report gives 14"},"2004":{"v":18.0,"src":"AR 2009","page":"23","note":"Table of approvals 1421H to 1430H"},"2005":{"v":22.0,"src":"AR 2005","page":"15","note":"6 term financing, 8 equity, 6 corporate financing and 2 line of finance. The 1430H table gives 24"},"2006":{"v":22.0,"src":"AR 2009","page":"23","note":"Table of approvals 1421H to 1430H"},"2007":{"v":24.0,"src":"AR 2007","page":"10","note":"New projects. The 1430H table gives 25"}}},{"id":"disbursements","group":"ops","name":"Disbursements in the year","unit":"usdm","unitLabel":"USD","kind":"flow","good":"up","desc":"Amount that ICD paid out to its clients and projects during the year.","values":{"2024":{"v":526.76,"src":"AR 2024","page":"30"},"2022":{"v":310.53,"src":"AR 2022","page":"16"},"2021":{"v":208.71,"src":"AR 2021","page":"20"},"2023":{"v":438.78,"src":"AR 2023","page":"20"},"2020":{"v":135.48,"src":"AR 2020","page":"22","note":"The CEO message on page 9 says USD 136.04 million"},"2019":{"v":220.0,"src":"AR 2019","page":"9"},"2018":{"v":538.4,"src":"AR 2024","page":"29","note":"Chart in the 2024 report; the AR 2019 chart (page 9) shows 538. The 2018 report gives no figure"},"2017":{"v":292.0,"src":"AR 2017","page":"14","note":"Excludes disbursements by funds under ICD management. The AR 2019 and AR 2024 charts show 299"},"2016":{"v":462.35,"src":"AR 2016","page":"15","note":"15 months. The AR 2019 chart shows 422"},"2015":{"v":289.51,"src":"AR 2015","page":"7"},"2014":{"v":360.4,"src":"AR 2014","page":"8"},"2013":{"v":308.5,"src":"AR 2013","page":"22"},"2012":{"v":112.4,"src":"AR 2013","page":"22"},"2011":{"v":145.25,"src":"AR 2011","page":"20","note":"The 2014 report shows 142.45"},"2010":{"v":76.03,"src":"AR 2011","page":"20"},"2009":{"v":133.92,"src":"AR 2009","page":"23","note":"Chart values"},"2008":{"v":140.78,"src":"AR 2009","page":"23","note":"Chart values; the highest year up to then"},"2000":{"v":0.0,"src":"AR 2009","page":"23","note":"No disbursement in the first period (chart of disbursements 1421H to 1430H)"},"2001":{"v":20.5,"src":"AR 2001","page":"24"},"2002":{"v":30.38,"src":"AR 2002","page":"29","note":"Operational disbursement"},"2003":{"v":24.79,"src":"AR 2003","page":"5","note":"Cumulative disbursement rose from 49.49 to 74.28 (page 28 says about USD 25 million)"},"2004":{"v":72.1,"src":"AR 2005","page":"15"},"2005":{"v":71.3,"src":"AR 2005","page":"15"},"2006":{"v":107.48,"src":"AR 2007","page":"17","note":"The 1430H chart shows 106.21"},"2007":{"v":74.09,"src":"AR 2007","page":"10","note":"The 1430H chart shows 69.97"}}},{"id":"cum_approvals","group":"ops","name":"Cumulative approvals","unit":"usdm","unitLabel":"USD","kind":"stock","good":"up","desc":"Amount approved since ICD started, as each report gives it. Reports count it in different ways (gross, or without cancelled projects), so a drop is not always a real change.","values":{"2024":{"v":7580.0,"src":"AR 2024","page":"31","note":"About USD 7.58 billion"},"2022":{"v":7610.0,"src":"AR 2022","page":"18","note":"USD 7.61 billion"},"2021":{"v":7080.0,"src":"AR 2021","page":"20","note":"More than USD 7.08 billion"},"2023":{"v":6920.0,"src":"AR 2023","page":"21","note":"About USD 6.92 billion. Lower than the 2022 report's USD 7.61 billion: the 2023 report counts fewer projects (451)"},"2020":{"v":6800.0,"src":"AR 2020","page":"24","note":"More than USD 6.8 billion"},"2019":{"v":6500.0,"src":"AR 2019","page":"22","note":"Around USD 6.5 billion"},"2018":{"v":6400.0,"src":"AR 2018","page":"11","note":"Around USD 6.4 billion (gross)"},"2017":{"v":5890.0,"src":"AR 2017","page":"12","note":"USD 5.89 billion gross"},"2016":{"v":4960.0,"src":"AR 2016","page":"12","note":"USD 4.96 billion gross"},"2015":{"v":4040.0,"src":"AR 2015","page":"8","note":"USD 4.04 billion gross"},"2014":{"v":3440.84,"src":"AR 2014","page":"37","note":"Annex 1 grand total"},"2013":{"v":3000.0,"src":"AR 2013","page":"7","note":"Over USD 3 billion"},"2011":{"v":2170.64,"src":"AR 2011","page":"19"},"2009":{"v":1562.67,"src":"AR 2009","page":"23"},"2008":{"v":1170.0,"src":"AR 2009","page":"22","note":"USD 1.17 billion"},"2025":{"v":7100.0,"src":"AR 2025","page":"22","note":"Approximately USD 7.1 billion"},"2000":{"v":35.29,"src":"AR 2001","page":"24"},"2001":{"v":72.49,"src":"AR 2001","page":"24"},"2002":{"v":136.07,"src":"AR 2002","page":"25"},"2003":{"v":193.66,"src":"AR 2003","page":"25"},"2004":{"v":233.8,"src":"AR 2005","page":"15","note":"Excluding 11 cancelled projects"},"2005":{"v":351.2,"src":"AR 2005","page":"15","note":"Excluding 12 cancelled projects"},"2006":{"v":603.74,"src":"AR 2007","page":"10","note":"Gross (including cancelled projects)"},"2007":{"v":803.83,"src":"AR 2007","page":"10","note":"Gross (including cancelled projects)"}}},{"id":"cum_disbursements","group":"ops","name":"Cumulative disbursements","unit":"usdm","unitLabel":"USD","kind":"stock","good":"up","desc":"Amount paid out since ICD started, as each report gives it.","values":{"2024":{"v":5040.0,"src":"AR 2024","page":"31","note":"About USD 5.04 billion (the same page also says \"over USD 5.06 billion\")"},"2022":{"v":4070.0,"src":"AR 2022","page":"19","note":"About USD 4.07 billion"},"2021":{"v":3750.0,"src":"AR 2021","page":"20","note":"More than USD 3.75 billion"},"2023":{"v":4510.0,"src":"AR 2023","page":"21","note":"Over USD 4.51 billion"},"2020":{"v":3500.0,"src":"AR 2020","page":"24","note":"More than USD 3.5 billion"},"2019":{"v":3400.0,"src":"AR 2019","page":"22","note":"Around USD 3.4 billion"},"2018":{"v":3200.0,"src":"AR 2018","page":"11","note":"Exceeded USD 3.2 billion (gross)"},"2017":{"v":2650.0,"src":"AR 2017","page":"8","note":"USD 2.65 billion"},"2016":{"v":2400.0,"src":"AR 2016","page":"13","note":"Almost USD 2.4 billion"},"2015":{"v":1960.0,"src":"AR 2015","page":"8","note":"USD 1.96 billion"},"2014":{"v":1754.4,"src":"AR 2014","page":"37","note":"Annex 1 grand total"},"2013":{"v":1320.0,"src":"AR 2013","page":"20","note":"USD 1.32 billion"},"2011":{"v":896.72,"src":"AR 2011","page":"19"},"2009":{"v":668.39,"src":"AR 2009","page":"22"},"2008":{"v":534.47,"src":"AR 2009","page":"23","note":"Chart values"},"2025":{"v":5600.0,"src":"AR 2025","page":"22","note":"More than USD 5.6 billion"},"2000":{"v":0.0,"src":"AR 2009","page":"23"},"2001":{"v":20.5,"src":"AR 2001","page":"24"},"2002":{"v":49.49,"src":"AR 2003","page":"5","note":"Stated in the next report"},"2003":{"v":74.28,"src":"AR 2003","page":"5"},"2004":{"v":146.0,"src":"AR 2005","page":"16","note":"About USD 146 million"},"2005":{"v":217.4,"src":"AR 2005","page":"15"},"2006":{"v":323.73,"src":"AR 2009","page":"23","note":"Chart values"},"2007":{"v":399.34,"src":"AR 2007","page":"10"}}},{"id":"total_assets","group":"bs","name":"Total assets","unit":"usdm","unitLabel":"USD","kind":"stock","good":"up","desc":"Everything ICD owns at the end of the year, from the statement of financial position.","values":{"2024":{"v":3624.65,"src":"AR 2024","page":"57","note":"Consolidated statement of financial position"},"2022":{"v":2882.57,"src":"AR 2022","page":"73","note":"Separate statement of financial position"},"2021":{"v":2964.88,"src":"AR 2021","page":"77"},"2023":{"v":3218.23,"src":"AR 2023","page":"78","note":"Consolidated statement of financial position (Group). From 2023 the statements include subsidiaries"},"2020":{"v":3267.83,"src":"AR 2020","page":"71"},"2019":{"v":2529.1,"src":"AR 2019","page":"57"},"2018":{"v":3070.83,"src":"AR 2018","page":"76"},"2017":{"v":3000.66,"src":"AR 2017","page":"55"},"2016":{"v":2576.06,"src":"AR 2016","page":"63"},"2015":{"v":1710.29,"src":"AR 2015","page":"7"},"2014":{"v":1522.07,"src":"AR 2014","page":"61"},"2013":{"v":1217.45,"src":"AR 2013","page":"36","note":"Financial summary"},"2012":{"v":989.11,"src":"AR 2013","page":"36","note":"Comparative in the next report (no 1433H report supplied)"},"2011":{"v":844.75,"src":"AR 2011","page":"37"},"2010":{"v":717.07,"src":"AR 2011","page":"37","note":"Comparative in the next report (no 1431H report supplied)"},"2009":{"v":655.01,"src":"AR 2009","page":"36"},"2008":{"v":472.81,"src":"AR 2009","page":"36","note":"Comparative in the next report (no 1429H report supplied)"},"2025":{"v":3249.61,"src":"AR 2025","page":"88","note":"Consolidated statement of financial position (Group)"},"2000":{"v":91.24,"src":"AR 2001","page":"31","note":"Comparative in the 1422H statement (read from the scan). First period: about 9 months from 8 July 2000"},"2001":{"v":194.34,"src":"AR 2001","page":"31","note":"Read from the scan"},"2002":{"v":277.41,"src":"AR 2002","page":"32"},"2003":{"v":284.98,"src":"AR 2003","page":"29","note":"Financial summary"},"2004":{"v":314.31,"src":"AR 2005","page":"17","note":"Comparative in the next report (no 1425H report supplied); read from the scan"},"2005":{"v":320.36,"src":"AR 2005","page":"17","note":"Financial highlights; read from the scan"},"2006":{"v":367.59,"src":"AR 2007","page":"17","note":"Comparative in the next report (no 1427H report supplied)"},"2007":{"v":420.47,"src":"AR 2007","page":"17","note":"Financial highlights; read from the scan"}}},{"id":"liquid_assets","group":"bs","name":"Liquid assets","unit":"usdm","unitLabel":"USD","kind":"stock","good":"","desc":"Cash, placements with banks and sukuk held for liquidity, from the financial highlights.","values":{"2024":{"v":1990.0,"src":"AR 2024","page":"53","note":"Financial highlights (rounded)"},"2022":{"v":1723.2,"src":"AR 2022","page":"65","note":"Financial highlights"},"2021":{"v":1893.12,"src":"AR 2021","page":"75","note":"Financial highlights (the 2022 report restates it as 1897.89)"},"2023":{"v":1765.77,"src":"AR 2023","page":"71","note":"Financial highlights"},"2020":{"v":2189.0,"src":"AR 2020","page":"69","note":"Financial highlights"},"2019":{"v":1180.84,"src":"AR 2019","page":"55","note":"Financial highlights"},"2018":{"v":1531.38,"src":"AR 2018","page":"72","note":"Financial highlights"},"2017":{"v":1296.63,"src":"AR 2017","page":"52","note":"Financial highlights"},"2016":{"v":1265.66,"src":"AR 2016","page":"58","note":"Financial highlights (the 2017 report restates it as 841.56)"},"2015":{"v":436.5,"src":"AR 2015","page":"7","note":"Financial highlights (the 2016 report restates it as 450.05)"},"2014":{"v":335.64,"src":"AR 2014","page":"8","note":"Financial highlights"},"2013":{"v":207.11,"src":"AR 2013","page":"36"},"2012":{"v":280.57,"src":"AR 2013","page":"36","note":"Comparative in the next report"},"2011":{"v":186.33,"src":"AR 2014","page":"8","note":"Five-year highlights"},"2010":{"v":184.64,"src":"AR 2014","page":"8","note":"Five-year highlights"},"2009":{"v":139.76,"src":"AR 2009","page":"33","note":"Financial highlights"},"2008":{"v":60.21,"src":"AR 2009","page":"33","note":"Comparative in the next report"},"2025":{"v":1509.0,"src":"AR 2025","page":"80","note":"Financial highlights (rounded)"},"2004":{"v":138.84,"src":"AR 2005","page":"17","note":"Comparative in the next report"},"2005":{"v":124.35,"src":"AR 2005","page":"17"},"2006":{"v":101.87,"src":"AR 2007","page":"17","note":"Comparative in the next report"},"2007":{"v":109.22,"src":"AR 2007","page":"17"}}},{"id":"operating_assets","group":"bs","name":"Financing and equity investments","unit":"usdm","unitLabel":"USD","kind":"stock","good":"up","desc":"Net operating assets: ICD's financing to clients and its equity investments, from the financial highlights.","values":{"2024":{"v":1286.0,"src":"AR 2024","page":"53","note":"Financial highlights (rounded)"},"2022":{"v":1127.41,"src":"AR 2022","page":"65","note":"Financial highlights"},"2021":{"v":1023.8,"src":"AR 2021","page":"75","note":"Financial highlights"},"2023":{"v":1175.76,"src":"AR 2023","page":"71","note":"Financial highlights"},"2020":{"v":1029.4,"src":"AR 2020","page":"69","note":"Financial highlights"},"2019":{"v":1258.5,"src":"AR 2019","page":"55","note":"Financial highlights"},"2018":{"v":1450.49,"src":"AR 2018","page":"72","note":"Financial highlights"},"2017":{"v":1537.88,"src":"AR 2017","page":"52","note":"Financial highlights (the 2018 report restates it as 1572.53)"},"2016":{"v":1122.79,"src":"AR 2016","page":"58","note":"Financial highlights"},"2015":{"v":1121.77,"src":"AR 2015","page":"7","note":"Financial highlights (the 2016 report restates it as 1108.22)"},"2014":{"v":1034.77,"src":"AR 2014","page":"8","note":"Financial highlights"},"2013":{"v":873.59,"src":"AR 2014","page":"8","note":"Five-year highlights in the next report"},"2012":{"v":574.97,"src":"AR 2014","page":"8","note":"Five-year highlights"},"2011":{"v":507.69,"src":"AR 2014","page":"8","note":"Five-year highlights"},"2010":{"v":406.97,"src":"AR 2014","page":"8","note":"Five-year highlights"},"2009":{"v":386.8,"src":"AR 2009","page":"33","note":"Term financing 189.31 + equity investments 197.49"},"2008":{"v":326.01,"src":"AR 2009","page":"33","note":"Term financing 163.72 + equity investments 162.29"},"2025":{"v":1594.0,"src":"AR 2025","page":"80","note":"Financial highlights (rounded)"},"2004":{"v":143.6,"src":"AR 2005","page":"17","note":"Term financing 76.05 + equity investments 67.55"},"2005":{"v":166.44,"src":"AR 2005","page":"17","note":"Term financing 98.86 + equity investments 67.58"},"2006":{"v":246.32,"src":"AR 2007","page":"17","note":"Term financing 128.80 + equity investments 117.52"},"2007":{"v":279.01,"src":"AR 2007","page":"17","note":"Term financing 141.65 + equity investments 137.36"}}},{"id":"total_liabilities","group":"bs","name":"Total liabilities","unit":"usdm","unitLabel":"USD","kind":"stock","good":"","desc":"Everything ICD owes at the end of the year, mostly sukuk and other borrowing.","values":{"2024":{"v":2424.52,"src":"AR 2024","page":"57"},"2022":{"v":1789.28,"src":"AR 2022","page":"73"},"2021":{"v":1885.53,"src":"AR 2021","page":"77"},"2023":{"v":2064.83,"src":"AR 2023","page":"78","note":"Consolidated (Group)"},"2020":{"v":2272.38,"src":"AR 2020","page":"71"},"2019":{"v":1562.21,"src":"AR 2019","page":"57"},"2018":{"v":2066.84,"src":"AR 2018","page":"76"},"2017":{"v":1938.15,"src":"AR 2017","page":"55"},"2016":{"v":1552.5,"src":"AR 2016","page":"63"},"2015":{"v":694.43,"src":"AR 2015","page":"30","note":"Total assets less members' equity; includes USD 683.55 million long-term borrowing"},"2014":{"v":553.16,"src":"AR 2014","page":"61"},"2013":{"v":323.99,"src":"AR 2013","page":"36"},"2012":{"v":218.88,"src":"AR 2013","page":"36","note":"Comparative in the next report"},"2011":{"v":155.44,"src":"AR 2011","page":"37"},"2010":{"v":144.44,"src":"AR 2011","page":"37","note":"Comparative in the next report"},"2009":{"v":140.57,"src":"AR 2009","page":"36"},"2008":{"v":15.31,"src":"AR 2009","page":"36","note":"Comparative in the next report"},"2025":{"v":1977.35,"src":"AR 2025","page":"88","note":"Consolidated (Group)"},"2000":{"v":0.45,"src":"AR 2001","page":"31","note":"Accounts payable and other liabilities"},"2001":{"v":8.02,"src":"AR 2001","page":"31"},"2002":{"v":2.82,"src":"AR 2002","page":"32"},"2003":{"v":3.1,"src":"AR 2003","page":"29"},"2004":{"v":2.45,"src":"AR 2005","page":"17","note":"Comparative in the next report"},"2005":{"v":8.73,"src":"AR 2005","page":"17"},"2006":{"v":15.07,"src":"AR 2007","page":"17","note":"Comparative in the next report"},"2007":{"v":21.17,"src":"AR 2007","page":"17"}}},{"id":"total_equity","group":"bs","name":"Members' equity","unit":"usdm","unitLabel":"USD","kind":"stock","good":"up","desc":"Capital, reserves and retained earnings of the members at the end of the year.","values":{"2024":{"v":1200.14,"src":"AR 2024","page":"57","note":"Total members' equity"},"2022":{"v":1093.29,"src":"AR 2022","page":"73","note":"Total members' equity"},"2021":{"v":1079.35,"src":"AR 2021","page":"77","note":"Total members' equity"},"2023":{"v":1153.4,"src":"AR 2023","page":"78","note":"Total members' equity (Group)"},"2020":{"v":995.45,"src":"AR 2020","page":"71","note":"Total members' equity"},"2019":{"v":966.89,"src":"AR 2019","page":"57","note":"Total members' equity"},"2018":{"v":1003.99,"src":"AR 2018","page":"76","note":"Total members' equity"},"2017":{"v":1062.51,"src":"AR 2017","page":"55","note":"Total members' equity"},"2016":{"v":1023.56,"src":"AR 2016","page":"63","note":"Total members' equity"},"2015":{"v":1015.86,"src":"AR 2015","page":"30","note":"Total members' equity"},"2014":{"v":968.91,"src":"AR 2014","page":"61","note":"Total members' equity"},"2013":{"v":893.46,"src":"AR 2013","page":"36"},"2012":{"v":770.23,"src":"AR 2013","page":"36","note":"Comparative in the next report"},"2011":{"v":689.31,"src":"AR 2011","page":"37","note":"Total members' equity"},"2010":{"v":572.63,"src":"AR 2011","page":"37","note":"Comparative in the next report"},"2009":{"v":514.44,"src":"AR 2009","page":"36","note":"Total members' equity"},"2008":{"v":457.49,"src":"AR 2009","page":"36","note":"Comparative in the next report"},"2025":{"v":1272.26,"src":"AR 2025","page":"88","note":"Total members' equity (Group)"},"2000":{"v":90.79,"src":"AR 2001","page":"31","note":"Paid-up capital 88.13 + reserve 2.66"},"2001":{"v":186.32,"src":"AR 2001","page":"31","note":"Paid-up capital 179.27 + reserve 7.05"},"2002":{"v":274.59,"src":"AR 2002","page":"32","note":"Total members' equity"},"2003":{"v":281.88,"src":"AR 2003","page":"29","note":"Total assets less total liabilities"},"2004":{"v":311.86,"src":"AR 2005","page":"17","note":"Comparative in the next report"},"2005":{"v":311.63,"src":"AR 2005","page":"17"},"2006":{"v":352.52,"src":"AR 2007","page":"17","note":"Comparative in the next report"},"2007":{"v":399.3,"src":"AR 2007","page":"17"}}},{"id":"equity_ratio","group":"bs","name":"Equity to assets","unit":"pct","unitLabel":"Percent","kind":"ratio","good":"up","desc":"Members' equity divided by total assets at the end of the year.","values":{"2000":{"v":0.995068,"calc":"members' equity ÷ total assets"},"2001":{"v":0.958732,"calc":"members' equity ÷ total assets"},"2002":{"v":0.989835,"calc":"members' equity ÷ total assets"},"2003":{"v":0.989122,"calc":"members' equity ÷ total assets"},"2004":{"v":0.992205,"calc":"members' equity ÷ total assets"},"2005":{"v":0.972749,"calc":"members' equity ÷ total assets"},"2006":{"v":0.959003,"calc":"members' equity ÷ total assets"},"2007":{"v":0.949652,"calc":"members' equity ÷ total assets"},"2008":{"v":0.967598,"calc":"members' equity ÷ total assets"},"2009":{"v":0.785393,"calc":"members' equity ÷ total assets"},"2010":{"v":0.798569,"calc":"members' equity ÷ total assets"},"2011":{"v":0.815993,"calc":"members' equity ÷ total assets"},"2012":{"v":0.77871,"calc":"members' equity ÷ total assets"},"2013":{"v":0.733878,"calc":"members' equity ÷ total assets"},"2014":{"v":0.636574,"calc":"members' equity ÷ total assets"},"2015":{"v":0.593969,"calc":"members' equity ÷ total assets"},"2016":{"v":0.397335,"calc":"members' equity ÷ total assets"},"2017":{"v":0.354092,"calc":"members' equity ÷ total assets"},"2018":{"v":0.326944,"calc":"members' equity ÷ total assets"},"2019":{"v":0.382306,"calc":"members' equity ÷ total assets"},"2020":{"v":0.304621,"calc":"members' equity ÷ total assets"},"2021":{"v":0.364045,"calc":"members' equity ÷ total assets"},"2022":{"v":0.379276,"calc":"members' equity ÷ total assets"},"2023":{"v":0.358396,"calc":"members' equity ÷ total assets"},"2024":{"v":0.331105,"calc":"members' equity ÷ total assets"},"2025":{"v":0.391512,"calc":"members' equity ÷ total assets"}}},{"id":"net_income","group":"inc","name":"Net income","unit":"usdm","unitLabel":"USD","kind":"flow","good":"up","desc":"Net income (or loss) for the year, from the income statement.","values":{"2024":{"v":23.5,"src":"AR 2024","page":"58","note":"Net income for the year (consolidated)"},"2022":{"v":11.93,"src":"AR 2022","page":"74","note":"Net profit for the year"},"2021":{"v":8.61,"src":"AR 2021","page":"78","note":"Net profit for the year"},"2023":{"v":9.31,"src":"AR 2023","page":"79","note":"Net profit for the year (Group); 7.85 attributable to ICD shareholders"},"2020":{"v":-15.23,"src":"AR 2020","page":"72","note":"Net loss"},"2019":{"v":-105.85,"src":"AR 2019","page":"57","note":"Net loss"},"2018":{"v":-325.59,"src":"AR 2018","page":"77","note":"Net loss"},"2017":{"v":-107.02,"src":"AR 2017","page":"56","note":"Net loss"},"2016":{"v":20.09,"src":"AR 2016","page":"64","note":"15-month financial year (14 Oct 2015 to 31 Dec 2016)"},"2015":{"v":20.51,"src":"AR 2015","page":"7"},"2014":{"v":26.26,"src":"AR 2014","page":"62"},"2013":{"v":24.25,"src":"AR 2013","page":"36"},"2012":{"v":9.46,"src":"AR 2013","page":"36","note":"Comparative in the next report (the 2015 report restates it as 12.25)"},"2011":{"v":-32.64,"src":"AR 2011","page":"38","note":"Net loss after USD 33.6 million of provisions and impairment"},"2010":{"v":8.19,"src":"AR 2011","page":"38","note":"Comparative in the next report"},"2009":{"v":20.1,"src":"AR 2009","page":"38"},"2008":{"v":25.39,"src":"AR 2009","page":"38","note":"Comparative in the next report"},"2025":{"v":34.94,"src":"AR 2025","page":"89","note":"Net income for the year (Group)"},"2000":{"v":2.66,"src":"AR 2001","page":"32","note":"About 9 months (8 July 2000 to 25 March 2001)"},"2001":{"v":4.39,"src":"AR 2001","page":"32"},"2002":{"v":0.93,"src":"AR 2002","page":"33"},"2003":{"v":2.5,"src":"AR 2003","page":"29"},"2004":{"v":6.67,"src":"AR 2005","page":"17","note":"Comparative in the next report"},"2005":{"v":8.13,"src":"AR 2005","page":"17"},"2006":{"v":16.74,"src":"AR 2007","page":"17","note":"Comparative in the next report"},"2007":{"v":23.1,"src":"AR 2007","page":"17"}}},{"id":"opex","group":"inc","name":"Staff and administrative costs","unit":"usdm","unitLabel":"USD","kind":"flow","good":"down","desc":"Staff costs and other administrative expenses (from 2016 also the small depreciation of ICD's own property). Funding costs, provisions and the depreciation of leased assets are not included.","values":{"2024":{"v":54.0,"src":"AR 2024","page":"58","note":"Staff costs, other administrative expenses and depreciation"},"2022":{"v":42.67,"src":"AR 2022","page":"74","note":"Staff costs, other administrative expenses and depreciation"},"2021":{"v":46.0,"src":"AR 2021","page":"78","note":"Staff costs, other administrative expenses and depreciation"},"2023":{"v":50.81,"src":"AR 2023","page":"79","note":"Staff costs, other administrative expenses and depreciation"},"2020":{"v":47.35,"src":"AR 2020","page":"72","note":"Staff costs, other administrative expenses and depreciation"},"2019":{"v":53.56,"src":"AR 2019","page":"57","note":"Staff costs, other administrative expenses and depreciation"},"2018":{"v":43.92,"src":"AR 2018","page":"77","note":"Staff costs, other administrative expenses and depreciation"},"2017":{"v":45.08,"src":"AR 2017","page":"56","note":"Staff cost, other administrative expenses and depreciation"},"2016":{"v":50.27,"src":"AR 2016","page":"64","note":"15 months. Staff cost, other administrative expenses and depreciation"},"2015":{"v":36.36,"src":"AR 2015","page":"29","note":"Staff cost 26.51 + other administrative expenses 9.85"},"2014":{"v":34.15,"src":"AR 2014","page":"62","note":"Staff cost 23.18 + other administrative expenses 10.97"},"2013":{"v":26.69,"src":"AR 2013","page":"36","note":"Staff costs 18.84 + other administrative expenses 7.85"},"2012":{"v":25.52,"src":"AR 2013","page":"36","note":"Staff costs 16.78 + other administrative expenses 8.74"},"2011":{"v":21.49,"src":"AR 2011","page":"38","note":"Staff cost 15.59 + other administrative expenses 5.90"},"2010":{"v":15.85,"src":"AR 2011","page":"38","note":"Staff cost 10.45 + other administrative expenses 5.40"},"2009":{"v":11.73,"src":"AR 2009","page":"33","note":"Staff costs 7.44 + administrative expenses 4.29"},"2008":{"v":8.3,"src":"AR 2009","page":"33","note":"Staff costs 5.63 + administrative expenses 2.67"},"2025":{"v":58.53,"src":"AR 2025","page":"89","note":"Staff costs, other administrative expenses and depreciation"},"2000":{"v":1.21,"src":"AR 2001","page":"32","note":"Staff cost 0.57 + administrative expenses 0.64"},"2001":{"v":1.88,"src":"AR 2001","page":"32","note":"Staff cost 1.06 + administrative expenses 0.82"},"2002":{"v":3.88,"src":"AR 2002","page":"33","note":"Staff cost 2.27 + administrative expenses 1.61"},"2003":{"v":4.64,"src":"AR 2003","page":"29","note":"Staff costs 2.99 + administrative expenses 1.65"},"2004":{"v":5.6,"src":"AR 2005","page":"17","note":"Staff cost 3.79 + administrative expenses 1.80"},"2005":{"v":6.03,"src":"AR 2005","page":"17","note":"Staff cost 3.85 + administrative expenses 2.18"},"2006":{"v":6.32,"src":"AR 2007","page":"17","note":"Staff cost 4.72 + administrative expenses 1.60"},"2007":{"v":6.85,"src":"AR 2007","page":"17","note":"Staff cost 4.88 + administrative expenses 1.97"}}},{"id":"roe","group":"inc","name":"Return on equity","unit":"pct","unitLabel":"Percent","kind":"ratio","good":"up","desc":"Net income divided by the average members' equity at the start and the end of the year.","values":{"2001":{"v":0.031684,"calc":"net income ÷ average members' equity (this and the previous year)"},"2002":{"v":0.004035,"calc":"net income ÷ average members' equity (this and the previous year)"},"2003":{"v":0.008985,"calc":"net income ÷ average members' equity (this and the previous year)"},"2004":{"v":0.022468,"calc":"net income ÷ average members' equity (this and the previous year)"},"2005":{"v":0.026079,"calc":"net income ÷ average members' equity (this and the previous year)"},"2006":{"v":0.05041,"calc":"net income ÷ average members' equity (this and the previous year)"},"2007":{"v":0.061451,"calc":"net income ÷ average members' equity (this and the previous year)"},"2008":{"v":0.059268,"calc":"net income ÷ average members' equity (this and the previous year)"},"2009":{"v":0.041361,"calc":"net income ÷ average members' equity (this and the previous year)"},"2010":{"v":0.015068,"calc":"net income ÷ average members' equity (this and the previous year)"},"2011":{"v":-0.05173,"calc":"net income ÷ average members' equity (this and the previous year)"},"2012":{"v":0.012963,"calc":"net income ÷ average members' equity (this and the previous year)"},"2013":{"v":0.029152,"calc":"net income ÷ average members' equity (this and the previous year)"},"2014":{"v":0.028201,"calc":"net income ÷ average members' equity (this and the previous year)"},"2015":{"v":0.020667,"calc":"net income ÷ average members' equity (this and the previous year)"},"2016":{"v":0.019702,"calc":"net income ÷ average members' equity (this and the previous year)"},"2017":{"v":-0.102604,"calc":"net income ÷ average members' equity (this and the previous year)"},"2018":{"v":-0.315113,"calc":"net income ÷ average members' equity (this and the previous year)"},"2019":{"v":-0.107414,"calc":"net income ÷ average members' equity (this and the previous year)"},"2020":{"v":-0.015522,"calc":"net income ÷ average members' equity (this and the previous year)"},"2021":{"v":0.0083,"calc":"net income ÷ average members' equity (this and the previous year)"},"2022":{"v":0.010982,"calc":"net income ÷ average members' equity (this and the previous year)"},"2023":{"v":0.008288,"calc":"net income ÷ average members' equity (this and the previous year)"},"2024":{"v":0.01997,"calc":"net income ÷ average members' equity (this and the previous year)"},"2025":{"v":0.028264,"calc":"net income ÷ average members' equity (this and the previous year)"}}},{"id":"roa","group":"inc","name":"Return on assets","unit":"pct","unitLabel":"Percent","kind":"ratio","good":"up","desc":"Net income divided by the average total assets at the start and the end of the year.","values":{"2001":{"v":0.030744,"calc":"net income ÷ average total assets (this and the previous year)"},"2002":{"v":0.003943,"calc":"net income ÷ average total assets (this and the previous year)"},"2003":{"v":0.008891,"calc":"net income ÷ average total assets (this and the previous year)"},"2004":{"v":0.02226,"calc":"net income ÷ average total assets (this and the previous year)"},"2005":{"v":0.02562,"calc":"net income ÷ average total assets (this and the previous year)"},"2006":{"v":0.048666,"calc":"net income ÷ average total assets (this and the previous year)"},"2007":{"v":0.058625,"calc":"net income ÷ average total assets (this and the previous year)"},"2008":{"v":0.056847,"calc":"net income ÷ average total assets (this and the previous year)"},"2009":{"v":0.035644,"calc":"net income ÷ average total assets (this and the previous year)"},"2010":{"v":0.011938,"calc":"net income ÷ average total assets (this and the previous year)"},"2011":{"v":-0.041797,"calc":"net income ÷ average total assets (this and the previous year)"},"2012":{"v":0.010317,"calc":"net income ÷ average total assets (this and the previous year)"},"2013":{"v":0.02198,"calc":"net income ÷ average total assets (this and the previous year)"},"2014":{"v":0.019171,"calc":"net income ÷ average total assets (this and the previous year)"},"2015":{"v":0.01269,"calc":"net income ÷ average total assets (this and the previous year)"},"2016":{"v":0.009374,"calc":"net income ÷ average total assets (this and the previous year)"},"2017":{"v":-0.038381,"calc":"net income ÷ average total assets (this and the previous year)"},"2018":{"v":-0.107252,"calc":"net income ÷ average total assets (this and the previous year)"},"2019":{"v":-0.037804,"calc":"net income ÷ average total assets (this and the previous year)"},"2020":{"v":-0.005255,"calc":"net income ÷ average total assets (this and the previous year)"},"2021":{"v":0.002763,"calc":"net income ÷ average total assets (this and the previous year)"},"2022":{"v":0.00408,"calc":"net income ÷ average total assets (this and the previous year)"},"2023":{"v":0.003052,"calc":"net income ÷ average total assets (this and the previous year)"},"2024":{"v":0.006868,"calc":"net income ÷ average total assets (this and the previous year)"},"2025":{"v":0.010165,"calc":"net income ÷ average total assets (this and the previous year)"}}},{"id":"paid_up","group":"cap","name":"Paid-up capital","unit":"usdm","unitLabel":"USD","kind":"stock","good":"up","desc":"Capital that members have paid in, at the end of the year.","values":{"2024":{"v":1589.51,"src":"AR 2024","page":"85","note":"Note 21"},"2022":{"v":1586.74,"src":"AR 2022","page":"119","note":"Note 20"},"2021":{"v":1582.92,"src":"AR 2021","page":"115","note":"Note 19"},"2023":{"v":1587.55,"src":"AR 2023","page":"122","note":"Note 21"},"2020":{"v":1525.45,"src":"AR 2020","page":"102","note":"Note 18"},"2019":{"v":1394.38,"src":"AR 2019","page":"70","note":"Paid-up capital note"},"2018":{"v":1310.93,"src":"AR 2018","page":"105","note":"Paid-up capital note"},"2017":{"v":1047.41,"src":"AR 2017","page":"80","note":"Paid-up capital note"},"2016":{"v":882.37,"src":"AR 2016","page":"84","note":"Paid-up capital note"},"2015":{"v":865.43,"src":"AR 2015","page":"30"},"2014":{"v":799.0,"src":"AR 2014","page":"78"},"2013":{"v":749.81,"src":"AR 2014","page":"78","note":"Comparative in the next report"},"2012":{"v":650.83,"src":"AR 2014","page":"51","note":"Five-year balance sheet"},"2011":{"v":565.82,"src":"AR 2011","page":"55"},"2010":{"v":460.24,"src":"AR 2011","page":"55","note":"Comparative in the next report"},"2009":{"v":401.64,"src":"AR 2009","page":"51"},"2008":{"v":357.36,"src":"AR 2009","page":"51","note":"Comparative in the next report"},"2025":{"v":1589.51,"src":"AR 2025","page":"141","note":"Note 21"},"2000":{"v":88.13,"src":"AR 2001","page":"31"},"2001":{"v":179.27,"src":"AR 2001","page":"31"},"2002":{"v":266.6,"src":"AR 2002","page":"32"},"2003":{"v":271.4,"src":"AR 2003","page":"28"},"2004":{"v":275.4,"src":"AR 2005","page":"17"},"2005":{"v":282.21,"src":"AR 2005","page":"17"},"2006":{"v":300.0,"src":"AR 2007","page":"4","note":"Stated in the CEO letter of the next report"},"2007":{"v":330.0,"src":"AR 2007","page":"4","note":"CEO letter"}}},{"id":"subscribed","group":"cap","name":"Subscribed capital","unit":"usdm","unitLabel":"USD","kind":"stock","good":"up","desc":"Capital that members have committed to pay, at the end of the year.","values":{"2024":{"v":1720.34,"src":"AR 2024","page":"85","note":"Note 21"},"2022":{"v":1720.34,"src":"AR 2022","page":"119","note":"Note 20"},"2021":{"v":1720.34,"src":"AR 2021","page":"115","note":"Note 19"},"2023":{"v":1720.34,"src":"AR 2023","page":"122","note":"Note 21"},"2020":{"v":1720.34,"src":"AR 2020","page":"102","note":"Note 18"},"2019":{"v":1720.34,"src":"AR 2019","page":"70","note":"USD 2 billion available less USD 279.66 million not yet subscribed"},"2018":{"v":1720.21,"src":"AR 2018","page":"105","note":"USD 2 billion available less USD 279.79 million not yet subscribed"},"2017":{"v":1757.23,"src":"AR 2017","page":"80","note":"USD 2 billion available less USD 242.77 million not yet subscribed"},"2016":{"v":1670.76,"src":"AR 2016","page":"84","note":"USD 2 billion available less USD 329.24 million not yet subscribed"},"2015":{"v":875.28,"src":"AR 2016","page":"84","note":"At 13 October 2015: USD 2 billion available less USD 1124.72 million not yet subscribed"},"2014":{"v":838.96,"src":"AR 2014","page":"78"},"2013":{"v":838.96,"src":"AR 2014","page":"78","note":"Comparative in the next report"},"2011":{"v":806.64,"src":"AR 2011","page":"55"},"2010":{"v":732.88,"src":"AR 2011","page":"55","note":"Comparative in the next report"},"2009":{"v":728.35,"src":"AR 2009","page":"51"},"2008":{"v":442.58,"src":"AR 2009","page":"51","note":"Comparative in the next report"},"2025":{"v":1720.34,"src":"AR 2025","page":"141","note":"USD 2 billion available less USD 279.67 million not yet subscribed"},"2000":{"v":500.0,"src":"AR 2000","page":"9","note":"Authorized USD 1 billion, of which USD 500 million subscribed"},"2001":{"v":500.0,"src":"AR 2001","page":"7","note":"USD 500 million available for subscription"},"2002":{"v":500.0,"src":"AR 2002","page":"8","note":"USD 500 million available for subscription"},"2003":{"v":500.0,"src":"AR 2003","page":"8","note":"USD 500 million available for subscription"},"2005":{"v":500.0,"src":"AR 2005","page":"17"},"2007":{"v":500.0,"src":"AR 2007","page":"5","note":"USD 500 million available for subscription"}}},{"id":"authorized","group":"cap","name":"Authorized capital","unit":"usdm","unitLabel":"USD","kind":"stock","good":"up","desc":"Maximum capital that the General Assembly allows ICD to issue.","values":{"2024":{"v":4000.0,"src":"AR 2024","page":"85","note":"Note 21"},"2022":{"v":4000.0,"src":"AR 2022","page":"119","note":"Note 20"},"2021":{"v":4000.0,"src":"AR 2021","page":"115","note":"Note 19"},"2023":{"v":4000.0,"src":"AR 2023","page":"122","note":"Note 21"},"2020":{"v":4000.0,"src":"AR 2020","page":"102","note":"Note 18"},"2019":{"v":4000.0,"src":"AR 2019","page":"70"},"2018":{"v":4000.0,"src":"AR 2018","page":"105"},"2017":{"v":4000.0,"src":"AR 2017","page":"80"},"2016":{"v":4000.0,"src":"AR 2016","page":"84"},"2015":{"v":4000.0,"src":"AR 2016","page":"84","note":"At 13 October 2015"},"2014":{"v":2000.0,"src":"AR 2014","page":"78"},"2013":{"v":2000.0,"src":"AR 2013","page":"8"},"2011":{"v":2000.0,"src":"AR 2011","page":"55"},"2010":{"v":2000.0,"src":"AR 2011","page":"55","note":"Comparative in the next report"},"2009":{"v":2000.0,"src":"AR 2009","page":"51"},"2008":{"v":1000.0,"src":"AR 2009","page":"51","note":"Comparative in the next report"},"2025":{"v":4000.0,"src":"AR 2025","page":"141"},"2000":{"v":1000.0,"src":"AR 2000","page":"9"},"2001":{"v":1000.0,"src":"AR 2001","page":"7"},"2002":{"v":1000.0,"src":"AR 2002","page":"8"},"2003":{"v":1000.0,"src":"AR 2003","page":"8"},"2007":{"v":1000.0,"src":"AR 2007","page":"5"}}},{"id":"members","group":"cap","name":"Member countries","unit":"count","unitLabel":"Number","kind":"stock","good":"up","desc":"Countries that hold shares in ICD (up to 1424H: countries that had ratified the Articles of Agreement).","values":{"2024":{"v":56.0,"src":"AR 2024","page":"7","note":"Shareholders: IsDB, 56 member countries and 5 public financial institutions"},"2022":{"v":55.0,"src":"AR 2022","page":"11","note":"Shareholders: IsDB, 55 member countries and 5 public financial institutions"},"2021":{"v":55.0,"src":"AR 2021","page":"13","note":"Shareholders: IsDB, 55 member countries and 5 public financial institutions"},"2023":{"v":56.0,"src":"AR 2023","page":"11","note":"Shareholders: IsDB, 56 member countries and 5 public financial institutions"},"2020":{"v":55.0,"src":"AR 2020","page":"17","note":"Shareholders: IsDB, 55 member countries and 5 public financial institutions"},"2019":{"v":55.0,"src":"AR 2019","page":"5","note":"Shareholders: IsDB, 55 member countries and 5 public financial institutions"},"2018":{"v":54.0,"src":"AR 2018","page":"23","note":"Shareholders: IsDB, 54 countries and 5 public financial institutions"},"2017":{"v":54.0,"src":"AR 2017","page":"8","note":"54 member countries"},"2016":{"v":53.0,"src":"AR 2016","page":"10","note":"53 member countries"},"2015":{"v":52.0,"src":"AR 2015","page":"3","note":"Shareholders: IDB, 52 countries and 5 public financial institutions"},"2014":{"v":52.0,"src":"AR 2014","page":"11","note":"52 member countries"},"2013":{"v":52.0,"src":"AR 2013","page":"8","note":"Shareholders: IDB, 52 member countries and 5 public financial institutions"},"2011":{"v":51.0,"src":"AR 2011","page":"9","note":"Shareholders: IDB, 51 member countries and 5 public financial institutions"},"2009":{"v":49.0,"src":"AR 2009","page":"10","note":"Shareholders: IDB, 49 member countries and 5 public financial institutions"},"2025":{"v":56.0,"src":"AR 2025","page":"12","note":"Shareholders: IsDB, 56 member countries and 5 public financial institutions"},"2000":{"v":25.0,"src":"AR 2001","page":"4","note":"Countries that had ratified the Articles of Agreement"},"2001":{"v":33.0,"src":"AR 2001","page":"4","note":"Countries that had ratified the Articles of Agreement"},"2002":{"v":36.0,"src":"AR 2002","page":"5","note":"Countries that had ratified the Articles of Agreement (47 had signed)"},"2003":{"v":42.0,"src":"AR 2003","page":"50","note":"Countries that had ratified the Articles of Agreement"},"2005":{"v":44.0,"src":"AR 2005","page":"29","note":"Member countries in Appendix I (6 more had signed)"},"2007":{"v":45.0,"src":"AR 2007","page":"5","note":"Shareholders: IDB, 45 member countries and 5 public financial institutions"}}}],"hero":"total_assets","tiles":["approvals","disbursements","net_income","total_equity","paid_up","members"],"mix":[{"id":"region","name":"By region","desc":"Where the year's approvals went. Asia includes South Asia and East Asia and Pacific; Europe and Central Asia includes 'CIS & Europe'.","cats":[{"id":"mena","name":"Middle East and North Africa"},{"id":"ssa","name":"Sub-Saharan Africa"},{"id":"asia","name":"Asia"},{"id":"eca","name":"Europe and Central Asia"},{"id":"global","name":"Regional and global"}],"years":{"2009":{"shares":{"mena":53.68,"global":25.55,"eca":14.05,"ssa":4.93,"asia":1.79},"src":"AR 2009","page":"27","note":"Middle East and North Africa: Share computed from USD amounts (MENA 210.07 of 391.36); Regional and global: Regional projects 100.00; Europe and Central Asia: 55.00; Sub-Saharan Africa: Sub-Saharan Africa 19.27 + West Africa 0.02; Asia: South Asia 5.00 + East Asia and Pacific 2.00"},"2011":{"shares":{"mena":31.0,"asia":37.0,"ssa":16.0,"eca":10.0,"global":6.0},"src":"AR 2011","page":"22","note":"Asia: South Asia 23 + East Asia and Pacific 14; Regional and global: Regional projects"},"2013":{"shares":{"global":34.9,"eca":34.1,"mena":16.8,"ssa":10.5,"asia":3.7},"src":"AR 2013","page":"22","note":"Regional and global: Global projects"},"2014":{"shares":{"ssa":48.0,"eca":21.0,"mena":18.0,"asia":13.0},"src":"AR 2014","page":"12","note":"Sub-Saharan Africa: Estimated shares"},"2015":{"shares":{"mena":27.0,"ssa":22.0,"global":20.0,"eca":18.0,"asia":13.0},"src":"AR 2015","page":"6","note":"Middle East and North Africa: Around 27 percent; Regional and global: Regional projects"},"2016":{"shares":{"mena":23.4,"ssa":20.6,"global":19.4,"asia":18.3,"eca":18.3},"src":"AR 2016","page":"15","note":"Middle East and North Africa: 15 months; Regional and global: Regional/global; Europe and Central Asia: CIS & Europe"},"2017":{"shares":{"eca":46.0,"mena":20.0,"asia":13.0,"global":11.0,"ssa":10.0},"src":"AR 2017","page":"15","note":"Regional and global: Global and regional projects"},"2018":{"shares":{"ssa":66.95,"global":11.18,"eca":10.66,"asia":9.31,"mena":1.9},"src":"AR 2018","page":"15","note":"Sub-Saharan Africa: Share computed from USD amounts (SSA 323.5 of 483.2); Regional and global: Regional/global 54.0; Europe and Central Asia: 51.5; Asia: 45.0; Middle East and North Africa: 9.2"},"2019":{"shares":{"asia":44.0,"ssa":23.0,"eca":20.0,"mena":13.0},"src":"AR 2019","page":"8","note":""},"2020":{"shares":{"global":65.2,"asia":15.7,"eca":14.7,"ssa":4.4},"src":"AR 2020","page":"23","note":"Regional and global: Global (multi-country) projects; includes the COVID-19 package"},"2021":{"shares":{"mena":31.61,"asia":30.79,"ssa":29.39,"eca":6.16,"global":2.05},"src":"AR 2021","page":"19","note":"Regional and global: Global"},"2022":{"shares":{"ssa":46.2,"eca":34.79,"asia":13.31,"mena":5.71},"src":"AR 2022","page":"16","note":""},"2023":{"shares":{"eca":34.86,"asia":24.53,"mena":20.71,"ssa":18.96,"global":0.94},"src":"AR 2023","page":"17","note":"Regional and global: Regional"},"2024":{"shares":{"eca":60.94,"ssa":15.69,"asia":15.08,"mena":8.3},"src":"AR 2024","page":"29","note":""},"2025":{"shares":{"eca":47.86,"ssa":21.55,"mena":18.0,"asia":12.6},"src":"AR 2025","page":"20","note":""}}},{"id":"product","name":"By product","desc":"How the year's approvals were made. Term finance includes corporate finance, murabaha and other Islamic term modes; equity includes institutional and corporate equity.","cats":[{"id":"lof","name":"Line of finance"},{"id":"tf","name":"Term finance"},{"id":"equity","name":"Equity"},{"id":"funds","name":"Funds and asset management"}],"years":{"2011":{"shares":{"equity":37.81,"lof":34.92,"tf":27.27},"src":"AR 2011","page":"21","note":"Equity: Share computed from USD amounts (equity 140.76 of 372.26); Line of finance: 130.00; Term finance: Long-term 81.50 + murabaha 20.00"},"2013":{"shares":{"equity":50.9,"lof":18.8,"tf":30.3},"src":"AR 2013","page":"22","note":"Term finance: Term finance 15.5 + corporate finance 14.8"},"2014":{"shares":{"lof":51.69,"tf":32.82,"equity":15.49},"src":"AR 2014","page":"40","note":"Line of finance: Share computed from USD amounts (LOF 271.7 of 525.6); Term finance: 172.5; Equity: 81.4"},"2015":{"shares":{"lof":50.0,"tf":25.0,"funds":17.0,"equity":8.0},"src":"AR 2015","page":"11","note":"Funds and asset management: Asset management products; Equity: Institutional equity 5 + corporate equity 3"},"2016":{"shares":{"lof":48.0,"tf":29.0,"funds":14.0,"equity":9.0},"src":"AR 2016","page":"14","note":"Line of finance: 15 months; Equity: Institutional equity 8 + corporate equity 1"},"2017":{"shares":{"lof":62.7,"tf":36.0,"funds":0.9,"equity":0.4},"src":"AR 2017","page":"14","note":"Equity: Corporate equity"},"2018":{"shares":{"lof":86.71,"tf":11.38,"equity":1.9},"src":"AR 2018","page":"15","note":"Line of finance: Share computed from USD amounts (LOF 419.0 of 483.2); Term finance: 55.0; Equity: Corporate equity 9.2"},"2019":{"shares":{"tf":44.07,"lof":42.98,"equity":12.95},"src":"AR 2019","page":"8","note":"Term finance: Share computed from USD amounts (term finance 65.0 of 147.5); Line of finance: 63.4; Equity: Institutional equity 19.1"},"2020":{"shares":{"lof":83.2,"tf":12.4,"equity":4.4},"src":"AR 2020","page":"23","note":"Equity: Institutional equity"},"2021":{"shares":{"tf":50.08,"lof":43.51,"equity":6.4},"src":"AR 2021","page":"19","note":"Equity: Institutional equity"},"2022":{"shares":{"lof":66.16,"tf":33.84},"src":"AR 2022","page":"16","note":""},"2023":{"shares":{"lof":76.06,"tf":22.66,"equity":1.28},"src":"AR 2023","page":"18","note":""},"2024":{"shares":{"tf":50.98,"lof":49.02},"src":"AR 2024","page":"29","note":""},"2025":{"shares":{"lof":71.56,"tf":28.44},"src":"AR 2025","page":"17","note":"Line of finance: Share computed from USD amounts (LOF 397.6 of 555.6); Term finance: 158.0"}}}],"intro":"Every figure that ICD's annual reports give in the same way each year, side by side. Choose two years to compare, or open any figure for its full history and source page.","notes":["Up to 1436H (2015) ICD used the Hijri year of about 354 days. Each Hijri year shows under the calendar year that it mostly covers, for example 1428H as 2007. The first period, 1421H, was about 9 months.","The 2016 report covers 15 months (14 October 2015 to 31 December 2016), when ICD moved to the calendar year. Approvals, disbursements, income and costs for 2016 are for 15 months.","No report was supplied for 1425H (2004), 1427H (2006), 1429H (2008), 1431H (2010) and 1433H (2012). Their figures come from the comparative columns and multi-year tables of later reports.","Each figure comes from the year's own report when it gives one. When a later report restates it, the source note gives the other figure.","From 2023 the statements are consolidated (the Group, with subsidiaries). Earlier years show ICD alone.","Cumulative approvals are counted in different ways across the reports (gross, or without cancelled projects). The 2023 report, for example, gives a lower total than the 2022 report.","Figures from the scanned reports (1421H to 1428H) were read from the page images.","Amounts are in US dollars: M = million, B = billion. Change on previous year compares with the closest earlier year that has a figure.","Return on equity, return on assets and equity to assets are computed on this page from the reported figures.","The approvals mix uses each report's own split. Some reports give amounts; their shares are computed. Reports before 1432H (2011) split approvals only by Islamic mode (murabaha, leasing and others), which cannot be mapped to products, so the product mix starts in 1432H and the region mix in 1430H (2009)."],"updated":"7 December 2026","reports":[{"key":"AR 2000","title":"Annual Report 1421H (2000)"},{"key":"AR 2001","title":"Annual Report 1422H (2001)"},{"key":"AR 2002","title":"Annual Report 1423H (2002)"},{"key":"AR 2003","title":"Annual Report 1424H (2003)"},{"key":"AR 2005","title":"Annual Report 1426H (2005)"},{"key":"AR 2007","title":"Annual Report 1428H (2007)"},{"key":"AR 2009","title":"Annual Report 1430H (2009)"},{"key":"AR 2011","title":"Annual Report 1432H (2011)"},{"key":"AR 2013","title":"Annual Report 1434H (2013)"},{"key":"AR 2014","title":"Annual Report 1435H (2014)"},{"key":"AR 2015","title":"Annual Report 1436H (2015)"},{"key":"AR 2016","title":"Annual Report 2016"},{"key":"AR 2017","title":"Annual Report 2017"},{"key":"AR 2018","title":"Annual Report 2018"},{"key":"AR 2019","title":"Annual Report 2019"},{"key":"AR 2020","title":"Annual Report 2020"},{"key":"AR 2021","title":"Annual Report 2021"},{"key":"AR 2022","title":"Annual Report 2022"},{"key":"AR 2023","title":"Annual Report 2023"},{"key":"AR 2024","title":"Annual Report 2024"},{"key":"AR 2025","title":"Annual Report 2025"}]};</script>
 <script>
@@ -293,10 +394,62 @@ dialog::backdrop { background: rgba(10, 22, 40, .45); }
 "use strict";
 const $ = (s, el = document) => el.querySelector(s);
 const NS = "http://www.w3.org/2000/svg";
-const YEARS = DATA.years;                       // [{y, label, fiscal, period, report}]
+const YEARS = DATA.years;
 const YI = Object.fromEntries(YEARS.map((r, i) => [r.y, i]));
 const M = Object.fromEntries(DATA.metrics.map(m => [m.id, m]));
-const state = { a: null, b: null, view: "cards", tmode: "value" };
+const GROUP = Object.fromEntries(DATA.groups.map(g => [g.id, g]));
+const MIX = DATA.mix || [];
+const FIRST = YEARS[0].y, LAST = YEARS[YEARS.length - 1].y;
+const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const DESK = matchMedia("(min-width: 1024px)");
+
+// Words people use for each figure, so the search finds them.
+const KEYWORDS = {
+  approvals: "approved approval commitments financing new operations",
+  approvals_n: "projects number count operations deals",
+  disbursements: "disbursed paid out payments",
+  cum_approvals: "cumulative since inception total approved",
+  cum_disbursements: "cumulative since inception total disbursed",
+  total_assets: "assets balance sheet size",
+  liquid_assets: "liquidity cash treasury placements sukuk",
+  operating_assets: "portfolio loans financing investments net operating assets",
+  total_liabilities: "debt borrowing sukuk issued liabilities",
+  total_equity: "equity capital reserves net worth",
+  equity_ratio: "leverage capital strength equity to assets",
+  net_income: "profit loss earnings result income",
+  opex: "costs expenses staff salaries administrative overheads",
+  roe: "return on equity profitability",
+  roa: "return on assets profitability",
+  paid_up: "paid in capital paid-up contributions",
+  subscribed: "subscribed committed capital",
+  authorized: "authorised authorized capital",
+  members: "member countries shareholders membership",
+};
+const MIXWORDS = "region regions product products split mix where line of finance term finance equity funds mena africa asia europe global";
+
+const ICON = {
+  up: '<path d="M4.5 1.2L8.6 7.8H.4z"/>',
+  down: '<path d="M4.5 7.8L.4 1.2h8.2z"/>',
+  flat: '<path d="M.5 3.6h8v1.8h-8z"/>',
+  chevL: '<path d="M15 5l-7 7 7 7"/>',
+  chevR: '<path d="M9 5l7 7-7 7"/>',
+  close: '<path d="M6 6l12 12M18 6L6 18"/>',
+  share: '<path d="M12 3.5v11"/><path d="M8 7.5l4-4 4 4"/><path d="M5.5 12.5v6a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2v-6"/>',
+  copy: '<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/>',
+  present: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',
+  shrink: '<path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/>',
+  download: '<path d="M12 4v11"/><path d="M8 11l4 4 4-4"/><path d="M5 19.5h14"/>',
+};
+function icon(name, filled) {
+  const s = document.createElementNS(NS, "svg");
+  s.setAttribute("viewBox", filled ? "0 0 9 9" : "0 0 24 24");
+  s.setAttribute("aria-hidden", "true");
+  if (!filled) s.setAttribute("class", "ico");
+  s.innerHTML = ICON[name];
+  return s;
+}
+
+const state = { y: LAST, c: LAST - 1, cAuto: true, f: "approvals", sort: "change", q: "", open: false, pushed: false };
 
 // ---------- helpers ----------
 function el(tag, attrs = {}, kids = []) {
@@ -316,247 +469,326 @@ function sv(tag, attrs = {}) {
   for (const [k, v] of Object.entries(attrs)) if (v != null) e.setAttribute(k, v);
   return e;
 }
-const val = (m, y) => { const p = m.values[y]; return p ? p.v : null; };
-const pt = (m, y) => m.values[y] || null;
-const ylabel = y => (YEARS[YI[y]] || {}).label || String(y);
+const val = (m, y) => { const p = m && m.values[y]; return p ? p.v : null; };
+const pt = (m, y) => (m && m.values[y]) || null;
+const lab = y => (YEARS[YI[y]] || {}).label || String(y);
+const short = y => "'" + String(y).slice(2);
 
-function fmt(m, v, opts = {}) {
+function fmt(m, v) {
   if (v == null || Number.isNaN(v)) return "–";
-  const u = m.unit;
-  if (u === "pct") return (v * 100).toFixed(1) + "%";
-  if (u === "count") return Math.round(v).toLocaleString("en-US");
-  if (u === "usdm") {
-    const a = Math.abs(v), s = v < 0 ? "−" : "";
-    if (a === 0) return "$0";
-    if (a >= 1000) return s + "$" + (a / 1000).toFixed(a >= 10000 ? 1 : 2) + "B";
-    if (a >= 100 || opts.short) return s + "$" + a.toFixed(0) + "M";
-    return s + "$" + a.toFixed(1) + "M";
+  if (m.unit === "pct") return (v < 0 ? "−" : "") + Math.abs(v * 100).toFixed(1) + "%";
+  if (m.unit === "count") return Math.round(v).toLocaleString("en-US");
+  const a = Math.abs(v), s = v < 0 ? "−" : "";
+  if (a === 0) return "$0";
+  if (a >= 1000) return s + "$" + (a / 1000).toFixed(a >= 10000 ? 1 : 2) + "B";
+  if (a >= 100) return s + "$" + a.toFixed(0) + "M";
+  return s + "$" + a.toFixed(1) + "M";
+}
+function fmtLong(m, v) {
+  if (v == null) return "not given";
+  if (m.unit === "usdm") {
+    const a = Math.abs(v), s = v < 0 ? "minus " : "";
+    return a >= 1000 ? `${s}USD ${(a / 1000).toFixed(2)} billion` : `${s}USD ${a.toFixed(2)} million`;
   }
-  return String(v);
+  return fmt(m, v);
 }
 function fmtAxis(m, v) {
-  if (m.unit === "pct") return Math.round(v * 100) + "%";
-  if (m.unit === "usdm") {
-    const a = Math.abs(v), s = v < 0 ? "−" : "";
-    return a >= 1000 ? s + (a / 1000).toFixed(a % 1000 ? 1 : 0) + "B" : s + a.toFixed(0) + "M";
-  }
+  if (m.unit === "pct") return (v < 0 ? "−" : "") + Math.abs(Math.round(v * 100)) + "%";
+  if (m.unit === "usdm") { const a = Math.abs(v), s = v < 0 ? "−" : ""; return a >= 1000 ? s + (a / 1000).toFixed(a % 1000 ? 1 : 0) + "B" : s + a.toFixed(0) + "M"; }
   return v >= 1000 ? (v / 1000) + "K" : String(v);
 }
 function niceStep(range, n) {
   const raw = range / n, p = Math.pow(10, Math.floor(Math.log10(raw))), f = raw / p;
   return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 2.5 ? 2.5 : f <= 5 ? 5 : 10) * p;
 }
-
-// change between two years: {abs, pct, cagr, dir}
-function change(m, ya, yb) {
-  const a = val(m, ya), b = val(m, yb);
-  if (a == null || b == null || ya === yb) return null;
-  const abs = b - a;
-  const pct = m.unit === "pct" ? null : (a !== 0 && a > 0 ? abs / a : null);
-  const span = yb - ya;
-  const cagr = (m.kind !== "ratio" && a > 0 && b > 0 && Math.abs(span) > 1) ? Math.pow(b / a, 1 / span) - 1 : null;
-  return { abs, pct, cagr, dir: abs > 0 ? 1 : abs < 0 ? -1 : 0 };
-}
-function deltaEl(m, ch, withCagr) {
-  if (!ch) return el("span", { cls: "delta na", text: "no figure to compare" });
-  const good = m.good === "up" ? ch.dir : m.good === "down" ? -ch.dir : 0;
-  const cls = ch.dir === 0 ? "flat" : good > 0 ? "up" : good < 0 ? "down" : "flat";
-  const arrow = ch.dir > 0 ? "▲" : ch.dir < 0 ? "▼" : "■";
-  let txt;
-  if (m.unit === "pct") txt = (ch.abs >= 0 ? "+" : "−") + Math.abs(ch.abs * 100).toFixed(1) + " pts";
-  else if (ch.pct != null) txt = (ch.pct >= 0 ? "+" : "−") + Math.abs(ch.pct * 100).toFixed(Math.abs(ch.pct) >= 10 ? 0 : 1) + "%";
-  else txt = (ch.abs >= 0 ? "+" : "") + fmt(m, ch.abs);
-  const kids = [el("span", { cls: "arr", "aria-hidden": "true", text: arrow }), txt];
-  const span = el("span", { cls: "delta " + cls }, kids);
-  span.setAttribute("aria-label", (ch.dir > 0 ? "up " : ch.dir < 0 ? "down " : "unchanged ") + txt.replace(/^[+−]/, ""));
-  if (withCagr && ch.cagr != null) span.append(el("span", { cls: "small", text: " · " + (ch.cagr * 100).toFixed(1) + "% a year" }));
-  return span;
+function prevWith(m, y) {
+  for (let i = YI[y] - 1; i >= 0; i--) if (val(m, YEARS[i].y) != null) return YEARS[i].y;
+  return null;
 }
 function srcText(m, y) {
   const p = pt(m, y);
   if (!p) return "";
-  if (p.calc) return "Computed: " + p.calc;
-  return [p.src, p.page ? "PDF page " + p.page : "", p.note || ""].filter(Boolean).join(" · ");
-}
-function prevYear(m, y) {
-  for (let i = YI[y] - 1; i >= 0; i--) if (val(m, YEARS[i].y) != null) return YEARS[i].y;
-  return null;
+  if (p.calc) return "Computed on this page: " + p.calc;
+  const title = (DATA.reports.find(r => r.key === p.src) || {}).title || p.src;
+  return [title + (p.page ? ", PDF page " + p.page : ""), p.note || ""].filter(Boolean).join(". ");
 }
 
-// ---------- tooltip ----------
-const tip = $("#tip");
-function showTip(m, y, x, yPix) {
-  tip.replaceChildren();
-  const v = val(m, y);
-  tip.append(el("div", { cls: "ty", text: ylabel(y) + (YEARS[YI[y]].period ? " · " + YEARS[YI[y]].period : "") }));
-  tip.append(el("div", { cls: "tv", text: v == null ? "No figure" : fmt(m, v) }));
-  tip.append(el("div", { cls: "small", text: m.name }));
-  const py = prevYear(m, y);
-  if (v != null && py != null) {
-    const ch = change(m, py, y);
-    const d = deltaEl(m, ch, false);
-    tip.append(el("div", {}, [d, el("span", { cls: "small", text: " on " + ylabel(py) })]));
-  }
-  const s = srcText(m, y);
-  if (s) tip.append(el("div", { cls: "ts", text: s }));
-  placeTip(x, yPix);
+// change from year c to year y
+function change(m, c, y) {
+  const a = val(m, c), b = val(m, y);
+  if (a == null || b == null || c == null || c === y) return null;
+  const abs = b - a;
+  const usePct = m.unit !== "pct" && a > 0 && b >= 0;
+  const pct = usePct ? abs / a : null;
+  const span = Math.abs(y - c);
+  const cagr = m.kind !== "ratio" && a > 0 && b > 0 && span > 1 ? Math.pow(b / a, 1 / (y - c)) - 1 : null;
+  const score = Math.abs(abs) / Math.max(Math.abs(a), m.unit === "pct" ? 0.005 : 1e-9);
+  return { a, b, abs, pct, cagr, dir: abs > 1e-12 ? 1 : abs < -1e-12 ? -1 : 0, score: isFinite(score) ? score : 1e9 };
 }
-function placeTip(x, yPix) {
+function deltaText(m, ch) {
+  const sign = v => (v > 0 ? "+" : v < 0 ? "−" : "±");
+  if (m.unit === "pct") return sign(ch.abs) + Math.abs(ch.abs * 100).toFixed(1) + " pts";
+  if (ch.pct != null) { const p = Math.abs(ch.pct * 100); return sign(ch.abs) + (p >= 10 ? p.toFixed(0) : p.toFixed(1)) + "%"; }
+  return sign(ch.abs) + fmt(m, Math.abs(ch.abs)).replace("−", "");
+}
+function deltaEl(m, ch) {
+  if (!ch) return el("span", { cls: "delta na", text: "no comparison" });
+  const goodness = m.good === "up" ? ch.dir : m.good === "down" ? -ch.dir : 0;
+  const cls = ch.dir === 0 ? "flat" : !m.good ? "neutral" : goodness > 0 ? "good" : "bad";
+  const txt = deltaText(m, ch);
+  const s = el("span", { cls: "delta " + cls });
+  s.append(icon(ch.dir > 0 ? "up" : ch.dir < 0 ? "down" : "flat", true), el("span", { text: txt }));
+  s.setAttribute("aria-label", (ch.dir > 0 ? "up " : ch.dir < 0 ? "down " : "unchanged ") + txt.replace(/^[+−±]/, ""));
+  return s;
+}
+
+// ---------- tooltip & toast ----------
+const tip = $("#tip");
+function placeTip(x, y) {
   tip.classList.add("on");
   const r = tip.getBoundingClientRect();
-  let left = x + 14, top = yPix - r.height - 12;
+  let left = x + 14, top = y - r.height - 12;
   if (left + r.width > innerWidth - 8) left = x - r.width - 14;
-  if (top < 8) top = yPix + 16;
+  if (top < 8) top = y + 16;
   tip.style.left = Math.max(8, left) + "px";
   tip.style.top = top + "px";
 }
 function hideTip() { tip.classList.remove("on"); }
-
-// ---------- chart ----------
-// One series over all years. Flows and ratios: columns. Stocks: a line.
-// Year A and year B are the emphasis colors; every other year is muted.
-function chart(m, opt) {
-  const W = opt.w, H = opt.h, padL = opt.axis ? 48 : 2, padR = 6, padT = 10, padB = opt.axis ? 26 : 16;
-  const pw = W - padL - padR, ph = H - padT - padB;
-  const ys = YEARS.map(r => r.y);
-  const vals = ys.map(y => val(m, y));
-  const have = vals.filter(v => v != null);
-  const svg = sv("svg", { viewBox: `0 0 ${W} ${H}`, width: "100%", role: "img",
-    "aria-label": `${m.name}, ${ylabel(ys[0])} to ${ylabel(ys[ys.length - 1])}. Use the table view for every figure.` });
-  if (!have.length) return svg;
-  let lo = Math.min(0, ...have), hi = Math.max(0, ...have);
-  if (m.kind === "stock" && lo >= 0) lo = 0;
-  if (hi === lo) hi = lo + 1;
-  const step = niceStep(hi - lo, opt.axis ? 4 : 2);
-  hi = Math.ceil(hi / step) * step; lo = Math.floor(lo / step) * step;
-  const band = pw / ys.length;
-  const X = i => padL + band * i + band / 2;
-  const Y = v => padT + ph - (v - lo) / (hi - lo) * ph;
-  if (opt.axis) {
-    for (let t = lo; t <= hi + 1e-9; t += step) {
-      svg.append(sv("line", { x1: padL, x2: W - padR, y1: Y(t), y2: Y(t), stroke: "var(--grid)", "stroke-width": 1 }));
-      const tx = sv("text", { x: padL - 8, y: Y(t) + 4, "text-anchor": "end" }); tx.textContent = fmtAxis(m, t); svg.append(tx);
-    }
-  }
-  svg.append(sv("line", { x1: padL, x2: W - padR, y1: Y(0), y2: Y(0), stroke: "var(--axis)", "stroke-width": 1 }));
-  const colOf = y => y === state.b ? "var(--b)" : y === state.a ? "var(--a)" : "var(--mark)";
-  if (m.kind === "stock") {
-    // area wash + line, broken where a year has no figure
-    let segs = [], cur = [];
-    ys.forEach((y, i) => { if (vals[i] == null) { if (cur.length) segs.push(cur); cur = []; } else cur.push([X(i), Y(vals[i])]); });
-    if (cur.length) segs.push(cur);
-    // dotted connector across gaps
-    const all = ys.map((y, i) => vals[i] == null ? null : [X(i), Y(vals[i])]).filter(Boolean);
-    if (segs.length > 1) svg.append(sv("polyline", { points: all.map(p => p.join(",")).join(" "), fill: "none", stroke: "var(--mark)", "stroke-width": 1.5, "stroke-dasharray": "2 4", "stroke-linecap": "round" }));
-    for (const s of segs) {
-      if (s.length > 1) {
-        const d = "M" + s.map(p => p.join(",")).join("L");
-        svg.append(sv("path", { d: d + `L${s[s.length - 1][0]},${Y(0)}L${s[0][0]},${Y(0)}Z`, fill: "var(--mark-line)", "fill-opacity": .08 }));
-        svg.append(sv("path", { d, fill: "none", stroke: "var(--mark-line)", "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round" }));
-      }
-    }
-    ys.forEach((y, i) => {
-      if (vals[i] == null) return;
-      const em = y === state.a || y === state.b;
-      const alone = (i === 0 || vals[i - 1] == null) && (i === ys.length - 1 || vals[i + 1] == null);
-      if (!em && !alone && !opt.axis) return;
-      svg.append(sv("circle", { cx: X(i), cy: Y(vals[i]), r: em ? 5 : opt.axis ? 3.5 : 2.5, fill: em ? colOf(y) : "var(--mark-line)", stroke: "var(--surface)", "stroke-width": em ? 2 : 1.5 }));
-    });
-  } else {
-    const bw = Math.min(opt.axis ? 22 : 14, band * 0.62);
-    ys.forEach((y, i) => {
-      const v = vals[i]; if (v == null) return;
-      const x0 = X(i) - bw / 2, yv = Y(v), y0 = Y(0), h = Math.abs(yv - y0);
-      if (h < 0.5) { svg.append(sv("rect", { x: x0, y: y0 - 1, width: bw, height: 1.5, fill: colOf(y) })); return; }
-      const r = Math.min(4, h, bw / 2);
-      let d;
-      if (v >= 0) d = `M${x0},${y0}V${yv + r}Q${x0},${yv} ${x0 + r},${yv}H${x0 + bw - r}Q${x0 + bw},${yv} ${x0 + bw},${yv + r}V${y0}Z`;
-      else d = `M${x0},${y0}V${yv - r}Q${x0},${yv} ${x0 + r},${yv}H${x0 + bw - r}Q${x0 + bw},${yv} ${x0 + bw},${yv - r}V${y0}Z`;
-      svg.append(sv("path", { d, fill: colOf(y) }));
-    });
-  }
-  yearLabels(svg, ys, X, band, W, padL, padR, H, !!opt.axis);
-  // hit targets, one band per year
-  ys.forEach((y, i) => {
-    const r = sv("rect", { x: padL + band * i, y: 0, width: band, height: H, class: "hit" });
-    const hl = sv("rect", { x: padL + band * i, y: padT, width: band, height: ph, class: "hl" });
-    r.addEventListener("pointermove", e => showTip(m, y, e.clientX, e.clientY));
-    r.addEventListener("pointerleave", hideTip);
-    if (opt.focusable) {
-      r.setAttribute("tabindex", "0");
-      r.setAttribute("aria-label", `${ylabel(y)}: ${vals[i] == null ? "no figure" : fmt(m, vals[i])}`);
-      r.addEventListener("focus", () => { const b = r.getBoundingClientRect(); showTip(m, y, b.left + b.width / 2, b.top + padT); });
-      r.addEventListener("blur", hideTip);
-    }
-    svg.append(r, hl);
-  });
-  return svg;
+function showTip(m, y, x, yp) {
+  tip.replaceChildren();
+  const v = val(m, y);
+  tip.append(el("div", { cls: "ty", text: lab(y) }), el("div", { cls: "tv", text: v == null ? "Not given" : fmt(m, v) }));
+  const py = prevWith(m, y), ch = v != null && py != null ? change(m, py, y) : null;
+  if (ch) tip.append(el("div", {}, [deltaEl(m, ch), el("span", { text: " on " + lab(py) })]));
+  if (v != null) tip.append(el("div", { cls: "ts", text: "Tap to show this year" }));
+  placeTip(x, yp);
+}
+let toastT = 0;
+function toast(msg) {
+  const t = $("#toast");
+  t.textContent = msg;
+  t.classList.add("on");
+  clearTimeout(toastT);
+  toastT = setTimeout(() => t.classList.remove("on"), 2600);
 }
 
-// x labels: year B, year A, then first and last (full axis: also every 2-5 years).
-// Higher-priority labels go first; a label that would touch a placed one is skipped.
-function yearLabels(svg, ys, X, band, W, padL, padR, H, axis) {
-  const opt = { axis };
-  const every = opt.axis ? (band >= 34 ? 1 : band >= 17 ? 2 : 5) : 0;
-  const minGap = opt.axis ? 34 : 24;
-  const cand = [];
-  ys.forEach((y, i) => {
-    const pr = y === state.b ? 4 : y === state.a ? 3 : (i === 0 || i === ys.length - 1) ? 2 : (every && y % every === 0) ? 1 : 0;
-    if (pr) cand.push({ i, y, pr });
+// ---------- the year rail (signature: the year picker is also a chart of the open figure) ----------
+let railReady = false;
+function renderRail() {
+  const m = M[state.f];
+  const track = $("#rail");
+  const vals = YEARS.map(r => val(m, r.y));
+  const have = vals.filter(v => v != null);
+  const lo = Math.min(0, ...have), hi = Math.max(0, ...have, 1e-9);
+  const zero = hi / (hi - lo);
+  if (!track.children.length) {
+    YEARS.forEach(r => {
+      const b = el("button", { type: "button", cls: "yc", "data-y": r.y, onclick: () => setYear(r.y) });
+      b.append(el("span", { cls: "bz" }, [el("span", { cls: "bv" })]), el("span", { cls: "yl", text: short(r.y) }));
+      track.append(b);
+    });
+  }
+  [...track.children].forEach((b, i) => {
+    const y = YEARS[i].y, v = vals[i];
+    const bz = b.querySelector(".bz"), bv = b.querySelector(".bv");
+    bz.classList.toggle("none", v == null);
+    if (v == null) { bv.style.height = "0"; bv.style.top = (zero * 100) + "%"; }
+    else {
+      const h = Math.max(Math.abs(v) / (hi - lo) * 100, 3);
+      bv.style.height = h + "%";
+      bv.style.top = (v >= 0 ? (zero * 100 - h) : zero * 100) + "%";
+      bv.classList.toggle("neg", v < 0);
+    }
+    b.classList.toggle("is-sel", y === state.y);
+    b.classList.toggle("is-cmp", y === state.c);
+    b.setAttribute("aria-pressed", String(y === state.y));
+    b.setAttribute("aria-label", `${lab(y)}: ${m.name} ${v == null ? "not given" : fmt(m, v)}`);
   });
-  cand.sort((p, q) => q.pr - p.pr || p.i - q.i);
-  const placed = [];
-  for (const c of cand) {
-    const x = Math.min(Math.max(X(c.i), padL + 10), W - padR - 10);
-    if (placed.some(px => Math.abs(px - x) < minGap)) continue;
-    placed.push(x);
-    const t = sv("text", { x, y: H - (opt.axis ? 6 : 2), "text-anchor": "middle" });
-    t.textContent = opt.axis ? String(c.y) : "'" + String(c.y).slice(2);
-    if (c.pr >= 3) { t.style.fill = "var(--ink)"; t.style.fontWeight = 700; }
-    svg.append(t);
+  $("#railCap").replaceChildren(el("b", { text: m.name }), " · tap a year");
+  const key = $("#railKey"); key.replaceChildren();
+  const k1 = el("span"); const i1 = el("i"); i1.style.background = "var(--shell-sel)"; k1.append(i1, short(state.y)); key.append(k1);
+  if (state.c != null) { const k2 = el("span"); const i2 = el("i"); i2.style.background = "var(--shell-cmp)"; k2.append(i2, short(state.c)); key.append(k2); }
+  const cell = track.querySelector(`[data-y="${state.y}"]`);
+  if (cell) {
+    const left = cell.offsetLeft - track.clientWidth / 2 + cell.offsetWidth / 2;
+    track.scrollTo({ left, behavior: REDUCED || !railReady ? "auto" : "smooth" });
+    railReady = true;
+  }
+}
+
+// ---------- year head and story sentence ----------
+function moreLess(m, ch, more, less) {
+  if (!ch || ch.pct == null) return null;
+  const p = Math.abs(ch.pct * 100);
+  const n = p >= 10 ? p.toFixed(0) : p.toFixed(1);
+  return { text: `${n}% ${ch.dir >= 0 ? more : less}`, cls: ch.dir >= 0 ? (m.good === "down" ? "w-down" : "w-up") : (m.good === "down" ? "w-up" : "w-down") };
+}
+function renderHead() {
+  const r = YEARS[YI[state.y]];
+  $("#yearTitle").textContent = r.label;
+  $("#period").textContent = r.period;
+  $("#prevY").disabled = state.y === FIRST;
+  $("#nextY").disabled = state.y === LAST;
+  const s = $("#summary"); s.replaceChildren();
+  const y = state.y, c = state.c;
+  const ap = M.approvals, ni = M.net_income, ta = M.total_assets;
+  const add = (...parts) => parts.forEach(p => s.append(p));
+  const b = t => el("b", { text: t });
+  const w = o => el("span", { cls: o.cls, text: o.text });
+  if (val(ap, y) != null) {
+    add("ICD approved ", b(fmt(ap, val(ap, y))));
+    const ch = c != null ? change(ap, c, y) : null, mw = moreLess(ap, ch, "more", "less");
+    if (mw) add(", ", w(mw), " than in " + lab(c));
+    add(". ");
+  }
+  const n = val(ni, y);
+  if (n != null) {
+    const nc = c != null ? val(ni, c) : null;
+    if (n < 0) add("It made a net loss of ", b(fmt(ni, Math.abs(n))));
+    else add("Net income was ", b(fmt(ni, n)));
+    if (nc != null && n >= 0 && nc > 0) { const mw = moreLess(ni, change(ni, c, y), "more", "less"); if (mw) add(", ", w(mw)); }
+    else if (nc != null && nc < 0) add(n < 0 ? `, after a loss of ${fmt(ni, Math.abs(nc))} in ${lab(c)}` : `, after a loss of ${fmt(ni, Math.abs(nc))} in ${lab(c)}`);
+    add(". ");
+  }
+  if (val(ta, y) != null) {
+    add("Total assets stood at ", b(fmt(ta, val(ta, y))));
+    const mw = c != null ? moreLess(ta, change(ta, c, y), "up", "down") : null;
+    if (mw) add(" (", w(mw), ")");
+    add(".");
+  }
+}
+
+// ---------- search ----------
+function norm(s) { return s.toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g, ""); }
+function yearFromQuery(q) {
+  const t = q.trim();
+  let mt = t.match(/^(?:fy\s*)?(20[0-2]\d)$/i);
+  if (mt && (+mt[1] in YI)) return +mt[1];
+  mt = t.match(/^(14[2-3]\d)\s*h?$/i);
+  if (mt) { const r = YEARS.find(r => r.label.startsWith(mt[1] + "H")); if (r) return r.y; }
+  return null;
+}
+function matches(m, q) {
+  if (!q) return true;
+  const hay = norm([m.name, (GROUP[m.group] || {}).name, KEYWORDS[m.id] || "", m.desc].join(" "));
+  return norm(q).split(/\s+/).filter(Boolean).every(t => hay.includes(t));
+}
+const mixMatches = q => !!q && norm(q).split(/\s+/).filter(Boolean).every(t => MIXWORDS.includes(t));
+
+// ---------- the ranked list ----------
+function orderedMetrics() {
+  const ms = DATA.metrics.filter(m => matches(m, state.q));
+  const have = ms.filter(m => val(m, state.y) != null), none = ms.filter(m => val(m, state.y) == null);
+  if (state.sort === "change" && state.c != null) {
+    const sc = m => { const ch = change(m, state.c, state.y); return ch ? ch.score : -1; };
+    have.sort((p, q) => sc(q) - sc(p));
+    return { groups: [{ name: null, items: have }], none };
+  }
+  return { groups: DATA.groups.map(g => ({ name: g.name, items: have.filter(m => m.group === g.id) })).filter(g => g.items.length), none };
+}
+function spark(m) {
+  const W = 64, H = 26, ys = YEARS.map(r => r.y), vals = ys.map(y => val(m, y)), have = vals.filter(v => v != null);
+  const svg = sv("svg", { viewBox: `0 0 ${W} ${H}`, "aria-hidden": "true" });
+  if (!have.length) return svg;
+  const lo = Math.min(0, ...have), hi = Math.max(0, ...have, 1e-9);
+  const band = W / ys.length, X = i => band * i + band / 2, Y = v => 2 + (H - 4) * (hi - v) / (hi - lo);
+  if (m.kind === "stock") {
+    let d = "", pen = false;
+    vals.forEach((v, i) => { if (v == null) { pen = false; return; } d += (pen ? "L" : "M") + X(i).toFixed(1) + "," + Y(v).toFixed(1); pen = true; });
+    svg.append(sv("path", { d, fill: "none", stroke: "var(--mark-line)", "stroke-width": 1.5, "stroke-linejoin": "round", "stroke-linecap": "round" }));
+    [[state.c, "var(--cmp)"], [state.y, "var(--sel)"]].forEach(([y, col]) => {
+      const v = y != null ? val(m, y) : null;
+      if (v != null) svg.append(sv("circle", { cx: X(YI[y]), cy: Y(v), r: 3, fill: col, stroke: "var(--surface)", "stroke-width": 1.5 }));
+    });
+  } else {
+    const bw = Math.max(1.2, band * 0.62), y0 = Y(0);
+    vals.forEach((v, i) => {
+      if (v == null) return;
+      const yy = ys[i], col = yy === state.y ? "var(--sel)" : yy === state.c ? "var(--cmp)" : "var(--mark)";
+      const top = Math.min(Y(v), y0), h = Math.max(Math.abs(Y(v) - y0), 0.8);
+      svg.append(sv("rect", { x: X(i) - bw / 2, y: top, width: bw, height: h, fill: col, rx: 0.6 }));
+    });
+  }
+  return svg;
+}
+function rowEl(m) {
+  const v = val(m, state.y), ch = state.c != null ? change(m, state.c, state.y) : null;
+  const vc = state.c != null ? val(m, state.c) : null;
+  const sub = [(GROUP[m.group] || {}).name];
+  if (state.c != null) sub.push(short(state.c) + ": " + (vc == null ? "not given" : fmt(m, vc)));
+  const b = el("button", { type: "button", cls: "row" + (v == null ? " na" : ""), "data-id": m.id, "aria-current": String(state.f === m.id && (state.open || DESK.matches)), onclick: () => openDetail(m.id, true) });
+  b.append(
+    el("span", {}, [el("span", { cls: "r-name", text: m.name }), el("span", { cls: "r-sub", text: sub.join(" · ") })]),
+    el("span", { cls: "r-spark" }, [spark(m)]),
+    el("span", { cls: "r-val" }, [el("span", { cls: "r-v", text: v == null ? "Not given" : fmt(m, v) }), v == null ? null : (state.c != null ? deltaEl(m, ch) : null)])
+  );
+  return b;
+}
+function renderList() {
+  const list = $("#list");
+  const before = new Map([...list.querySelectorAll(".row")].map(r => [r.dataset.id, r.getBoundingClientRect().top]));
+  list.replaceChildren();
+  const { groups, none } = orderedMetrics();
+  let count = 0;
+  groups.forEach(g => {
+    if (g.name) list.append(el("li", { cls: "grp", "aria-hidden": "true", text: g.name }));
+    g.items.forEach(m => { list.append(el("li", {}, [rowEl(m)])); count++; });
+  });
+  if (none.length) {
+    list.append(el("li", { cls: "grp", text: "Not given for " + lab(state.y) }));
+    none.forEach(m => { list.append(el("li", {}, [rowEl(m)])); count++; });
+  }
+  if (!count) {
+    const li = el("li", { cls: "empty" });
+    li.append(el("p", { text: mixMatches(state.q) ? `"${state.q}" is in the approvals split below.` : `No figure matches "${state.q}". Try one of these:` }));
+    const chips = el("div", { cls: "chips" });
+    ["net income", "approvals", "capital", "assets", "members"].forEach(t => chips.append(el("button", { type: "button", cls: "chip", text: t, onclick: () => setQuery(t) })));
+    li.append(chips);
+    list.append(li);
+  }
+  // smooth re-ordering when the year or the order changes
+  if (!REDUCED && before.size) {
+    list.querySelectorAll(".row").forEach(r => {
+      const old = before.get(r.dataset.id);
+      if (old == null) return;
+      const dy = old - r.getBoundingClientRect().top;
+      if (Math.abs(dy) < 1) return;
+      r.animate([{ transform: `translateY(${dy}px)` }, { transform: "none" }], { duration: 260, easing: "cubic-bezier(.22,1,.36,1)" });
+    });
   }
 }
 
 // ---------- approvals mix ----------
-const MIX = DATA.mix || [];
 const pct1 = v => v.toFixed(1) + "%";
-function showMixTip(d, y, x, yPix, focusCat) {
+function showMixTip(d, y, x, yp, focusCat) {
   tip.replaceChildren();
   const e = d.years[y];
-  tip.append(el("div", { cls: "ty", text: ylabel(y) + " · approvals " + d.name.toLowerCase() }));
-  if (!e) { tip.append(el("div", { cls: "small", text: "No split in this year's report" })); placeTip(x, yPix); return; }
-  const appr = M.approvals ? val(M.approvals, y) : null;
+  tip.append(el("div", { cls: "ty", text: lab(y) + " · approvals " + d.name.toLowerCase() }));
+  if (!e) { tip.append(el("div", { text: "No split in this year's report" })); placeTip(x, yp); return; }
+  const appr = val(M.approvals, y);
   d.cats.forEach((cat, k) => {
     const v = e.shares[cat.id];
     if (v == null) return;
     const key = el("span", { cls: "tkey" }); key.style.background = `var(--m${k + 1})`;
-    tip.append(el("div", { cls: "trow" + (cat.id === focusCat ? " on" : "") },
-      [key, el("b", { text: pct1(v) }), el("span", { text: cat.name + (appr != null ? " · " + fmt(M.approvals, appr * v / 100) : "") })]));
+    tip.append(el("div", { cls: "trow" + (cat.id === focusCat ? " on" : "") }, [key, el("b", { text: pct1(v) }), el("span", { text: cat.name + (appr != null ? " · " + fmt(M.approvals, appr * v / 100) : "") })]));
   });
-  tip.append(el("div", { cls: "ts", text: [e.src, e.page ? "PDF page " + e.page : "", e.note].filter(Boolean).join(" · ") }));
-  placeTip(x, yPix);
+  tip.append(el("div", { cls: "ts", text: [e.src, e.page ? "PDF page " + e.page : ""].filter(Boolean).join(" · ") }));
+  placeTip(x, yp);
 }
 function segRow(d, y, which) {
   const row = el("div", { cls: "segrow " + which });
-  const key = el("span", { cls: "key " + which, "aria-hidden": "true" });
-  row.append(el("div", { cls: "yl" }, [key, ylabel(y)]));
+  const key = el("i", { "aria-hidden": "true" }); key.style.background = which === "s-sel" ? "var(--sel)" : "var(--cmp)";
+  row.append(el("div", { cls: "yl" }, [key, lab(y)]));
   const e = d.years[y];
   const bar = el("div", { cls: "seg" });
-  if (!e) {
-    bar.append(el("div", { cls: "none", text: "No split in the " + ylabel(y) + " report" }));
-    row.append(bar);
-    return row;
-  }
+  if (!e) { bar.append(el("div", { cls: "none", text: "No split in this report" })); row.append(bar); return row; }
   bar.setAttribute("role", "img");
-  bar.setAttribute("aria-label", `${d.name}, ${ylabel(y)}: ` +
-    d.cats.filter(c => e.shares[c.id]).map(c => `${c.name} ${pct1(e.shares[c.id])}`).join(", "));
+  bar.setAttribute("aria-label", `${d.name}, ${lab(y)}: ` + d.cats.filter(c => e.shares[c.id]).map(c => `${c.name} ${pct1(e.shares[c.id])}`).join(", "));
   d.cats.forEach((cat, k) => {
     const v = e.shares[cat.id];
     if (!v) return;
     const b = el("div", { tabindex: "0", "data-label": Math.round(v) + "%" });
-    b.style.flex = `${v} 1 0`;
-    b.style.background = `var(--m${k + 1})`;
-    b.style.color = `var(--m${k + 1}-ink)`;
+    b.style.flex = `${v} 1 0`; b.style.background = `var(--m${k + 1})`; b.style.color = `var(--m${k + 1}-ink)`;
     b.addEventListener("pointermove", ev => showMixTip(d, y, ev.clientX, ev.clientY, cat.id));
     b.addEventListener("pointerleave", hideTip);
     b.addEventListener("focus", () => { const r = b.getBoundingClientRect(); showMixTip(d, y, r.left + r.width / 2, r.top, cat.id); });
@@ -566,325 +798,430 @@ function segRow(d, y, which) {
   row.append(bar);
   return row;
 }
-// A share goes inside its block only when it fits with padding; otherwise the tooltip and table carry it.
 function fitSegLabels() {
   document.querySelectorAll(".seg > div[data-label]").forEach(b => {
     b.textContent = b.dataset.label;
     if (b.scrollWidth > b.clientWidth || b.clientWidth < 34) b.textContent = "";
   });
 }
-function mixHistory(d) {
-  const W = 480, H = 108, padL = 2, padR = 2, padT = 6, padB = 18;
-  const pw = W - padL - padR, ph = H - padT - padB;
-  const ys = YEARS.map(r => r.y), band = pw / ys.length, X = i => padL + band * i + band / 2;
-  const svg = sv("svg", { viewBox: `0 0 ${W} ${H}`, width: "100%", role: "img",
-    "aria-label": `Approvals ${d.name.toLowerCase()}, share per year. The table view lists every share.` });
-  const bw = Math.min(14, band * 0.62);
-  ys.forEach((y, i) => {
-    const e = d.years[y];
-    if (!e) { svg.append(sv("rect", { x: X(i) - bw / 2, y: padT + ph - 1, width: bw, height: 1, fill: "var(--grid)" })); return; }
-    let top = padT;
-    d.cats.forEach((cat, k) => {
-      const v = e.shares[cat.id];
-      if (!v) return;
-      const h = v / 100 * ph, hh = h - 2;
-      if (hh > 0.4) svg.append(sv("rect", { x: X(i) - bw / 2, y: top, width: bw, height: hh, rx: 1.5, fill: `var(--m${k + 1})` }));
-      top += h;
-    });
-    if (y === state.a || y === state.b)
-      svg.append(sv("rect", { x: X(i) - bw / 2, y: padT + ph + 1, width: bw, height: 3, rx: 1.5, fill: y === state.b ? "var(--b)" : "var(--a)" }));
+function renderMix() {
+  const host = $("#mix"); host.replaceChildren();
+  if (!MIX.length) return;
+  const show = !state.q || mixMatches(state.q);
+  host.hidden = !show;
+  if (!show) return;
+  host.append(el("h2", { id: "mixTitle", text: "Where approvals went" }));
+  host.append(el("p", { text: "Shares of the year's approvals, as each report gives them." }));
+  const g = el("div", { cls: "mixgrid" });
+  MIX.forEach(d => {
+    const c = el("div", { cls: "mixcard" });
+    c.append(el("h3", { text: "By " + d.name.replace(/^By /, "").toLowerCase() }));
+    c.append(segRow(d, state.y, "s-sel"));
+    if (state.c != null) c.append(segRow(d, state.c, "s-cmp"));
+    const eb = d.years[state.y], ea = state.c != null ? d.years[state.c] : null;
+    if (eb) {
+      c.append(el("div", { cls: "mixcap", text: "Share in " + lab(state.y) + (ea ? " · change since " + lab(state.c) : "") }));
+      const ul = el("ul", { cls: "mixlegend" });
+      d.cats.forEach((cat, k) => {
+        const vb = eb.shares[cat.id] || 0, va = ea ? (ea.shares[cat.id] || 0) : null;
+        const sw = el("span", { cls: "sw", "aria-hidden": "true" }); sw.style.background = `var(--m${k + 1})`;
+        let dt = "";
+        if (va != null) { const dd = vb - va; dt = (dd > 0.05 ? "+" : dd < -0.05 ? "−" : "±") + Math.abs(dd).toFixed(1) + " pts"; }
+        ul.append(el("li", {}, [sw, el("span", { text: cat.name }), el("span", { cls: "v", text: pct1(vb) }), el("span", { cls: "d", text: dt })]));
+      });
+      c.append(ul);
+      c.append(el("div", { cls: "mixsrc", text: eb.src + ", PDF page " + eb.page + (eb.note ? ". " + eb.note : "") }));
+    } else {
+      const first = Object.keys(d.years)[0];
+      c.append(el("div", { cls: "mixsrc", text: `The ${lab(state.y)} report gives no split. The split starts in ${lab(+first)}.` }));
+    }
+    g.append(c);
   });
-  yearLabels(svg, ys, X, band, W, padL, padR, H, false);
+  host.append(g);
+  requestAnimationFrame(fitSegLabels);
+}
+
+// ---------- detail chart ----------
+function chart(m, W, H) {
+  const padL = 46, padR = 8, padT = 22, padB = 26, pw = W - padL - padR, ph = H - padT - padB;
+  const ys = YEARS.map(r => r.y), vals = ys.map(y => val(m, y)), have = vals.filter(v => v != null);
+  const svg = sv("svg", { viewBox: `0 0 ${W} ${H}`, width: "100%", class: "chart", role: "img", "aria-label": `${m.name}, ${lab(FIRST)} to ${lab(LAST)}. The table below lists every year.` });
+  if (!have.length) return svg;
+  let lo = Math.min(0, ...have), hi = Math.max(0, ...have);
+  if (hi === lo) hi = lo + 1;
+  const step = niceStep(hi - lo, 4);
+  hi = Math.ceil(hi / step) * step; lo = Math.floor(lo / step) * step;
+  const band = pw / ys.length, X = i => padL + band * i + band / 2, Y = v => padT + ph - (v - lo) / (hi - lo) * ph;
+  for (let t = lo; t <= hi + 1e-9; t += step) {
+    svg.append(sv("line", { x1: padL, x2: W - padR, y1: Y(t), y2: Y(t), stroke: Math.abs(t) < 1e-12 ? "var(--line-2)" : "var(--line)", "stroke-width": 1 }));
+    const tx = sv("text", { x: padL - 8, y: Y(t) + 4, "text-anchor": "end" }); tx.textContent = fmtAxis(m, t); svg.append(tx);
+  }
+  const colOf = y => y === state.y ? "var(--sel)" : y === state.c ? "var(--cmp)" : "var(--mark)";
+  if (m.kind === "stock") {
+    let d = "", area = "", pen = false, segStart = null, lastX = null;
+    const closeArea = () => { if (segStart != null) area += `L${lastX},${Y(0)}L${segStart},${Y(0)}Z`; };
+    vals.forEach((v, i) => {
+      if (v == null) { if (pen) closeArea(); pen = false; segStart = null; return; }
+      const x = X(i).toFixed(1), yv = Y(v).toFixed(1);
+      d += (pen ? "L" : "M") + x + "," + yv;
+      area += (pen ? "L" : "M") + x + "," + yv;
+      if (!pen) segStart = x;
+      lastX = x; pen = true;
+    });
+    if (pen) closeArea();
+    svg.append(sv("path", { d: area, fill: "var(--mark-line)", "fill-opacity": .08 }));
+    svg.append(sv("path", { d, fill: "none", stroke: "var(--mark-line)", "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round" }));
+    vals.forEach((v, i) => {
+      if (v == null) return;
+      const em = ys[i] === state.y || ys[i] === state.c;
+      const alone = (i === 0 || vals[i - 1] == null) && (i === ys.length - 1 || vals[i + 1] == null);
+      if (em || alone) svg.append(sv("circle", { cx: X(i), cy: Y(v), r: em ? 5 : 3, fill: em ? colOf(ys[i]) : "var(--mark-line)", stroke: "var(--surface)", "stroke-width": 2 }));
+    });
+  } else {
+    const bw = Math.min(22, band * 0.62);
+    vals.forEach((v, i) => {
+      if (v == null) return;
+      const x0 = X(i) - bw / 2, yv = Y(v), y0 = Y(0), h = Math.abs(yv - y0);
+      if (h < 0.6) { svg.append(sv("rect", { x: x0, y: y0 - 1, width: bw, height: 1.5, fill: colOf(ys[i]) })); return; }
+      const r = Math.min(4, h, bw / 2);
+      const d = v >= 0
+        ? `M${x0},${y0}V${yv + r}Q${x0},${yv} ${x0 + r},${yv}H${x0 + bw - r}Q${x0 + bw},${yv} ${x0 + bw},${yv + r}V${y0}Z`
+        : `M${x0},${y0}V${yv - r}Q${x0},${yv} ${x0 + r},${yv}H${x0 + bw - r}Q${x0 + bw},${yv} ${x0 + bw},${yv - r}V${y0}Z`;
+      svg.append(sv("path", { d, fill: colOf(ys[i]) }));
+    });
+  }
+  // direct label on this year's mark only
+  const vy = val(m, state.y);
+  if (vy != null) {
+    const i = YI[state.y], x = Math.min(Math.max(X(i), padL + 24), W - padR - 24);
+    const t = sv("text", { x, y: (vy >= 0 ? Y(vy) : Y(0)) - 9, "text-anchor": "middle", class: "lab" }); t.textContent = fmt(m, vy); svg.append(t);
+  }
+  // year labels: this year, compared year, first, last, then every few years
+  const every = band >= 34 ? 1 : band >= 17 ? 2 : 5;
+  const cand = ys.map((y, i) => ({ y, i, pr: y === state.y ? 5 : y === state.c ? 4 : (i === 0 || i === ys.length - 1) ? 3 : y % every === 0 ? 1 : 0 })).filter(c => c.pr);
+  cand.sort((p, q) => q.pr - p.pr || p.i - q.i);
+  const placed = [];
+  for (const c of cand) {
+    const x = Math.min(Math.max(X(c.i), padL + 14), W - padR - 14);
+    if (placed.some(px => Math.abs(px - x) < 34)) continue;
+    placed.push(x);
+    const t = sv("text", { x, y: H - 6, "text-anchor": "middle" }); t.textContent = String(c.y);
+    if (c.pr >= 4) { t.style.fill = c.pr === 5 ? "var(--sel)" : "var(--cmp)"; t.style.fontWeight = 700; }
+    svg.append(t);
+  }
   ys.forEach((y, i) => {
-    const r = sv("rect", { x: padL + band * i, y: 0, width: band, height: H, class: "hit" });
+    const r = sv("rect", { x: padL + band * i, y: 0, width: band, height: H, class: "hit", tabindex: "-1" });
     const hl = sv("rect", { x: padL + band * i, y: padT, width: band, height: ph, class: "hl" });
-    r.addEventListener("pointermove", ev => showMixTip(d, y, ev.clientX, ev.clientY));
+    r.addEventListener("pointermove", e => { if (e.pointerType === "mouse") showTip(m, y, e.clientX, e.clientY); });
     r.addEventListener("pointerleave", hideTip);
+    r.addEventListener("click", () => { hideTip(); setYear(y); });
     svg.append(r, hl);
   });
   return svg;
 }
-function mixCard(d) {
-  const c = el("div", { cls: "mixcard" });
-  c.append(el("h3", { text: d.name }), el("p", { cls: "mdesc", text: d.desc }));
-  c.append(segRow(d, state.b, "b"), segRow(d, state.a, "a"));
-  const eb = d.years[state.b], ea = d.years[state.a];
-  c.append(el("div", { cls: "mixcap", text: "Share in " + ylabel(state.b) + " · change since " + ylabel(state.a) }));
-  const ul = el("ul", { cls: "mixlegend" });
-  d.cats.forEach((cat, k) => {
-    const vb = eb ? (eb.shares[cat.id] || 0) : null, va = ea ? (ea.shares[cat.id] || 0) : null;
-    const sw = el("span", { cls: "sw", "aria-hidden": "true" }); sw.style.background = `var(--m${k + 1})`;
-    let dt = "";
-    if (vb != null && va != null) { const dd = vb - va; dt = (dd > 0.05 ? "▲ +" : dd < -0.05 ? "▼ −" : "") + Math.abs(dd).toFixed(1) + " pts"; }
-    ul.append(el("li", {}, [sw, el("span", { text: cat.name }), el("span", { cls: "v", text: vb == null ? "–" : pct1(vb) }), el("span", { cls: "d", text: dt })]));
-  });
-  c.append(ul);
-  const h = el("div", { cls: "chart" }); h.append(mixHistory(d)); c.append(h);
-  const first = Object.keys(d.years)[0];
-  c.append(el("div", { cls: "foot" }, [el("span", { text: eb ? eb.src + ", p. " + eb.page : "Split given from " + ylabel(+first) }), el("span", { text: "Hover a bar for every share" })]));
-  return c;
-}
-function mixSection() {
-  if (!MIX.length) return null;
-  const s = el("section", { cls: "group", "aria-labelledby": "g-mix" });
-  s.append(el("h2", { id: "g-mix", text: "Where approvals went" }));
-  s.append(el("p", { cls: "gdesc", text: "Each year's approvals as shares of the total, by region and by product, as each report gives them. Years with no split show a gray line." }));
-  const g = el("div", { cls: "mixgrid" });
-  MIX.forEach(d => g.append(mixCard(d)));
-  s.append(g);
-  return s;
-}
 
-// ---------- cards view ----------
-function card(m) {
-  const vb = val(m, state.b), va = val(m, state.a);
-  const c = el("button", { type: "button", cls: "card" + (vb == null ? " empty" : ""), "aria-haspopup": "dialog",
-    onclick: () => openDetail(m.id) });
-  c.append(el("div", { cls: "top" }, [el("h3", { text: m.name }), el("span", { cls: "unit", text: m.unitLabel })]));
-  const nums = el("div", { cls: "nums" });
-  nums.append(el("span", { cls: "vb", text: vb == null ? "Not given for " + ylabel(state.b) : fmt(m, vb) }));
-  if (vb != null) nums.append(deltaEl(m, change(m, state.a, state.b), false));
-  c.append(nums);
-  c.append(el("div", { cls: "va", text: ylabel(state.a) + ": " + (va == null ? "no figure" : fmt(m, va)) }));
-  const ch = el("div", { cls: "chart" });
-  ch.append(chart(m, { w: 360, h: 96 }));
-  c.append(ch);
-  const p = pt(m, state.b);
-  c.append(el("div", { cls: "foot" }, [el("span", { text: p ? (p.calc ? "Computed" : p.src + (p.page ? ", p. " + p.page : "")) : "" }), el("span", { text: "Details →" })]));
-  return c;
-}
-function renderHeadline() {
-  const hm = M[DATA.hero];
-  const hero = $("#hero"); hero.replaceChildren();
-  const vb = val(hm, state.b), va = val(hm, state.a), ch = change(hm, state.a, state.b);
-  hero.append(el("div", { cls: "lab", text: hm.name + ", " + ylabel(state.b) }));
-  hero.append(el("div", { cls: "val", text: fmt(hm, vb) }));
-  const line = el("div", { cls: "line" });
-  if (ch) {
-    line.append(deltaEl(hm, ch, true));
-    const times = va > 0 ? vb / va : null;
-    line.append(el("span", { text: " since " + ylabel(state.a) + " (" + fmt(hm, va) + ")" + (times && times >= 1.5 ? ", " + times.toFixed(1) + " times bigger" : "") }));
-  } else line.append(el("span", { text: "No " + ylabel(state.a) + " figure to compare." }));
-  hero.append(line);
-  const sp = el("div", { cls: "spark" }); sp.append(chart(hm, { w: 420, h: 110 })); hero.append(sp);
-  hero.style.cursor = "pointer"; hero.onclick = () => openDetail(hm.id);
-  const tiles = $("#tiles"); tiles.replaceChildren();
-  for (const id of DATA.tiles) {
-    const m = M[id]; if (!m) continue;
-    const b = val(m, state.b);
-    const t = el("button", { type: "button", cls: "tile", "aria-haspopup": "dialog", onclick: () => openDetail(id) });
-    t.append(el("div", { cls: "lab", text: m.name }));
-    if (b == null) {
-      t.append(el("div", { cls: "val", text: "–" }));
-      t.append(el("span", { cls: "small", text: "Not given in the " + ylabel(state.b) + " report" }));
-    } else {
-      t.append(el("div", { cls: "val", text: fmt(m, b) }));
-      t.append(deltaEl(m, change(m, state.a, state.b), false));
-      t.append(el("span", { cls: "small", text: " vs " + ylabel(state.a) }));
-    }
-    tiles.append(t);
-  }
-}
-function renderGroups() {
-  const host = $("#groups"); host.replaceChildren();
-  for (const g of DATA.groups) {
-    const ms = DATA.metrics.filter(m => m.group === g.id);
-    if (!ms.length) continue;
-    const s = el("section", { cls: "group", "aria-labelledby": "g-" + g.id });
-    s.append(el("h2", { id: "g-" + g.id, text: g.name }));
-    if (g.desc) s.append(el("p", { cls: "gdesc", text: g.desc }));
-    const cs = el("div", { cls: "cards" });
-    ms.forEach(m => cs.append(card(m)));
-    s.append(cs);
-    host.append(s);
-    if (g.id === "ops") { const mx = mixSection(); if (mx) host.append(mx); }
-  }
-  requestAnimationFrame(fitSegLabels);
-}
-let fitTimer = 0;
-addEventListener("resize", () => { clearTimeout(fitTimer); fitTimer = setTimeout(fitSegLabels, 120); });
+// ---------- detail ----------
+const detail = $("#detail");
+function visibleOrder() { return [...$("#list").querySelectorAll(".row")].map(r => r.dataset.id); }
+function renderDetail() {
+  const m = M[state.f];
+  detail.replaceChildren();
+  const top = el("div", { cls: "d-top" });
+  const back = el("button", { type: "button", cls: "back", onclick: closeDetail });
+  back.append(icon("chevL"), el("span", { text: lab(state.y) }));
+  const shareBtn = el("button", { type: "button", cls: "ibtn", "aria-label": "Share this figure", onclick: shareFigure }, [icon("share")]);
+  const exitBtn = el("button", { type: "button", cls: "abtn present-exit", onclick: togglePresent }, [icon("shrink"), "Exit full screen"]);
+  top.append(back, el("div", { cls: "bar-act" }, [exitBtn, shareBtn]));
+  detail.append(top);
 
-// ---------- table view ----------
-function renderTable() {
-  const t = $("#matrix"); t.replaceChildren();
-  const thead = el("thead"), hr = el("tr");
-  hr.append(el("th", { cls: "row", scope: "col", text: "Figure" }));
-  YEARS.forEach(r => hr.append(el("th", { scope: "col", text: r.label, title: r.period || "" })));
-  thead.append(hr); t.append(thead);
-  const tb = el("tbody");
-  for (const g of DATA.groups) {
-    const ms = DATA.metrics.filter(m => m.group === g.id);
-    if (!ms.length) continue;
-    const gr = el("tr", { cls: "g" }); gr.append(el("th", { colspan: YEARS.length + 1, scope: "colgroup", text: g.name })); tb.append(gr);
-    for (const m of ms) {
-      const tr = el("tr");
-      tr.append(el("th", { cls: "row", scope: "row" }, [m.name, el("div", { cls: "small", text: m.unitLabel })]));
-      for (const r of YEARS) {
-        const v = val(m, r.y);
-        let txt = v == null ? "–" : fmt(m, v), cls = v == null ? "na" : "";
-        if (state.tmode === "change" && v != null) {
-          const py = prevYear(m, r.y), ch = py != null ? change(m, py, r.y) : null;
-          if (!ch) { txt = "–"; cls = "na"; }
-          else if (m.unit === "pct") { txt = (ch.abs >= 0 ? "+" : "−") + Math.abs(ch.abs * 100).toFixed(1) + " pts"; }
-          else if (ch.pct != null) { txt = (ch.pct >= 0 ? "+" : "−") + Math.abs(ch.pct * 100).toFixed(0) + "%"; }
-          else txt = (ch.abs >= 0 ? "+" : "") + fmt(m, ch.abs);
-          if (ch) { const good = m.good === "up" ? ch.dir : m.good === "down" ? -ch.dir : 0; cls = good > 0 ? "pos" : good < 0 ? "neg" : ""; }
-        }
-        if (r.y === state.a) cls += " isa";
-        if (r.y === state.b) cls += " isb";
-        const td = el("td", { cls: cls.trim() || null, text: txt });
-        const s = srcText(m, r.y);
-        if (s) { td.dataset.src = "1"; td.title = s; }
-        tr.append(td);
-      }
-      tb.append(tr);
-    }
+  const body = el("div", { cls: "d-body" });
+  body.append(el("h2", { id: "dTitle", tabindex: "-1", text: m.name }), el("p", { cls: "d-desc", text: m.desc }));
+  const v = val(m, state.y);
+  body.append(el("div", { cls: "d-val" }, [el("span", { cls: "d-big", text: v == null ? "Not given" : fmt(m, v) }), el("span", { cls: "d-in", text: "in " + lab(state.y) })]));
+  const ch = state.c != null ? change(m, state.c, state.y) : null;
+  const chRow = el("div", { cls: "d-ch" });
+  if (state.c != null) {
+    const vc = val(m, state.c);
+    if (ch) chRow.append(deltaEl(m, ch));
+    chRow.append(el("span", { text: `${lab(state.c)}: ${vc == null ? "not given" : fmt(m, vc)}` }));
+    if (ch && ch.cagr != null) chRow.append(el("span", { text: `· ${(ch.cagr * 100).toFixed(1)}% a year on average` }));
   }
-  for (const d of MIX) {
-    const gr = el("tr", { cls: "g" });
-    gr.append(el("th", { colspan: YEARS.length + 1, scope: "colgroup", text: "Approvals " + d.name.toLowerCase() + " (share of the year's total)" }));
-    tb.append(gr);
-    d.cats.forEach(cat => {
-      const tr = el("tr");
-      tr.append(el("th", { cls: "row", scope: "row" }, [cat.name, el("div", { cls: "small", text: "Percent" })]));
-      let prev = null;
-      for (const r of YEARS) {
-        const e = d.years[r.y];
-        const v = e ? (e.shares[cat.id] || 0) : null;
-        let txt = v == null ? "–" : pct1(v), cls = v == null ? "na" : "";
-        if (state.tmode === "change") {
-          if (v == null || prev == null) { txt = "–"; cls = "na"; }
-          else { const dd = v - prev; txt = (dd >= 0 ? "+" : "−") + Math.abs(dd).toFixed(1) + " pts"; }
-        }
-        if (v != null) prev = v;
-        if (r.y === state.a) cls += " isa";
-        if (r.y === state.b) cls += " isb";
-        const td = el("td", { cls: cls.trim() || null, text: txt });
-        if (e) { td.dataset.src = "1"; td.title = [e.src, e.page ? "PDF page " + e.page : "", e.note].filter(Boolean).join(" · "); }
-        tr.append(td);
-      }
-      tb.append(tr);
-    });
-  }
-  t.append(tb);
-  const wrap = t.parentElement;
-  requestAnimationFrame(() => { wrap.scrollLeft = wrap.scrollWidth; });
-}
+  body.append(chRow);
+  const wide = DESK.matches || detail.classList.contains("present");
+  body.append(el("div", { cls: "d-chart" }, [chart(m, wide ? 720 : 360, wide ? 300 : 220)]));
+  body.append(el("p", { cls: "d-hint", text: "Tap a year in the chart to move the whole page to it." }));
 
-// ---------- detail dialog ----------
-const dlg = $("#detail");
-function openDetail(id) {
-  const m = M[id];
-  dlg.replaceChildren();
-  const head = el("div", { cls: "dhead" });
-  head.append(el("div", {}, [el("h2", { id: "dtitle", text: m.name }), el("p", { text: m.desc + " " + m.unitLabel + "." })]));
-  head.append(el("button", { type: "button", cls: "x", "aria-label": "Close", text: "×", onclick: () => dlg.close() }));
-  dlg.append(head);
-  const body = el("div", { cls: "dbody" });
-  const stats = el("div", { cls: "dstats" });
-  const vb = val(m, state.b), va = val(m, state.a), ch = change(m, state.a, state.b);
-  stats.append(el("div", {}, [el("b", { text: fmt(m, vb) }), ylabel(state.b)]));
-  stats.append(el("div", {}, [el("b", { text: fmt(m, va) }), ylabel(state.a)]));
-  if (ch) stats.append(el("div", {}, [el("b", {}, [deltaEl(m, ch, false)]), "Change"]));
-  if (ch && ch.cagr != null) stats.append(el("div", {}, [el("b", { text: (ch.cagr * 100).toFixed(1) + "%" }), "Average a year"]));
   const have = YEARS.filter(r => val(m, r.y) != null);
   if (have.length) {
-    const best = have.reduce((p, r) => val(m, r.y) > val(m, p.y) ? r : p);
-    stats.append(el("div", {}, [el("b", { text: fmt(m, val(m, best.y)) }), "Highest, " + best.label]));
+    const hiR = have.reduce((p, r) => val(m, r.y) > val(m, p.y) ? r : p);
+    const loR = have.reduce((p, r) => val(m, r.y) < val(m, p.y) ? r : p);
+    const facts = el("div", { cls: "d-facts" });
+    facts.append(el("div", {}, [el("b", { text: fmt(m, val(m, hiR.y)) }), "Highest, " + hiR.label]));
+    facts.append(el("div", {}, [el("b", { text: fmt(m, val(m, loR.y)) }), "Lowest, " + loR.label]));
+    facts.append(el("div", {}, [el("b", { text: String(have.length) }), "years with a figure"]));
+    body.append(facts);
   }
-  body.append(stats);
-  body.append(chart(m, { w: 920, h: 300, axis: true, focusable: true }));
-  if (m.method) body.append(el("p", { cls: "small", text: m.method }));
-  const tbl = el("table", { cls: "dtable" });
-  tbl.append(el("thead", {}, [el("tr", {}, [el("th", { text: "Year" }), el("th", { text: "Figure" }), el("th", { text: "Change on previous" }), el("th", { cls: "s", text: "Source" })])]));
+  const src = srcText(m, state.y);
+  body.append(el("p", { cls: "d-src" }, [el("strong", { text: "Source: " }), src || "This year's report does not give this figure."]));
+
+  const act = el("div", { cls: "d-act" });
+  act.append(el("button", { type: "button", cls: "abtn pri", onclick: copyFigure }, [icon("copy"), "Copy figure"]));
+  act.append(el("button", { type: "button", cls: "abtn", onclick: shareFigure }, [icon("share"), "Share link"]));
+  act.append(el("button", { type: "button", cls: "abtn", onclick: togglePresent }, [icon("present"), "Present"]));
+  body.append(act);
+
+  const det = el("details", { cls: "d-years" });
+  det.append(el("summary", { text: "Every year, with its source" }));
+  const tbl = el("table", { cls: "ytable" });
+  tbl.append(el("thead", {}, [el("tr", {}, [el("th", { text: "Year" }), el("th", { text: "Figure" }), el("th", { text: "Change" })])]));
   const tb = el("tbody");
   [...YEARS].reverse().forEach(r => {
-    const v = val(m, r.y);
-    const py = prevYear(m, r.y), c2 = v != null && py != null ? change(m, py, r.y) : null;
-    const tr = el("tr", { cls: (r.y === state.a ? "isa" : r.y === state.b ? "isb" : null) });
-    tr.append(el("td", { text: r.label }), el("td", { text: v == null ? "–" : fmt(m, v) }));
-    tr.append(el("td", {}, [c2 ? deltaEl(m, c2, false) : "–"]));
-    tr.append(el("td", { cls: "s", text: srcText(m, r.y) || (v == null ? "Not reported" : "") }));
+    const vv = val(m, r.y), py = prevWith(m, r.y), c2 = vv != null && py != null ? change(m, py, r.y) : null;
+    const tr = el("tr", { cls: r.y === state.y ? "t-sel" : r.y === state.c ? "t-cmp" : null, title: srcText(m, r.y) || null });
+    tr.append(el("td", { text: r.label }), el("td", { text: vv == null ? "–" : fmt(m, vv) }), el("td", {}, [c2 ? deltaEl(m, c2) : "–"]));
     tb.append(tr);
   });
-  tbl.append(tb); body.append(tbl);
-  dlg.append(body);
-  dlg.showModal();
-  dlg.scrollTop = 0;
-  head.querySelector(".x").focus({ preventScroll: true });
-}
-dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
-dlg.addEventListener("close", hideTip);
+  tbl.append(tb); det.append(tbl); body.append(det);
 
-// ---------- controls ----------
-function fillSelects() {
-  for (const id of ["ya", "yb"]) {
-    const s = $("#" + id); s.replaceChildren();
-    [...YEARS].reverse().forEach(r => s.append(el("option", { value: r.y, text: r.label })));
+  const order = visibleOrder(), i = order.indexOf(m.id);
+  const prev = i > 0 ? M[order[i - 1]] : null, next = i >= 0 && i < order.length - 1 ? M[order[i + 1]] : null;
+  const nav = el("div", { cls: "d-nav" });
+  const pb = el("button", { type: "button", disabled: !prev, onclick: () => prev && openDetail(prev.id) }, [icon("chevL"), el("span", { text: prev ? prev.name : "" })]);
+  const nb = el("button", { type: "button", disabled: !next, onclick: () => next && openDetail(next.id) }, [el("span", { text: next ? next.name : "" }), icon("chevR")]);
+  nav.append(pb, nb);
+  body.append(nav);
+  detail.append(body);
+}
+function openDetail(id, fromList) {
+  state.f = id;
+  if (!DESK.matches && !state.open) {
+    state.open = true;
+    detail.classList.add("open");
+    document.body.classList.add("sheet-open");
+    history.pushState({ sheet: 1 }, "", hashFor());
+    state.pushed = true;
   }
+  render(false);
+  if (!DESK.matches) { detail.scrollTop = 0; requestAnimationFrame(() => $("#dTitle") && $("#dTitle").focus({ preventScroll: true })); }
 }
-const first = YEARS[0].y, last = YEARS[YEARS.length - 1].y;
-const PRESETS = [
-  ["Last year", () => [last - 1, last]],
-  ["5 years", () => [last - 5, last]],
-  ["10 years", () => [last - 10, last]],
-  ["First to last", () => [first, last]],
-];
-function renderPresets() {
-  const p = $("#presets"); p.replaceChildren();
-  PRESETS.forEach(([name, f]) => {
-    const [a, b] = f();
-    p.append(el("button", { type: "button", cls: "chipbtn", "aria-pressed": String(a === state.a && b === state.b), text: name,
-      onclick: () => setYears(a, b) }));
+function closeDetail() {
+  if (!state.open) return;
+  if (state.pushed) { history.back(); return; }
+  hideSheet();
+}
+function hideSheet() {
+  state.open = false; state.pushed = false;
+  detail.classList.remove("open");
+  document.body.classList.remove("sheet-open");
+  const row = $(`#list .row[data-id="${state.f}"]`);
+  render(false);
+  if (row) { const r2 = $(`#list .row[data-id="${state.f}"]`); if (r2) r2.focus({ preventScroll: false }); }
+}
+addEventListener("popstate", () => { if (state.open) { state.pushed = false; hideSheet(); } });
+
+// ---------- copy, share, present ----------
+function figureText() {
+  const m = M[state.f], v = val(m, state.y), p = pt(m, state.y);
+  let t = `ICD ${m.name.toLowerCase()}, ${lab(state.y)}: ${fmtLong(m, v)}`;
+  if (state.c != null) { const ch = change(m, state.c, state.y); if (ch) t += ` (${deltaText(m, ch)} on ${lab(state.c)})`; }
+  t += ".";
+  const s = srcText(m, state.y); if (s) t += " Source: " + s + (p && p.calc ? "" : ".");
+  return t;
+}
+async function copyText(txt, okMsg) {
+  try { await navigator.clipboard.writeText(txt); toast(okMsg); }
+  catch (e) { const ta = el("textarea"); ta.value = txt; document.body.append(ta); ta.select(); try { document.execCommand("copy"); toast(okMsg); } catch (e2) { toast("Copy is blocked in this browser"); } ta.remove(); }
+}
+function copyFigure() { copyText(figureText(), "Figure and source copied"); }
+async function shareFigure() {
+  const url = location.href.split("#")[0] + hashFor();
+  if (navigator.share) { try { await navigator.share({ title: "ICD " + M[state.f].name, text: figureText(), url }); return; } catch (e) { if (e && e.name === "AbortError") return; } }
+  copyText(url, "Link copied");
+}
+function togglePresent() {
+  if (!detail.classList.contains("present")) {
+    detail.classList.add("present");
+    if (detail.requestFullscreen) detail.requestFullscreen().catch(() => {});
+  } else {
+    detail.classList.remove("present");
+    if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+  }
+  renderDetail();
+}
+document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement && detail.classList.contains("present")) { detail.classList.remove("present"); renderDetail(); } });
+
+// ---------- table and info dialogs ----------
+let tmode = "value";
+function openTable() {
+  const d = $("#tableDlg"); d.replaceChildren();
+  const h = el("div", { cls: "dlg-h" }, [el("h2", { id: "tableTitle", text: "All figures, every year" }), el("button", { type: "button", cls: "ibtn", "aria-label": "Close", onclick: () => d.close() }, [icon("close")])]);
+  const tools = el("div", { cls: "mx-tools" });
+  const seg = el("div", { cls: "segc", role: "group", "aria-label": "Show" });
+  [["value", "Figures"], ["change", "Change on previous year"]].forEach(([k, t]) => seg.append(el("button", { type: "button", "aria-pressed": String(tmode === k), text: t, onclick: () => { tmode = k; openTable(); } })));
+  tools.append(seg, el("span", { cls: "d-hint", text: "Hover a cell for its source." }));
+  const wrap = el("div", { cls: "tablewrap" });
+  const t = el("table", { cls: "matrix" });
+  const hr = el("tr");
+  hr.append(el("th", { cls: "row-h", scope: "col", text: "Figure" }));
+  YEARS.forEach(r => hr.append(el("th", { scope: "col", cls: r.y === state.y ? "c-sel" : r.y === state.c ? "c-cmp" : null, text: r.label })));
+  t.append(el("thead", {}, [hr]));
+  const tb = el("tbody");
+  DATA.groups.forEach(g => {
+    const ms = DATA.metrics.filter(m => m.group === g.id);
+    if (!ms.length) return;
+    tb.append(el("tr", { cls: "g" }, [el("th", { colspan: YEARS.length + 1, scope: "colgroup", text: g.name })]));
+    ms.forEach(m => {
+      const tr = el("tr");
+      tr.append(el("th", { cls: "row-h", scope: "row", text: m.name }));
+      YEARS.forEach(r => {
+        const v = val(m, r.y);
+        let txt = v == null ? "–" : fmt(m, v), cls = v == null ? "na" : "";
+        if (tmode === "change") { const py = v != null ? prevWith(m, r.y) : null, ch = py != null ? change(m, py, r.y) : null; txt = ch ? deltaText(m, ch) : "–"; if (!ch) cls = "na"; }
+        if (r.y === state.y) cls += " c-sel"; else if (r.y === state.c) cls += " c-cmp";
+        tr.append(el("td", { cls: cls.trim() || null, text: txt, title: srcText(m, r.y) || null }));
+      });
+      tb.append(tr);
+    });
   });
+  MIX.forEach(dm => {
+    tb.append(el("tr", { cls: "g" }, [el("th", { colspan: YEARS.length + 1, scope: "colgroup", text: "Approvals " + dm.name.toLowerCase() + " (share)" })]));
+    dm.cats.forEach(cat => {
+      const tr = el("tr"); tr.append(el("th", { cls: "row-h", scope: "row", text: cat.name }));
+      let prev = null;
+      YEARS.forEach(r => {
+        const e = dm.years[r.y], v = e ? (e.shares[cat.id] || 0) : null;
+        let txt = v == null ? "–" : pct1(v), cls = v == null ? "na" : "";
+        if (tmode === "change") { if (v == null || prev == null) { txt = "–"; cls = "na"; } else { const dd = v - prev; txt = (dd >= 0 ? "+" : "−") + Math.abs(dd).toFixed(1) + " pts"; } }
+        if (v != null) prev = v;
+        if (r.y === state.y) cls += " c-sel"; else if (r.y === state.c) cls += " c-cmp";
+        tr.append(el("td", { cls: cls.trim() || null, text: txt, title: e ? e.src + ", PDF page " + e.page : null }));
+      });
+      tb.append(tr);
+    });
+  });
+  t.append(tb); wrap.append(t);
+  d.append(h, tools, wrap);
+  if (!d.open) d.showModal();
+  requestAnimationFrame(() => { const cell = t.querySelector("thead .c-sel"); if (cell) wrap.scrollLeft = cell.offsetLeft - wrap.clientWidth / 2; });
 }
-function setYears(a, b, push = true) {
-  if (!(a in YI)) a = YEARS[Math.max(0, YI[b] - 1)].y;
-  state.a = +a; state.b = +b;
-  $("#ya").value = state.a; $("#yb").value = state.b;
-  if (push) history.replaceState(null, "", "#" + state.a + "-" + state.b + (state.view === "table" ? "-table" : ""));
-  render();
+function openInfo() {
+  const d = $("#infoDlg"); d.replaceChildren();
+  d.append(el("div", { cls: "dlg-h" }, [el("h2", { id: "infoTitle", text: "Sources and notes" }), el("button", { type: "button", cls: "ibtn", "aria-label": "Close", onclick: () => d.close() }, [icon("close")])]));
+  const b = el("div", { cls: "dlg-b" });
+  b.append(el("p", { text: DATA.intro }));
+  b.append(el("h3", { text: "How to read the figures" }));
+  const ul = el("ul"); DATA.notes.forEach(n => ul.append(el("li", { text: n }))); b.append(ul);
+  b.append(el("h3", { text: "Reports used" }));
+  const ul2 = el("ul"); DATA.reports.forEach(r => ul2.append(el("li", { text: r.title }))); b.append(ul2);
+  b.append(el("h3", { text: "Download the data" }));
+  const dl = el("div", { cls: "dl-links" });
+  dl.append(el("a", { cls: "abtn", href: "figures.csv", download: "" }, [icon("download"), "Figures (CSV)"]));
+  dl.append(el("a", { cls: "abtn", href: "mix.csv", download: "" }, [icon("download"), "Approvals split (CSV)"]));
+  b.append(dl, el("p", { cls: "d-hint", text: "Updated " + DATA.updated }));
+  d.append(b);
+  d.showModal();
 }
-function setView(v) {
-  state.view = v;
-  document.querySelectorAll("[data-view]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.view === v)));
-  $("#cardsView").hidden = v !== "cards"; $("#tableView").hidden = v !== "table";
-  history.replaceState(null, "", "#" + state.a + "-" + state.b + (v === "table" ? "-table" : ""));
-  render();
+["tableDlg", "infoDlg"].forEach(id => $("#" + id).addEventListener("click", e => { if (e.target.id === id) e.target.close(); }));
+
+// ---------- state, URL and rendering ----------
+function autoCompare(y) { return YI[y] > 0 ? YEARS[YI[y] - 1].y : null; }
+function hashFor() {
+  const p = new URLSearchParams();
+  p.set("y", state.y);
+  if (!state.cAuto) p.set("vs", state.c == null ? "none" : state.c);
+  p.set("f", state.f);
+  return "#" + p.toString();
 }
-function render() {
-  renderPresets();
-  if (state.view === "cards") { renderHeadline(); renderGroups(); } else renderTable();
+function writeHash() { history.replaceState(history.state, "", hashFor()); }
+function readHash() {
+  const h = location.hash.slice(1);
+  const old = h.match(/^(\d{4})-(\d{4})/);        // links from the first version: #2015-2025
+  if (old && (+old[2] in YI)) { state.y = +old[2]; if (+old[1] in YI) { state.c = +old[1]; state.cAuto = false; } return; }
+  const p = new URLSearchParams(h);
+  if (p.has("y") && (+p.get("y") in YI)) state.y = +p.get("y");
+  if (p.has("vs")) {
+    const v = p.get("vs");
+    if (v === "none") { state.c = null; state.cAuto = false; }
+    else if (+v in YI && +v !== state.y) { state.c = +v; state.cAuto = false; }
+  }
+  if (state.cAuto) state.c = autoCompare(state.y);
+  if (p.has("f") && M[p.get("f")]) state.f = p.get("f");
 }
-function renderIntro() {
-  $("#lede").textContent = DATA.intro;
-  const meta = $("#meta"); meta.replaceChildren();
-  meta.append(el("span", { text: DATA.reports.length + " annual reports · " + DATA.metrics.length + " figures · " + YEARS[0].label + " to " + YEARS[YEARS.length - 1].label }));
-  meta.append(el("a", { href: "figures.csv", download: "", text: "Download all figures (CSV)" }));
-  meta.append(el("span", { text: "Updated " + DATA.updated }));
-  const n = $("#notes"); n.replaceChildren();
-  n.append(el("h2", { text: "How to read this page" }));
-  const ul = el("ul"); DATA.notes.forEach(t => ul.append(el("li", { text: t }))); n.append(ul);
-  n.append(el("h2", { text: "Sources" }));
-  const ol = el("ul", { cls: "srcs" });
-  DATA.reports.forEach(r => ol.append(el("li", { text: r.title + (r.period ? " (" + r.period + ")" : "") })));
-  n.append(ol);
+function fillCompare() {
+  const s = $("#cmp"); s.replaceChildren();
+  s.append(el("option", { value: "auto", text: state.y === FIRST ? "Nothing (first year)" : "The year before" }));
+  [...YEARS].reverse().forEach(r => { if (r.y !== state.y) s.append(el("option", { value: r.y, text: r.label })); });
+  s.append(el("option", { value: "none", text: "No comparison" }));
+  s.value = state.cAuto ? "auto" : state.c == null ? "none" : String(state.c);
+}
+function setYear(y) {
+  if (!(y in YI)) return;
+  state.y = y;
+  if (state.cAuto || state.c === y) { state.cAuto = true; state.c = autoCompare(y); }
+  render(true);
+}
+function setQuery(q) {
+  const yq = yearFromQuery(q);
+  if (yq != null) { $("#q").value = ""; state.q = ""; $("#searchBox").classList.remove("has-q"); setYear(yq); toast("Showing " + lab(yq)); return; }
+  state.q = q; $("#q").value = q;
+  $("#searchBox").classList.toggle("has-q", !!q);
+  renderList(); renderMix();
+}
+function render(railToo) {
+  fillCompare();
+  renderRail();
+  renderHead();
+  renderList();
+  renderMix();
+  if (DESK.matches || state.open || detail.classList.contains("present")) renderDetail();
+  writeHash();
 }
 
-$("#ya").addEventListener("change", e => setYears(+e.target.value, state.b));
-$("#yb").addEventListener("change", e => setYears(state.a, +e.target.value));
-document.querySelectorAll("[data-view]").forEach(b => b.addEventListener("click", () => setView(b.dataset.view)));
-document.querySelectorAll("[data-tmode]").forEach(b => b.addEventListener("click", () => {
-  state.tmode = b.dataset.tmode;
-  document.querySelectorAll("[data-tmode]").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
-  renderTable();
+// ---------- events ----------
+$("#prevY").addEventListener("click", () => setYear(state.y - 1));
+$("#nextY").addEventListener("click", () => setYear(state.y + 1));
+$("#cmp").addEventListener("change", e => {
+  const v = e.target.value;
+  if (v === "auto") { state.cAuto = true; state.c = autoCompare(state.y); }
+  else if (v === "none") { state.cAuto = false; state.c = null; }
+  else { state.cAuto = false; state.c = +v; }
+  render(true);
+});
+document.querySelectorAll("[data-sort]").forEach(b => b.addEventListener("click", () => {
+  state.sort = b.dataset.sort;
+  document.querySelectorAll("[data-sort]").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+  renderList();
 }));
+let qT = 0;
+$("#q").addEventListener("input", e => { clearTimeout(qT); const v = e.target.value; qT = setTimeout(() => { if (yearFromQuery(v) == null) setQuery(v); }, 120); });
+$("#q").addEventListener("keydown", e => {
+  if (e.key === "Enter") {
+    const v = e.target.value; if (yearFromQuery(v) != null) { setQuery(v); return; }
+    const first = $("#list .row"); if (first) { e.preventDefault(); openDetail(first.dataset.id, true); }
+  }
+  if (e.key === "Escape") setQuery("");
+});
+$("#qclear").addEventListener("click", () => { setQuery(""); $("#q").focus(); });
+$("#btnTable").addEventListener("click", openTable);
+$("#btnInfo").addEventListener("click", openInfo);
+$("#footInfo").addEventListener("click", openInfo);
+$("#home").addEventListener("click", e => { e.preventDefault(); state.cAuto = true; setQuery(""); setYear(LAST); window.scrollTo({ top: 0 }); });
+document.addEventListener("keydown", e => {
+  const typing = /input|select|textarea/i.test(document.activeElement.tagName);
+  if (typing || e.altKey || e.ctrlKey || e.metaKey || document.querySelector("dialog[open]")) return;
+  if (e.key === "ArrowLeft" && state.y > FIRST) { e.preventDefault(); setYear(state.y - 1); }
+  else if (e.key === "ArrowRight" && state.y < LAST) { e.preventDefault(); setYear(state.y + 1); }
+  else if (e.key === "/") { e.preventDefault(); $("#q").focus(); }
+  else if (e.key === "Escape" && state.open) closeDetail();
+});
 addEventListener("scroll", hideTip, { passive: true });
+let rT = 0;
+addEventListener("resize", () => { clearTimeout(rT); rT = setTimeout(() => { fitSegLabels(); if (DESK.matches && state.open) hideSheet(); else if (DESK.matches || state.open) renderDetail(); }, 150); });
+DESK.addEventListener("change", () => render(false));
 
-fillSelects(); renderIntro();
-const h = location.hash.match(/^#(\d{4})-(\d{4})(-table)?$/);
-if (h && h[3]) { state.view = "table"; document.querySelectorAll("[data-view]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.view === "table"))); $("#cardsView").hidden = true; $("#tableView").hidden = false; }
-if (h && (+h[1] in YI) && (+h[2] in YI)) setYears(+h[1], +h[2], false); else setYears(last - 1, last, false);
+$("#footCount").textContent = `${DATA.reports.length} ICD annual reports · ${YEARS[0].label} to ${YEARS[YEARS.length - 1].label}`;
+readHash();
+render(true);
 })();
 </script>
 </body>

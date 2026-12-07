@@ -6,8 +6,9 @@ Islamic Corporation for the Development of the Private Sector (ICD) side by side
 
 Live page: https://jouamou.github.io/ICD-annual-reports/
 
-- Pick two years to compare, or use the quick choices (last year, 5 years, 10 years, first to last).
-- Open any figure for its full history, the change on each previous year, and the report and PDF page it comes from.
+- Pick a year on the year rail (or type it, e.g. 2019 or 1430H). A sentence sums up the year, and every figure is ranked by its change against the year before or a year you choose.
+- Search finds a figure by name or by everyday words (profit, capital, debt).
+- Open any figure for its full history, its source page, and buttons to copy it, share a link or present it full screen.
 - "Where approvals went" splits each year's approvals by region (from 1430H/2009) and by product (from 1432H/2011).
 - The table view shows every figure and share for every year. `figures.csv` and `mix.csv` have the same data for Excel.
 
