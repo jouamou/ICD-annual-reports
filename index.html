@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>ICD, year on year · annual report figures</title>
+<meta name="description" content="Every comparable figure from ICD's annual reports, year on year.">
+<style>
+:root {
+  color-scheme: light;
+  --plane: #F1F5F7;
+  --surface: #FFFFFF;
+  --ink: #16365C;
+  --ink-2: #4E6078;
+  --ink-3: #6B7C92;
+  --grid: #E8EBEF;
+  --axis: #C3CDD8;
+  --hair: rgba(22, 54, 92, .12);
+  --mark: #B9C6D4;          /* every other year */
+  --mark-line: #5C7290;     /* stock line */
+  --a: #24589E;             /* compared year A (validated with --b, light surface) */
+  --b: #009497;             /* compared year B */
+  --b-wash: rgba(0, 148, 151, .10);
+  --up: #126F71;
+  --down: #A8442C;
+  --chip: #E8F4F4;
+  --band: #16365C;
+  --band-ink: #FFFFFF;
+  --band-ink-2: #A2AFBE;
+  --gold: #F2C852;
+  --focus: #F2C852;
+  --font: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --r: 16px;
+  --wrap: 1240px;
+  --gut: clamp(16px, 4vw, 48px);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --plane: #0A1628;
+    --surface: #102440;
+    --ink: #E8EBEF;
+    --ink-2: #A9B6C6;
+    --ink-3: #8C9BB0;
+    --grid: #1D3556;
+    --axis: #34507A;
+    --hair: rgba(232, 235, 239, .10);
+    --mark: #33507A;
+    --mark-line: #7F96B5;
+    --a: #B88A22;           /* validated with --b on the dark surface */
+    --b: #1FA3A5;
+    --b-wash: rgba(31, 163, 165, .14);
+    --up: #5FCFD0;
+    --down: #F29A82;
+    --chip: #143A4A;
+    --band: #0F2643;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--plane); color: var(--ink); font: 15px/1.5 var(--font); }
+.wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--gut); }
+a { color: inherit; }
+button, select { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 6px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* header band */
+.band { background: var(--band); color: var(--band-ink); padding: 44px 0 36px; }
+.band .kicker { margin: 0 0 10px; color: var(--band-ink-2); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; }
+.band h1 { margin: 0; font-size: clamp(34px, 5vw, 56px); line-height: 1.02; font-weight: 700; letter-spacing: -.02em; }
+.band h1 span { color: var(--gold); }
+.band .lede { margin: 14px 0 0; max-width: 62ch; color: #D5DDE7; font-size: 17px; }
+.band .meta { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 20px; font-size: 13px; color: var(--band-ink-2); }
+.band .meta a { color: #fff; }
+
+/* filter row */
+.filters { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--plane) 88%, transparent);
+  backdrop-filter: saturate(1.4) blur(10px); -webkit-backdrop-filter: saturate(1.4) blur(10px); border-bottom: 1px solid var(--hair); }
+.filters .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; padding-top: 12px; padding-bottom: 12px; }
+.pick { display: flex; align-items: center; gap: 8px; font-weight: 600; }
+.pick label { font-weight: 400; color: var(--ink-2); }
+.sel { position: relative; }
+.sel select { appearance: none; -webkit-appearance: none; border: 1px solid var(--hair); background: var(--surface); border-radius: 999px;
+  padding: 7px 34px 7px 14px; font-weight: 600; cursor: pointer; }
+.sel::after { content: ""; position: absolute; right: 14px; top: 50%; width: 7px; height: 7px; margin-top: -6px;
+  border-right: 2px solid var(--ink-2); border-bottom: 2px solid var(--ink-2); transform: rotate(45deg); pointer-events: none; }
+.key { display: inline-block; width: 10px; height: 10px; border-radius: 3px; }
+.key.a { background: var(--a); } .key.b { background: var(--b); }
+.presets { display: flex; flex-wrap: wrap; gap: 6px; }
+.chipbtn { border: 1px solid var(--hair); background: transparent; border-radius: 999px; padding: 6px 12px; font-size: 13px; cursor: pointer; color: var(--ink-2); }
+.chipbtn:hover { background: var(--surface); color: var(--ink); }
+.chipbtn[aria-pressed="true"] { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+.views { margin-left: auto; display: flex; border: 1px solid var(--hair); border-radius: 999px; padding: 3px; background: var(--surface); }
+.views button { border: 0; background: transparent; padding: 5px 14px; border-radius: 999px; font-size: 13px; font-weight: 600; cursor: pointer; color: var(--ink-2); }
+.views button[aria-pressed="true"] { background: var(--ink); color: var(--surface); }
+
+/* headline */
+.headline { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 2fr); gap: 16px; margin: 28px 0 8px; }
+.hero, .tile, .card { background: var(--surface); border-radius: var(--r); box-shadow: 0 1px 2px rgba(15, 38, 67, .05); border: 1px solid var(--hair); }
+.hero { padding: 24px 26px; display: flex; flex-direction: column; }
+.hero .lab { font-size: 14px; color: var(--ink-2); }
+.hero .val { font-size: clamp(48px, 6vw, 68px); font-weight: 700; letter-spacing: -.03em; line-height: 1; margin: 10px 0 12px; }
+.hero .line { font-size: 15px; color: var(--ink-2); }
+.hero .spark { margin-top: auto; padding-top: 16px; }
+.tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.tile { padding: 16px 18px; text-align: left; cursor: pointer; border: 1px solid var(--hair); }
+.tile:hover, .card:hover { border-color: color-mix(in srgb, var(--b) 45%, transparent); }
+.tile .lab { font-size: 13px; color: var(--ink-2); }
+.tile .val { font-size: 28px; font-weight: 700; letter-spacing: -.02em; margin: 4px 0 2px; }
+.delta { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.delta.up { color: var(--up); } .delta.down { color: var(--down); } .delta.flat, .delta.na { color: var(--ink-3); font-weight: 400; }
+.delta .arr { font-size: 10px; }
+.small { font-size: 12px; color: var(--ink-3); }
+
+/* groups and cards */
+.group { margin: 40px 0 0; }
+.group h2 { font-size: 22px; letter-spacing: -.01em; margin: 0 0 4px; }
+.group .gdesc { margin: 0 0 16px; color: var(--ink-2); max-width: 75ch; }
+.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.card { padding: 18px 18px 12px; display: flex; flex-direction: column; cursor: pointer; text-align: left; }
+.card .top { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+.card h3 { font-size: 15px; margin: 0; font-weight: 600; }
+.card .unit { font-size: 12px; color: var(--ink-3); white-space: nowrap; }
+.card .nums { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin: 8px 0 2px; }
+.card .vb { font-size: 26px; font-weight: 700; letter-spacing: -.02em; }
+.card .va { font-size: 13px; color: var(--ink-2); }
+.card .chart { margin-top: 6px; }
+.card .foot { display: flex; justify-content: space-between; font-size: 12px; color: var(--ink-3); margin-top: 2px; }
+.card.empty .vb { color: var(--ink-3); font-size: 16px; font-weight: 400; }
+svg { display: block; overflow: visible; }
+svg text { fill: var(--ink-3); font: 11px var(--font); font-variant-numeric: tabular-nums; }
+.hit { fill: transparent; cursor: pointer; }
+.hit:hover + .hl, .hit:focus + .hl { opacity: 1; }
+.hl { opacity: 0; fill: var(--ink); fill-opacity: .05; pointer-events: none; }
+
+/* table view */
+.tablewrap { margin-top: 28px; background: var(--surface); border-radius: var(--r); border: 1px solid var(--hair); overflow: auto; max-height: 78vh; }
+table.matrix { border-collapse: separate; border-spacing: 0; font-size: 13px; font-variant-numeric: tabular-nums; min-width: 100%; }
+.matrix th, .matrix td { padding: 8px 10px; white-space: nowrap; border-bottom: 1px solid var(--grid); text-align: right; }
+.matrix thead th { position: sticky; top: 0; background: var(--surface); z-index: 2; font-weight: 600; color: var(--ink-2); }
+.matrix th.row { position: sticky; left: 0; background: var(--surface); text-align: left; z-index: 1; font-weight: 600; color: var(--ink); max-width: 240px; white-space: normal; min-width: 200px; }
+.matrix thead th.row { z-index: 3; }
+.matrix tr.g th { background: var(--plane); text-align: left; color: var(--ink-2); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; position: sticky; left: 0; }
+.matrix td.isa { box-shadow: inset 0 -3px 0 var(--a); }
+.matrix td.isb { box-shadow: inset 0 -3px 0 var(--b); }
+.matrix td.na { color: var(--ink-3); }
+.matrix td.pos { color: var(--up); } .matrix td.neg { color: var(--down); }
+.matrix td[data-src] { cursor: help; }
+.tabletools { display: flex; gap: 10px; align-items: center; margin-top: 28px; flex-wrap: wrap; }
+
+/* notes */
+.notes { margin: 56px 0 0; padding: 28px 0 64px; border-top: 1px solid var(--hair); color: var(--ink-2); font-size: 14px; }
+.notes h2 { color: var(--ink); font-size: 18px; margin: 0 0 10px; }
+.notes ul { padding-left: 18px; margin: 0 0 16px; }
+.notes li { margin: 4px 0; }
+.srcs { columns: 2 320px; font-size: 13px; }
+
+/* tooltip */
+#tip { position: fixed; z-index: 30; pointer-events: none; background: var(--surface); color: var(--ink); border: 1px solid var(--hair);
+  box-shadow: 0 10px 30px -10px rgba(15, 38, 67, .35); border-radius: 10px; padding: 10px 12px; font-size: 13px; max-width: 280px; opacity: 0; transition: opacity .12s; }
+#tip.on { opacity: 1; }
+#tip .tv { font-size: 18px; font-weight: 700; letter-spacing: -.01em; }
+#tip .ty { color: var(--ink-2); font-weight: 600; }
+#tip .ts { color: var(--ink-3); font-size: 12px; margin-top: 6px; }
+
+/* detail dialog */
+dialog { border: 0; padding: 0; border-radius: 20px; width: min(980px, calc(100vw - 24px)); max-height: calc(100vh - 32px); background: var(--surface); color: var(--ink);
+  box-shadow: 0 30px 80px -20px rgba(10, 22, 40, .5); }
+dialog::backdrop { background: rgba(10, 22, 40, .45); }
+.dhead { display: flex; justify-content: space-between; gap: 16px; padding: 22px 24px 8px; position: sticky; top: 0; background: var(--surface); z-index: 2; }
+.dhead h2 { margin: 0; font-size: 22px; }
+.dhead p { margin: 4px 0 0; color: var(--ink-2); max-width: 70ch; }
+.x { border: 1px solid var(--hair); background: transparent; border-radius: 999px; width: 38px; height: 38px; cursor: pointer; font-size: 20px; line-height: 1; flex: none; }
+.dbody { padding: 8px 24px 24px; }
+.dstats { display: flex; flex-wrap: wrap; gap: 10px 28px; margin: 6px 0 14px; }
+.dstats div { font-size: 13px; color: var(--ink-2); }
+.dstats b { display: block; color: var(--ink); font-size: 20px; letter-spacing: -.01em; }
+.dtable { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; margin-top: 18px; }
+.dtable th, .dtable td { text-align: right; padding: 7px 8px; border-bottom: 1px solid var(--grid); }
+.dtable th:first-child, .dtable td:first-child, .dtable td.s, .dtable th.s { text-align: left; }
+.dtable td.s { color: var(--ink-3); font-size: 12px; white-space: normal; }
+.dtable tr.isa td:first-child { box-shadow: inset 3px 0 0 var(--a); }
+.dtable tr.isb td:first-child { box-shadow: inset 3px 0 0 var(--b); }
+
+@media (max-width: 1000px) {
+  .headline { grid-template-columns: 1fr; }
+  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .filters { position: static; }
+  .pick { flex-wrap: wrap; width: 100%; gap: 6px 8px; }
+  .pick .sel { flex: 1 1 120px; min-width: 0; }
+  .sel select { width: 100%; }
+  .filters .wrap { gap: 8px 10px; }
+  .tiles, .cards { grid-template-columns: 1fr; }
+  .views { margin-left: 0; }
+  .band { padding: 32px 0 26px; }
+  .dhead, .dbody { padding-left: 16px; padding-right: 16px; }
+  .dtable td.s, .dtable th.s { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { #tip { transition: none; } }
+@media print {
+  .filters, .views, #tip { display: none; }
+  body { background: #fff; }
+  .card, .tile, .hero { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <p class="kicker">Islamic Corporation for the Development of the Private Sector</p>
+    <h1>ICD, year&nbsp;on&nbsp;year<span>.</span></h1>
+    <p class="lede" id="lede"></p>
+    <div class="meta" id="meta"></div>
+  </div>
+</header>
+
+<nav class="filters" aria-label="Choose the years to compare">
+  <div class="wrap">
+    <div class="pick">
+      <label for="ya">Compare</label>
+      <span class="key a" aria-hidden="true"></span>
+      <span class="sel"><select id="ya"></select></span>
+      <label for="yb">with</label>
+      <span class="key b" aria-hidden="true"></span>
+      <span class="sel"><select id="yb"></select></span>
+    </div>
+    <div class="presets" role="group" aria-label="Quick choices" id="presets"></div>
+    <div class="views" role="group" aria-label="View">
+      <button type="button" data-view="cards" aria-pressed="true">Cards</button>
+      <button type="button" data-view="table" aria-pressed="false">Table</button>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap">
+  <div id="cardsView">
+    <section class="headline" aria-label="Headline figures">
+      <div class="hero" id="hero"></div>
+      <div class="tiles" id="tiles"></div>
+    </section>
+    <div id="groups"></div>
+  </div>
+  <div id="tableView" hidden>
+    <div class="tabletools">
+      <div class="views" role="group" aria-label="Table values">
+        <button type="button" data-tmode="value" aria-pressed="true">Figures</button>
+        <button type="button" data-tmode="change" aria-pressed="false">Change on previous year</button>
+      </div>
+      <span class="small">Hover a cell for its source page. The two compared years are underlined.</span>
+    </div>
+    <div class="tablewrap"><table class="matrix" id="matrix"></table></div>
+  </div>
+  <section class="notes" id="notes"></section>
+</main>
+
+<div id="tip" role="tooltip" aria-hidden="true"></div>
+<dialog id="detail" aria-labelledby="dtitle"></dialog>
+
+<script>const DATA = {"years":[{"y":2000,"label":"1421H (2000)","period":"8 Jul 2000 – Mar 2001: ICD's first period, about 9 months"},{"y":2001,"label":"1422H (2001)","period":"26 Mar 2001 – 14 Mar 2002"},{"y":2002,"label":"1423H (2002)","period":"Mar 2002 – Mar 2003"},{"y":2003,"label":"1424H (2003)","period":"Mar 2003 – 21 Feb 2004"},{"y":2004,"label":"1425H (2004)","period":"Feb 2004 – Feb 2005 (no report supplied)"},{"y":2005,"label":"1426H (2005)","period":"Feb 2005 – Jan 2006"},{"y":2006,"label":"1427H (2006)","period":"Jan 2006 – Jan 2007 (no report supplied)"},{"y":2007,"label":"1428H (2007)","period":"20 Jan 2007 – 9 Jan 2008"},{"y":2008,"label":"1429H (2008)","period":"Jan 2008 – Dec 2008 (no report supplied)"},{"y":2009,"label":"1430H (2009)","period":"Dec 2008 – Dec 2009"},{"y":2010,"label":"1431H (2010)","period":"Dec 2009 – Dec 2010 (no report supplied)"},{"y":2011,"label":"1432H (2011)","period":"Dec 2010 – 25 Nov 2011"},{"y":2012,"label":"1433H (2012)","period":"Nov 2011 – Nov 2012 (no report supplied)"},{"y":2013,"label":"1434H (2013)","period":"Nov 2012 – Nov 2013"},{"y":2014,"label":"1435H (2014)","period":"Nov 2013 – Oct 2014"},{"y":2015,"label":"1436H (2015)","period":"Oct 2014 – 13 Oct 2015"},{"y":2016,"label":"2016 (15 months)","period":"14 Oct 2015 – 31 Dec 2016: 15 months, when ICD moved to the calendar year"},{"y":2017,"label":"2017","period":"1 Jan – 31 Dec 2017"},{"y":2018,"label":"2018","period":"1 Jan – 31 Dec 2018"},{"y":2019,"label":"2019","period":"1 Jan – 31 Dec 2019"},{"y":2020,"label":"2020","period":"1 Jan – 31 Dec 2020"},{"y":2021,"label":"2021","period":"1 Jan – 31 Dec 2021"},{"y":2022,"label":"2022","period":"1 Jan – 31 Dec 2022"},{"y":2023,"label":"2023","period":"1 Jan – 31 Dec 2023"},{"y":2024,"label":"2024","period":"1 Jan – 31 Dec 2024"},{"y":2025,"label":"2025","period":"1 Jan – 31 Dec 2025"}],"groups":[{"id":"ops","name":"Operations","desc":"What ICD approved and paid out in each year, and in total since it started."},{"id":"bs","name":"Balance sheet","desc":"Size and strength at the end of each year."},{"id":"inc","name":"Income and costs","desc":"What ICD earned and spent in each year. Returns are computed on this page from the reported figures."},{"id":"cap","name":"Capital and members","desc":"The capital that members paid in or committed, and the number of member countries."}],"metrics":[{"id":"approvals","group":"ops","name":"Approvals in the year","unit":"usdm","unitLabel":"USD","kind":"flow","good":"up","desc":"Amount of new financing and investment that ICD approved during the year.","values":{"2024":{"v":663.0,"src":"AR 2024","page":"29","note":"The chart on the same page shows 633; the text, the snapshot (page 28) and the product split give 663"},"2022":{"v":525.83,"src":"AR 2022","page":"16"},"2021":{"v":243.6,"src":"AR 2021","page":"19"},"2023":{"v":531.66,"src":"AR 2023","page":"18"},"2020":{"v":306.6,"src":"AR 2020","page":"22","note":"Includes a USD 250 million COVID-19 package"},"2019":{"v":147.5,"src":"AR 2019","page":"9"},"2018":{"v":483.2,"src":"AR 2018","page":"15","note":"The AR 2024 chart (page 29) shows 473.2"},"2017":{"v":930.8,"src":"AR 2017","page":"11","note":"The AR 2019 chart shows 936 and the AR 2024 chart 841.5"},"2016":{"v":824.42,"src":"AR 2016","page":"14","note":"15 months. The AR 2019 chart shows 764"},"2015":{"v":686.5,"src":"AR 2015","page":"7","note":"The AR 2019 chart shows 631 for calendar 2015"},"2014":{"v":525.7,"src":"AR 2014","page":"8","note":"The 2015 report restates it as 503.4"},"2013":{"v":429.65,"src":"AR 2013","page":"7","note":"31 new projects and 8 capital increases"},"2012":{"v":419.0,"src":"AR 2014","page":"8","note":"Five-year highlights"},"2011":{"v":372.26,"src":"AR 2011","page":"21"},"2010":{"v":235.6,"src":"AR 2014","page":"8","note":"Five-year highlights"},"2009":{"v":391.36,"src":"AR 2009","page":"23","note":"24 new projects and 4 capital increases"},"2008":{"v":354.16,"src":"AR 2009","page":"23","note":"Table of approvals 1421H to 1430H"},"2025":{"v":555.6,"src":"AR 2025","page":"18"},"2000":{"v":35.3,"src":"AR 2000","page":"22","note":"5 operations. The table in the 1430H report (page 23) gives 7 projects, USD 35.29 million"},"2001":{"v":37.2,"src":"AR 2001","page":"24"},"2002":{"v":63.57,"src":"AR 2002","page":"25"},"2003":{"v":57.03,"src":"AR 2003","page":"25","note":"The table in the 1430H report gives 56.43"},"2004":{"v":107.43,"src":"AR 2009","page":"23","note":"Table of approvals 1421H to 1430H"},"2005":{"v":117.4,"src":"AR 2005","page":"15","note":"The table in the 1430H report gives 159.84"},"2006":{"v":143.4,"src":"AR 2009","page":"23","note":"Table of approvals 1421H to 1430H. The 1428H highlights show 102.5"},"2007":{"v":200.09,"src":"AR 2007","page":"10","note":"24 new projects and 3 increases in existing equity. The 1430H table gives 213.42"}}},{"id":"approvals_n","group":"ops","name":"Projects approved in the year","unit":"count","unitLabel":"Number","kind":"flow","good":"up","desc":"Number of operations that ICD approved during the year.","values":{"2024":{"v":24.0,"src":"AR 2024","page":"28"},"2022":{"v":19.0,"src":"AR 2022","page":"15","note":"15 finance, 2 energy and 2 industry and mining projects"},"2021":{"v":11.0,"src":"AR 2021","page":"17"},"2023":{"v":26.0,"src":"AR 2023","page":"17","note":"21 finance, 3 industry and mining, 1 transportation and 1 energy project"},"2020":{"v":8.0,"src":"AR 2020","page":"20"},"2019":{"v":11.0,"src":"AR 2019","page":"8","note":"6 line of finance, 3 term finance and 2 institutional equity projects"},"2018":{"v":19.0,"src":"AR 2018","page":"15","note":"Plus one regional project"},"2017":{"v":44.0,"src":"AR 2017","page":"10"},"2016":{"v":38.0,"src":"AR 2016","page":"10","note":"15 months"},"2015":{"v":34.0,"src":"AR 2015","page":"8"},"2014":{"v":37.0,"src":"AR 2014","page":"8"},"2013":{"v":31.0,"src":"AR 2013","page":"7","note":"New projects; 8 capital increases in existing equity come on top"},"2012":{"v":26.0,"src":"AR 2014","page":"8","note":"Five-year highlights"},"2011":{"v":18.0,"src":"AR 2014","page":"8","note":"Five-year highlights"},"2010":{"v":16.0,"src":"AR 2014","page":"8","note":"Five-year highlights"},"2009":{"v":24.0,"src":"AR 2009","page":"23"},"2008":{"v":33.0,"src":"AR 2009","page":"23","note":"Table of approvals 1421H to 1430H"},"2025":{"v":22.0,"src":"AR 2025","page":"17"},"2000":{"v":5.0,"src":"AR 2000","page":"22","note":"The table in the 1430H report gives 7"},"2001":{"v":5.0,"src":"AR 2001","page":"5","note":"Five investment operations"},"2002":{"v":11.0,"src":"AR 2002","page":"25","note":"The table in the 1430H report gives 12"},"2003":{"v":11.0,"src":"AR 2003","page":"25","note":"The table in the 1430H report gives 14"},"2004":{"v":18.0,"src":"AR 2009","page":"23","note":"Table of approvals 1421H to 1430H"},"2005":{"v":22.0,"src":"AR 2005","page":"15","note":"6 term financing, 8 equity, 6 corporate financing and 2 line of finance. The 1430H table gives 24"},"2006":{"v":22.0,"src":"AR 2009","page":"23","note":"Table of approvals 1421H to 1430H"},"2007":{"v":24.0,"src":"AR 2007","page":"10","note":"New projects. The 1430H table gives 25"}}},{"id":"disbursements","group":"ops","name":"Disbursements in the year","unit":"usdm","unitLabel":"USD","kind":"flow","good":"up","desc":"Amount that ICD paid out to its clients and projects during the year.","values":{"2024":{"v":526.76,"src":"AR 2024","page":"30"},"2022":{"v":310.53,"src":"AR 2022","page":"16"},"2021":{"v":208.71,"src":"AR 2021","page":"20"},"2023":{"v":438.78,"src":"AR 2023","page":"20"},"2020":{"v":135.48,"src":"AR 2020","page":"22","note":"The CEO message on page 9 says USD 136.04 million"},"2019":{"v":220.0,"src":"AR 2019","page":"9"},"2018":{"v":538.4,"src":"AR 2024","page":"29","note":"Chart in the 2024 report; the AR 2019 chart (page 9) shows 538. The 2018 report gives no figure"},"2017":{"v":292.0,"src":"AR 2017","page":"14","note":"Excludes disbursements by funds under ICD management. The AR 2019 and AR 2024 charts show 299"},"2016":{"v":462.35,"src":"AR 2016","page":"15","note":"15 months. The AR 2019 chart shows 422"},"2015":{"v":289.51,"src":"AR 2015","page":"7"},"2014":{"v":360.4,"src":"AR 2014","page":"8"},"2013":{"v":308.5,"src":"AR 2013","page":"22"},"2012":{"v":112.4,"src":"AR 2013","page":"22"},"2011":{"v":145.25,"src":"AR 2011","page":"20","note":"The 2014 report shows 142.45"},"2010":{"v":76.03,"src":"AR 2011","page":"20"},"2009":{"v":133.92,"src":"AR 2009","page":"23","note":"Chart values"},"2008":{"v":140.78,"src":"AR 2009","page":"23","note":"Chart values; the highest year up to then"},"2000":{"v":0.0,"src":"AR 2009","page":"23","note":"No disbursement in the first period (chart of disbursements 1421H to 1430H)"},"2001":{"v":20.5,"src":"AR 2001","page":"24"},"2002":{"v":30.38,"src":"AR 2002","page":"29","note":"Operational disbursement"},"2003":{"v":24.79,"src":"AR 2003","page":"5","note":"Cumulative disbursement rose from 49.49 to 74.28 (page 28 says about USD 25 million)"},"2004":{"v":72.1,"src":"AR 2005","page":"15"},"2005":{"v":71.3,"src":"AR 2005","page":"15"},"2006":{"v":107.48,"src":"AR 2007","page":"17","note":"The 1430H chart shows 106.21"},"2007":{"v":74.09,"src":"AR 2007","page":"10","note":"The 1430H chart shows 69.97"}}},{"id":"cum_approvals","group":"ops","name":"Cumulative approvals","unit":"usdm","unitLabel":"USD","kind":"stock","good":"up","desc":"Amount approved since ICD started, as each report gives it. Reports count it in different ways (gross, or without cancelled projects), so a drop is not always a real change.","values":{"2024":{"v":7580.0,"src":"AR 2024","page":"31","note":"About USD 7.58 billion"},"2022":{"v":7610.0,"src":"AR 2022","page":"18","note":"USD 7.61 billion"},"2021":{"v":7080.0,"src":"AR 2021","page":"20","note":"More than USD 7.08 billion"},"2023":{"v":6920.0,"src":"AR 2023","page":"21","note":"About USD 6.92 billion. Lower than the 2022 report's USD 7.61 billion: the 2023 report counts fewer projects (451)"},"2020":{"v":6800.0,"src":"AR 2020","page":"24","note":"More than USD 6.8 billion"},"2019":{"v":6500.0,"src":"AR 2019","page":"22","note":"Around USD 6.5 billion"},"2018":{"v":6400.0,"src":"AR 2018","page":"11","note":"Around USD 6.4 billion (gross)"},"2017":{"v":5890.0,"src":"AR 2017","page":"12","note":"USD 5.89 billion gross"},"2016":{"v":4960.0,"src":"AR 2016","page":"12","note":"USD 4.96 billion gross"},"2015":{"v":4040.0,"src":"AR 2015","page":"8","note":"USD 4.04 billion gross"},"2014":{"v":3440.84,"src":"AR 2014","page":"37","note":"Annex 1 grand total"},"2013":{"v":3000.0,"src":"AR 2013","page":"7","note":"Over USD 3 billion"},"2011":{"v":2170.64,"src":"AR 2011","page":"19"},"2009":{"v":1562.67,"src":"AR 2009","page":"23"},"2008":{"v":1170.0,"src":"AR 2009","page":"22","note":"USD 1.17 billion"},"2025":{"v":7100.0,"src":"AR 2025","page":"22","note":"Approximately USD 7.1 billion"},"2000":{"v":35.29,"src":"AR 2001","page":"24"},"2001":{"v":72.49,"src":"AR 2001","page":"24"},"2002":{"v":136.07,"src":"AR 2002","page":"25"},"2003":{"v":193.66,"src":"AR 2003","page":"25"},"2004":{"v":233.8,"src":"AR 2005","page":"15","note":"Excluding 11 cancelled projects"},"2005":{"v":351.2,"src":"AR 2005","page":"15","note":"Excluding 12 cancelled projects"},"2006":{"v":603.74,"src":"AR 2007","page":"10","note":"Gross (including cancelled projects)"},"2007":{"v":803.83,"src":"AR 2007","page":"10","note":"Gross (including cancelled projects)"}}},{"id":"cum_disbursements","group":"ops","name":"Cumulative disbursements","unit":"usdm","unitLabel":"USD","kind":"stock","good":"up","desc":"Amount paid out since ICD started, as each report gives it.","values":{"2024":{"v":5040.0,"src":"AR 2024","page":"31","note":"About USD 5.04 billion (the same page also says \"over USD 5.06 billion\")"},"2022":{"v":4070.0,"src":"AR 2022","page":"19","note":"About USD 4.07 billion"},"2021":{"v":3750.0,"src":"AR 2021","page":"20","note":"More than USD 3.75 billion"},"2023":{"v":4510.0,"src":"AR 2023","page":"21","note":"Over USD 4.51 billion"},"2020":{"v":3500.0,"src":"AR 2020","page":"24","note":"More than USD 3.5 billion"},"2019":{"v":3400.0,"src":"AR 2019","page":"22","note":"Around USD 3.4 billion"},"2018":{"v":3200.0,"src":"AR 2018","page":"11","note":"Exceeded USD 3.2 billion (gross)"},"2017":{"v":2650.0,"src":"AR 2017","page":"8","note":"USD 2.65 billion"},"2016":{"v":2400.0,"src":"AR 2016","page":"13","note":"Almost USD 2.4 billion"},"2015":{"v":1960.0,"src":"AR 2015","page":"8","note":"USD 1.96 billion"},"2014":{"v":1754.4,"src":"AR 2014","page":"37","note":"Annex 1 grand total"},"2013":{"v":1320.0,"src":"AR 2013","page":"20","note":"USD 1.32 billion"},"2011":{"v":896.72,"src":"AR 2011","page":"19"},"2009":{"v":668.39,"src":"AR 2009","page":"22"},"2008":{"v":534.47,"src":"AR 2009","page":"23","note":"Chart values"},"2025":{"v":5600.0,"src":"AR 2025","page":"22","note":"More than USD 5.6 billion"},"2000":{"v":0.0,"src":"AR 2009","page":"23"},"2001":{"v":20.5,"src":"AR 2001","page":"24"},"2002":{"v":49.49,"src":"AR 2003","page":"5","note":"Stated in the next report"},"2003":{"v":74.28,"src":"AR 2003","page":"5"},"2004":{"v":146.0,"src":"AR 2005","page":"16","note":"About USD 146 million"},"2005":{"v":217.4,"src":"AR 2005","page":"15"},"2006":{"v":323.73,"src":"AR 2009","page":"23","note":"Chart values"},"2007":{"v":399.34,"src":"AR 2007","page":"10"}}},{"id":"total_assets","group":"bs","name":"Total assets","unit":"usdm","unitLabel":"USD","kind":"stock","good":"up","desc":"Everything ICD owns at the end of the year, from the statement of financial position.","values":{"2024":{"v":3624.65,"src":"AR 2024","page":"57","note":"Consolidated statement of financial position"},"2022":{"v":2882.57,"src":"AR 2022","page":"73","note":"Separate statement of financial position"},"2021":{"v":2964.88,"src":"AR 2021","page":"77"},"2023":{"v":3218.23,"src":"AR 2023","page":"78","note":"Consolidated statement of financial position (Group). From 2023 the statements include subsidiaries"},"2020":{"v":3267.83,"src":"AR 2020","page":"71"},"2019":{"v":2529.1,"src":"AR 2019","page":"57"},"2018":{"v":3070.83,"src":"AR 2018","page":"76"},"2017":{"v":3000.66,"src":"AR 2017","page":"55"},"2016":{"v":2576.06,"src":"AR 2016","page":"63"},"2015":{"v":1710.29,"src":"AR 2015","page":"7"},"2014":{"v":1522.07,"src":"AR 2014","page":"61"},"2013":{"v":1217.45,"src":"AR 2013","page":"36","note":"Financial summary"},"2012":{"v":989.11,"src":"AR 2013","page":"36","note":"Comparative in the next report (no 1433H report supplied)"},"2011":{"v":844.75,"src":"AR 2011","page":"37"},"2010":{"v":717.07,"src":"AR 2011","page":"37","note":"Comparative in the next report (no 1431H report supplied)"},"2009":{"v":655.01,"src":"AR 2009","page":"36"},"2008":{"v":472.81,"src":"AR 2009","page":"36","note":"Comparative in the next report (no 1429H report supplied)"},"2025":{"v":3249.61,"src":"AR 2025","page":"88","note":"Consolidated statement of financial position (Group)"},"2000":{"v":91.24,"src":"AR 2001","page":"31","note":"Comparative in the 1422H statement (read from the scan). First period: about 9 months from 8 July 2000"},"2001":{"v":194.34,"src":"AR 2001","page":"31","note":"Read from the scan"},"2002":{"v":277.41,"src":"AR 2002","page":"32"},"2003":{"v":284.98,"src":"AR 2003","page":"29","note":"Financial summary"},"2004":{"v":314.31,"src":"AR 2005","page":"17","note":"Comparative in the next report (no 1425H report supplied); read from the scan"},"2005":{"v":320.36,"src":"AR 2005","page":"17","note":"Financial highlights; read from the scan"},"2006":{"v":367.59,"src":"AR 2007","page":"17","note":"Comparative in the next report (no 1427H report supplied)"},"2007":{"v":420.47,"src":"AR 2007","page":"17","note":"Financial highlights; read from the scan"}}},{"id":"liquid_assets","group":"bs","name":"Liquid assets","unit":"usdm","unitLabel":"USD","kind":"stock","good":"","desc":"Cash, placements with banks and sukuk held for liquidity, from the financial highlights.","values":{"2024":{"v":1990.0,"src":"AR 2024","page":"53","note":"Financial highlights (rounded)"},"2022":{"v":1723.2,"src":"AR 2022","page":"65","note":"Financial highlights"},"2021":{"v":1893.12,"src":"AR 2021","page":"75","note":"Financial highlights (the 2022 report restates it as 1897.89)"},"2023":{"v":1765.77,"src":"AR 2023","page":"71","note":"Financial highlights"},"2020":{"v":2189.0,"src":"AR 2020","page":"69","note":"Financial highlights"},"2019":{"v":1180.84,"src":"AR 2019","page":"55","note":"Financial highlights"},"2018":{"v":1531.38,"src":"AR 2018","page":"72","note":"Financial highlights"},"2017":{"v":1296.63,"src":"AR 2017","page":"52","note":"Financial highlights"},"2016":{"v":1265.66,"src":"AR 2016","page":"58","note":"Financial highlights (the 2017 report restates it as 841.56)"},"2015":{"v":436.5,"src":"AR 2015","page":"7","note":"Financial highlights (the 2016 report restates it as 450.05)"},"2014":{"v":335.64,"src":"AR 2014","page":"8","note":"Financial highlights"},"2013":{"v":207.11,"src":"AR 2013","page":"36"},"2012":{"v":280.57,"src":"AR 2013","page":"36","note":"Comparative in the next report"},"2011":{"v":186.33,"src":"AR 2014","page":"8","note":"Five-year highlights"},"2010":{"v":184.64,"src":"AR 2014","page":"8","note":"Five-year highlights"},"2009":{"v":139.76,"src":"AR 2009","page":"33","note":"Financial highlights"},"2008":{"v":60.21,"src":"AR 2009","page":"33","note":"Comparative in the next report"},"2025":{"v":1509.0,"src":"AR 2025","page":"80","note":"Financial highlights (rounded)"},"2004":{"v":138.84,"src":"AR 2005","page":"17","note":"Comparative in the next report"},"2005":{"v":124.35,"src":"AR 2005","page":"17"},"2006":{"v":101.87,"src":"AR 2007","page":"17","note":"Comparative in the next report"},"2007":{"v":109.22,"src":"AR 2007","page":"17"}}},{"id":"operating_assets","group":"bs","name":"Financing and equity investments","unit":"usdm","unitLabel":"USD","kind":"stock","good":"up","desc":"Net operating assets: ICD's financing to clients and its equity investments, from the financial highlights.","values":{"2024":{"v":1286.0,"src":"AR 2024","page":"53","note":"Financial highlights (rounded)"},"2022":{"v":1127.41,"src":"AR 2022","page":"65","note":"Financial highlights"},"2021":{"v":1023.8,"src":"AR 2021","page":"75","note":"Financial highlights"},"2023":{"v":1175.76,"src":"AR 2023","page":"71","note":"Financial highlights"},"2020":{"v":1029.4,"src":"AR 2020","page":"69","note":"Financial highlights"},"2019":{"v":1258.5,"src":"AR 2019","page":"55","note":"Financial highlights"},"2018":{"v":1450.49,"src":"AR 2018","page":"72","note":"Financial highlights"},"2017":{"v":1537.88,"src":"AR 2017","page":"52","note":"Financial highlights (the 2018 report restates it as 1572.53)"},"2016":{"v":1122.79,"src":"AR 2016","page":"58","note":"Financial highlights"},"2015":{"v":1121.77,"src":"AR 2015","page":"7","note":"Financial highlights (the 2016 report restates it as 1108.22)"},"2014":{"v":1034.77,"src":"AR 2014","page":"8","note":"Financial highlights"},"2013":{"v":873.59,"src":"AR 2014","page":"8","note":"Five-year highlights in the next report"},"2012":{"v":574.97,"src":"AR 2014","page":"8","note":"Five-year highlights"},"2011":{"v":507.69,"src":"AR 2014","page":"8","note":"Five-year highlights"},"2010":{"v":406.97,"src":"AR 2014","page":"8","note":"Five-year highlights"},"2009":{"v":386.8,"src":"AR 2009","page":"33","note":"Term financing 189.31 + equity investments 197.49"},"2008":{"v":326.01,"src":"AR 2009","page":"33","note":"Term financing 163.72 + equity investments 162.29"},"2025":{"v":1594.0,"src":"AR 2025","page":"80","note":"Financial highlights (rounded)"},"2004":{"v":143.6,"src":"AR 2005","page":"17","note":"Term financing 76.05 + equity investments 67.55"},"2005":{"v":166.44,"src":"AR 2005","page":"17","note":"Term financing 98.86 + equity investments 67.58"},"2006":{"v":246.32,"src":"AR 2007","page":"17","note":"Term financing 128.80 + equity investments 117.52"},"2007":{"v":279.01,"src":"AR 2007","page":"17","note":"Term financing 141.65 + equity investments 137.36"}}},{"id":"total_liabilities","group":"bs","name":"Total liabilities","unit":"usdm","unitLabel":"USD","kind":"stock","good":"","desc":"Everything ICD owes at the end of the year, mostly sukuk and other borrowing.","values":{"2024":{"v":2424.52,"src":"AR 2024","page":"57"},"2022":{"v":1789.28,"src":"AR 2022","page":"73"},"2021":{"v":1885.53,"src":"AR 2021","page":"77"},"2023":{"v":2064.83,"src":"AR 2023","page":"78","note":"Consolidated (Group)"},"2020":{"v":2272.38,"src":"AR 2020","page":"71"},"2019":{"v":1562.21,"src":"AR 2019","page":"57"},"2018":{"v":2066.84,"src":"AR 2018","page":"76"},"2017":{"v":1938.15,"src":"AR 2017","page":"55"},"2016":{"v":1552.5,"src":"AR 2016","page":"63"},"2015":{"v":694.43,"src":"AR 2015","page":"30","note":"Total assets less members' equity; includes USD 683.55 million long-term borrowing"},"2014":{"v":553.16,"src":"AR 2014","page":"61"},"2013":{"v":323.99,"src":"AR 2013","page":"36"},"2012":{"v":218.88,"src":"AR 2013","page":"36","note":"Comparative in the next report"},"2011":{"v":155.44,"src":"AR 2011","page":"37"},"2010":{"v":144.44,"src":"AR 2011","page":"37","note":"Comparative in the next report"},"2009":{"v":140.57,"src":"AR 2009","page":"36"},"2008":{"v":15.31,"src":"AR 2009","page":"36","note":"Comparative in the next report"},"2025":{"v":1977.35,"src":"AR 2025","page":"88","note":"Consolidated (Group)"},"2000":{"v":0.45,"src":"AR 2001","page":"31","note":"Accounts payable and other liabilities"},"2001":{"v":8.02,"src":"AR 2001","page":"31"},"2002":{"v":2.82,"src":"AR 2002","page":"32"},"2003":{"v":3.1,"src":"AR 2003","page":"29"},"2004":{"v":2.45,"src":"AR 2005","page":"17","note":"Comparative in the next report"},"2005":{"v":8.73,"src":"AR 2005","page":"17"},"2006":{"v":15.07,"src":"AR 2007","page":"17","note":"Comparative in the next report"},"2007":{"v":21.17,"src":"AR 2007","page":"17"}}},{"id":"total_equity","group":"bs","name":"Members' equity","unit":"usdm","unitLabel":"USD","kind":"stock","good":"up","desc":"Capital, reserves and retained earnings of the members at the end of the year.","values":{"2024":{"v":1200.14,"src":"AR 2024","page":"57","note":"Total members' equity"},"2022":{"v":1093.29,"src":"AR 2022","page":"73","note":"Total members' equity"},"2021":{"v":1079.35,"src":"AR 2021","page":"77","note":"Total members' equity"},"2023":{"v":1153.4,"src":"AR 2023","page":"78","note":"Total members' equity (Group)"},"2020":{"v":995.45,"src":"AR 2020","page":"71","note":"Total members' equity"},"2019":{"v":966.89,"src":"AR 2019","page":"57","note":"Total members' equity"},"2018":{"v":1003.99,"src":"AR 2018","page":"76","note":"Total members' equity"},"2017":{"v":1062.51,"src":"AR 2017","page":"55","note":"Total members' equity"},"2016":{"v":1023.56,"src":"AR 2016","page":"63","note":"Total members' equity"},"2015":{"v":1015.86,"src":"AR 2015","page":"30","note":"Total members' equity"},"2014":{"v":968.91,"src":"AR 2014","page":"61","note":"Total members' equity"},"2013":{"v":893.46,"src":"AR 2013","page":"36"},"2012":{"v":770.23,"src":"AR 2013","page":"36","note":"Comparative in the next report"},"2011":{"v":689.31,"src":"AR 2011","page":"37","note":"Total members' equity"},"2010":{"v":572.63,"src":"AR 2011","page":"37","note":"Comparative in the next report"},"2009":{"v":514.44,"src":"AR 2009","page":"36","note":"Total members' equity"},"2008":{"v":457.49,"src":"AR 2009","page":"36","note":"Comparative in the next report"},"2025":{"v":1272.26,"src":"AR 2025","page":"88","note":"Total members' equity (Group)"},"2000":{"v":90.79,"src":"AR 2001","page":"31","note":"Paid-up capital 88.13 + reserve 2.66"},"2001":{"v":186.32,"src":"AR 2001","page":"31","note":"Paid-up capital 179.27 + reserve 7.05"},"2002":{"v":274.59,"src":"AR 2002","page":"32","note":"Total members' equity"},"2003":{"v":281.88,"src":"AR 2003","page":"29","note":"Total assets less total liabilities"},"2004":{"v":311.86,"src":"AR 2005","page":"17","note":"Comparative in the next report"},"2005":{"v":311.63,"src":"AR 2005","page":"17"},"2006":{"v":352.52,"src":"AR 2007","page":"17","note":"Comparative in the next report"},"2007":{"v":399.3,"src":"AR 2007","page":"17"}}},{"id":"equity_ratio","group":"bs","name":"Equity to assets","unit":"pct","unitLabel":"Percent","kind":"ratio","good":"up","desc":"Members' equity divided by total assets at the end of the year.","values":{"2000":{"v":0.995068,"calc":"members' equity ÷ total assets"},"2001":{"v":0.958732,"calc":"members' equity ÷ total assets"},"2002":{"v":0.989835,"calc":"members' equity ÷ total assets"},"2003":{"v":0.989122,"calc":"members' equity ÷ total assets"},"2004":{"v":0.992205,"calc":"members' equity ÷ total assets"},"2005":{"v":0.972749,"calc":"members' equity ÷ total assets"},"2006":{"v":0.959003,"calc":"members' equity ÷ total assets"},"2007":{"v":0.949652,"calc":"members' equity ÷ total assets"},"2008":{"v":0.967598,"calc":"members' equity ÷ total assets"},"2009":{"v":0.785393,"calc":"members' equity ÷ total assets"},"2010":{"v":0.798569,"calc":"members' equity ÷ total assets"},"2011":{"v":0.815993,"calc":"members' equity ÷ total assets"},"2012":{"v":0.77871,"calc":"members' equity ÷ total assets"},"2013":{"v":0.733878,"calc":"members' equity ÷ total assets"},"2014":{"v":0.636574,"calc":"members' equity ÷ total assets"},"2015":{"v":0.593969,"calc":"members' equity ÷ total assets"},"2016":{"v":0.397335,"calc":"members' equity ÷ total assets"},"2017":{"v":0.354092,"calc":"members' equity ÷ total assets"},"2018":{"v":0.326944,"calc":"members' equity ÷ total assets"},"2019":{"v":0.382306,"calc":"members' equity ÷ total assets"},"2020":{"v":0.304621,"calc":"members' equity ÷ total assets"},"2021":{"v":0.364045,"calc":"members' equity ÷ total assets"},"2022":{"v":0.379276,"calc":"members' equity ÷ total assets"},"2023":{"v":0.358396,"calc":"members' equity ÷ total assets"},"2024":{"v":0.331105,"calc":"members' equity ÷ total assets"},"2025":{"v":0.391512,"calc":"members' equity ÷ total assets"}}},{"id":"net_income","group":"inc","name":"Net income","unit":"usdm","unitLabel":"USD","kind":"flow","good":"up","desc":"Net income (or loss) for the year, from the income statement.","values":{"2024":{"v":23.5,"src":"AR 2024","page":"58","note":"Net income for the year (consolidated)"},"2022":{"v":11.93,"src":"AR 2022","page":"74","note":"Net profit for the year"},"2021":{"v":8.61,"src":"AR 2021","page":"78","note":"Net profit for the year"},"2023":{"v":9.31,"src":"AR 2023","page":"79","note":"Net profit for the year (Group); 7.85 attributable to ICD shareholders"},"2020":{"v":-15.23,"src":"AR 2020","page":"72","note":"Net loss"},"2019":{"v":-105.85,"src":"AR 2019","page":"57","note":"Net loss"},"2018":{"v":-325.59,"src":"AR 2018","page":"77","note":"Net loss"},"2017":{"v":-107.02,"src":"AR 2017","page":"56","note":"Net loss"},"2016":{"v":20.09,"src":"AR 2016","page":"64","note":"15-month financial year (14 Oct 2015 to 31 Dec 2016)"},"2015":{"v":20.51,"src":"AR 2015","page":"7"},"2014":{"v":26.26,"src":"AR 2014","page":"62"},"2013":{"v":24.25,"src":"AR 2013","page":"36"},"2012":{"v":9.46,"src":"AR 2013","page":"36","note":"Comparative in the next report (the 2015 report restates it as 12.25)"},"2011":{"v":-32.64,"src":"AR 2011","page":"38","note":"Net loss after USD 33.6 million of provisions and impairment"},"2010":{"v":8.19,"src":"AR 2011","page":"38","note":"Comparative in the next report"},"2009":{"v":20.1,"src":"AR 2009","page":"38"},"2008":{"v":25.39,"src":"AR 2009","page":"38","note":"Comparative in the next report"},"2025":{"v":34.94,"src":"AR 2025","page":"89","note":"Net income for the year (Group)"},"2000":{"v":2.66,"src":"AR 2001","page":"32","note":"About 9 months (8 July 2000 to 25 March 2001)"},"2001":{"v":4.39,"src":"AR 2001","page":"32"},"2002":{"v":0.93,"src":"AR 2002","page":"33"},"2003":{"v":2.5,"src":"AR 2003","page":"29"},"2004":{"v":6.67,"src":"AR 2005","page":"17","note":"Comparative in the next report"},"2005":{"v":8.13,"src":"AR 2005","page":"17"},"2006":{"v":16.74,"src":"AR 2007","page":"17","note":"Comparative in the next report"},"2007":{"v":23.1,"src":"AR 2007","page":"17"}}},{"id":"opex","group":"inc","name":"Staff and administrative costs","unit":"usdm","unitLabel":"USD","kind":"flow","good":"down","desc":"Staff costs and other administrative expenses (from 2016 also the small depreciation of ICD's own property). Funding costs, provisions and the depreciation of leased assets are not included.","values":{"2024":{"v":54.0,"src":"AR 2024","page":"58","note":"Staff costs, other administrative expenses and depreciation"},"2022":{"v":42.67,"src":"AR 2022","page":"74","note":"Staff costs, other administrative expenses and depreciation"},"2021":{"v":46.0,"src":"AR 2021","page":"78","note":"Staff costs, other administrative expenses and depreciation"},"2023":{"v":50.81,"src":"AR 2023","page":"79","note":"Staff costs, other administrative expenses and depreciation"},"2020":{"v":47.35,"src":"AR 2020","page":"72","note":"Staff costs, other administrative expenses and depreciation"},"2019":{"v":53.56,"src":"AR 2019","page":"57","note":"Staff costs, other administrative expenses and depreciation"},"2018":{"v":43.92,"src":"AR 2018","page":"77","note":"Staff costs, other administrative expenses and depreciation"},"2017":{"v":45.08,"src":"AR 2017","page":"56","note":"Staff cost, other administrative expenses and depreciation"},"2016":{"v":50.27,"src":"AR 2016","page":"64","note":"15 months. Staff cost, other administrative expenses and depreciation"},"2015":{"v":36.36,"src":"AR 2015","page":"29","note":"Staff cost 26.51 + other administrative expenses 9.85"},"2014":{"v":34.15,"src":"AR 2014","page":"62","note":"Staff cost 23.18 + other administrative expenses 10.97"},"2013":{"v":26.69,"src":"AR 2013","page":"36","note":"Staff costs 18.84 + other administrative expenses 7.85"},"2012":{"v":25.52,"src":"AR 2013","page":"36","note":"Staff costs 16.78 + other administrative expenses 8.74"},"2011":{"v":21.49,"src":"AR 2011","page":"38","note":"Staff cost 15.59 + other administrative expenses 5.90"},"2010":{"v":15.85,"src":"AR 2011","page":"38","note":"Staff cost 10.45 + other administrative expenses 5.40"},"2009":{"v":11.73,"src":"AR 2009","page":"33","note":"Staff costs 7.44 + administrative expenses 4.29"},"2008":{"v":8.3,"src":"AR 2009","page":"33","note":"Staff costs 5.63 + administrative expenses 2.67"},"2025":{"v":58.53,"src":"AR 2025","page":"89","note":"Staff costs, other administrative expenses and depreciation"},"2000":{"v":1.21,"src":"AR 2001","page":"32","note":"Staff cost 0.57 + administrative expenses 0.64"},"2001":{"v":1.88,"src":"AR 2001","page":"32","note":"Staff cost 1.06 + administrative expenses 0.82"},"2002":{"v":3.88,"src":"AR 2002","page":"33","note":"Staff cost 2.27 + administrative expenses 1.61"},"2003":{"v":4.64,"src":"AR 2003","page":"29","note":"Staff costs 2.99 + administrative expenses 1.65"},"2004":{"v":5.6,"src":"AR 2005","page":"17","note":"Staff cost 3.79 + administrative expenses 1.80"},"2005":{"v":6.03,"src":"AR 2005","page":"17","note":"Staff cost 3.85 + administrative expenses 2.18"},"2006":{"v":6.32,"src":"AR 2007","page":"17","note":"Staff cost 4.72 + administrative expenses 1.60"},"2007":{"v":6.85,"src":"AR 2007","page":"17","note":"Staff cost 4.88 + administrative expenses 1.97"}}},{"id":"roe","group":"inc","name":"Return on equity","unit":"pct","unitLabel":"Percent","kind":"ratio","good":"up","desc":"Net income divided by the average members' equity at the start and the end of the year.","values":{"2001":{"v":0.031684,"calc":"net income ÷ average members' equity (this and the previous year)"},"2002":{"v":0.004035,"calc":"net income ÷ average members' equity (this and the previous year)"},"2003":{"v":0.008985,"calc":"net income ÷ average members' equity (this and the previous year)"},"2004":{"v":0.022468,"calc":"net income ÷ average members' equity (this and the previous year)"},"2005":{"v":0.026079,"calc":"net income ÷ average members' equity (this and the previous year)"},"2006":{"v":0.05041,"calc":"net income ÷ average members' equity (this and the previous year)"},"2007":{"v":0.061451,"calc":"net income ÷ average members' equity (this and the previous year)"},"2008":{"v":0.059268,"calc":"net income ÷ average members' equity (this and the previous year)"},"2009":{"v":0.041361,"calc":"net income ÷ average members' equity (this and the previous year)"},"2010":{"v":0.015068,"calc":"net income ÷ average members' equity (this and the previous year)"},"2011":{"v":-0.05173,"calc":"net income ÷ average members' equity (this and the previous year)"},"2012":{"v":0.012963,"calc":"net income ÷ average members' equity (this and the previous year)"},"2013":{"v":0.029152,"calc":"net income ÷ average members' equity (this and the previous year)"},"2014":{"v":0.028201,"calc":"net income ÷ average members' equity (this and the previous year)"},"2015":{"v":0.020667,"calc":"net income ÷ average members' equity (this and the previous year)"},"2016":{"v":0.019702,"calc":"net income ÷ average members' equity (this and the previous year)"},"2017":{"v":-0.102604,"calc":"net income ÷ average members' equity (this and the previous year)"},"2018":{"v":-0.315113,"calc":"net income ÷ average members' equity (this and the previous year)"},"2019":{"v":-0.107414,"calc":"net income ÷ average members' equity (this and the previous year)"},"2020":{"v":-0.015522,"calc":"net income ÷ average members' equity (this and the previous year)"},"2021":{"v":0.0083,"calc":"net income ÷ average members' equity (this and the previous year)"},"2022":{"v":0.010982,"calc":"net income ÷ average members' equity (this and the previous year)"},"2023":{"v":0.008288,"calc":"net income ÷ average members' equity (this and the previous year)"},"2024":{"v":0.01997,"calc":"net income ÷ average members' equity (this and the previous year)"},"2025":{"v":0.028264,"calc":"net income ÷ average members' equity (this and the previous year)"}}},{"id":"roa","group":"inc","name":"Return on assets","unit":"pct","unitLabel":"Percent","kind":"ratio","good":"up","desc":"Net income divided by the average total assets at the start and the end of the year.","values":{"2001":{"v":0.030744,"calc":"net income ÷ average total assets (this and the previous year)"},"2002":{"v":0.003943,"calc":"net income ÷ average total assets (this and the previous year)"},"2003":{"v":0.008891,"calc":"net income ÷ average total assets (this and the previous year)"},"2004":{"v":0.02226,"calc":"net income ÷ average total assets (this and the previous year)"},"2005":{"v":0.02562,"calc":"net income ÷ average total assets (this and the previous year)"},"2006":{"v":0.048666,"calc":"net income ÷ average total assets (this and the previous year)"},"2007":{"v":0.058625,"calc":"net income ÷ average total assets (this and the previous year)"},"2008":{"v":0.056847,"calc":"net income ÷ average total assets (this and the previous year)"},"2009":{"v":0.035644,"calc":"net income ÷ average total assets (this and the previous year)"},"2010":{"v":0.011938,"calc":"net income ÷ average total assets (this and the previous year)"},"2011":{"v":-0.041797,"calc":"net income ÷ average total assets (this and the previous year)"},"2012":{"v":0.010317,"calc":"net income ÷ average total assets (this and the previous year)"},"2013":{"v":0.02198,"calc":"net income ÷ average total assets (this and the previous year)"},"2014":{"v":0.019171,"calc":"net income ÷ average total assets (this and the previous year)"},"2015":{"v":0.01269,"calc":"net income ÷ average total assets (this and the previous year)"},"2016":{"v":0.009374,"calc":"net income ÷ average total assets (this and the previous year)"},"2017":{"v":-0.038381,"calc":"net income ÷ average total assets (this and the previous year)"},"2018":{"v":-0.107252,"calc":"net income ÷ average total assets (this and the previous year)"},"2019":{"v":-0.037804,"calc":"net income ÷ average total assets (this and the previous year)"},"2020":{"v":-0.005255,"calc":"net income ÷ average total assets (this and the previous year)"},"2021":{"v":0.002763,"calc":"net income ÷ average total assets (this and the previous year)"},"2022":{"v":0.00408,"calc":"net income ÷ average total assets (this and the previous year)"},"2023":{"v":0.003052,"calc":"net income ÷ average total assets (this and the previous year)"},"2024":{"v":0.006868,"calc":"net income ÷ average total assets (this and the previous year)"},"2025":{"v":0.010165,"calc":"net income ÷ average total assets (this and the previous year)"}}},{"id":"paid_up","group":"cap","name":"Paid-up capital","unit":"usdm","unitLabel":"USD","kind":"stock","good":"up","desc":"Capital that members have paid in, at the end of the year.","values":{"2024":{"v":1589.51,"src":"AR 2024","page":"85","note":"Note 21"},"2022":{"v":1586.74,"src":"AR 2022","page":"119","note":"Note 20"},"2021":{"v":1582.92,"src":"AR 2021","page":"115","note":"Note 19"},"2023":{"v":1587.55,"src":"AR 2023","page":"122","note":"Note 21"},"2020":{"v":1525.45,"src":"AR 2020","page":"102","note":"Note 18"},"2019":{"v":1394.38,"src":"AR 2019","page":"70","note":"Paid-up capital note"},"2018":{"v":1310.93,"src":"AR 2018","page":"105","note":"Paid-up capital note"},"2017":{"v":1047.41,"src":"AR 2017","page":"80","note":"Paid-up capital note"},"2016":{"v":882.37,"src":"AR 2016","page":"84","note":"Paid-up capital note"},"2015":{"v":865.43,"src":"AR 2015","page":"30"},"2014":{"v":799.0,"src":"AR 2014","page":"78"},"2013":{"v":749.81,"src":"AR 2014","page":"78","note":"Comparative in the next report"},"2012":{"v":650.83,"src":"AR 2014","page":"51","note":"Five-year balance sheet"},"2011":{"v":565.82,"src":"AR 2011","page":"55"},"2010":{"v":460.24,"src":"AR 2011","page":"55","note":"Comparative in the next report"},"2009":{"v":401.64,"src":"AR 2009","page":"51"},"2008":{"v":357.36,"src":"AR 2009","page":"51","note":"Comparative in the next report"},"2025":{"v":1589.51,"src":"AR 2025","page":"141","note":"Note 21"},"2000":{"v":88.13,"src":"AR 2001","page":"31"},"2001":{"v":179.27,"src":"AR 2001","page":"31"},"2002":{"v":266.6,"src":"AR 2002","page":"32"},"2003":{"v":271.4,"src":"AR 2003","page":"28"},"2004":{"v":275.4,"src":"AR 2005","page":"17"},"2005":{"v":282.21,"src":"AR 2005","page":"17"},"2006":{"v":300.0,"src":"AR 2007","page":"4","note":"Stated in the CEO letter of the next report"},"2007":{"v":330.0,"src":"AR 2007","page":"4","note":"CEO letter"}}},{"id":"subscribed","group":"cap","name":"Subscribed capital","unit":"usdm","unitLabel":"USD","kind":"stock","good":"up","desc":"Capital that members have committed to pay, at the end of the year.","values":{"2024":{"v":1720.34,"src":"AR 2024","page":"85","note":"Note 21"},"2022":{"v":1720.34,"src":"AR 2022","page":"119","note":"Note 20"},"2021":{"v":1720.34,"src":"AR 2021","page":"115","note":"Note 19"},"2023":{"v":1720.34,"src":"AR 2023","page":"122","note":"Note 21"},"2020":{"v":1720.34,"src":"AR 2020","page":"102","note":"Note 18"},"2019":{"v":1720.34,"src":"AR 2019","page":"70","note":"USD 2 billion available less USD 279.66 million not yet subscribed"},"2018":{"v":1720.21,"src":"AR 2018","page":"105","note":"USD 2 billion available less USD 279.79 million not yet subscribed"},"2017":{"v":1757.23,"src":"AR 2017","page":"80","note":"USD 2 billion available less USD 242.77 million not yet subscribed"},"2016":{"v":1670.76,"src":"AR 2016","page":"84","note":"USD 2 billion available less USD 329.24 million not yet subscribed"},"2015":{"v":875.28,"src":"AR 2016","page":"84","note":"At 13 October 2015: USD 2 billion available less USD 1124.72 million not yet subscribed"},"2014":{"v":838.96,"src":"AR 2014","page":"78"},"2013":{"v":838.96,"src":"AR 2014","page":"78","note":"Comparative in the next report"},"2011":{"v":806.64,"src":"AR 2011","page":"55"},"2010":{"v":732.88,"src":"AR 2011","page":"55","note":"Comparative in the next report"},"2009":{"v":728.35,"src":"AR 2009","page":"51"},"2008":{"v":442.58,"src":"AR 2009","page":"51","note":"Comparative in the next report"},"2025":{"v":1720.34,"src":"AR 2025","page":"141","note":"USD 2 billion available less USD 279.67 million not yet subscribed"},"2000":{"v":500.0,"src":"AR 2000","page":"9","note":"Authorized USD 1 billion, of which USD 500 million subscribed"},"2001":{"v":500.0,"src":"AR 2001","page":"7","note":"USD 500 million available for subscription"},"2002":{"v":500.0,"src":"AR 2002","page":"8","note":"USD 500 million available for subscription"},"2003":{"v":500.0,"src":"AR 2003","page":"8","note":"USD 500 million available for subscription"},"2005":{"v":500.0,"src":"AR 2005","page":"17"},"2007":{"v":500.0,"src":"AR 2007","page":"5","note":"USD 500 million available for subscription"}}},{"id":"authorized","group":"cap","name":"Authorized capital","unit":"usdm","unitLabel":"USD","kind":"stock","good":"up","desc":"Maximum capital that the General Assembly allows ICD to issue.","values":{"2024":{"v":4000.0,"src":"AR 2024","page":"85","note":"Note 21"},"2022":{"v":4000.0,"src":"AR 2022","page":"119","note":"Note 20"},"2021":{"v":4000.0,"src":"AR 2021","page":"115","note":"Note 19"},"2023":{"v":4000.0,"src":"AR 2023","page":"122","note":"Note 21"},"2020":{"v":4000.0,"src":"AR 2020","page":"102","note":"Note 18"},"2019":{"v":4000.0,"src":"AR 2019","page":"70"},"2018":{"v":4000.0,"src":"AR 2018","page":"105"},"2017":{"v":4000.0,"src":"AR 2017","page":"80"},"2016":{"v":4000.0,"src":"AR 2016","page":"84"},"2015":{"v":4000.0,"src":"AR 2016","page":"84","note":"At 13 October 2015"},"2014":{"v":2000.0,"src":"AR 2014","page":"78"},"2013":{"v":2000.0,"src":"AR 2013","page":"8"},"2011":{"v":2000.0,"src":"AR 2011","page":"55"},"2010":{"v":2000.0,"src":"AR 2011","page":"55","note":"Comparative in the next report"},"2009":{"v":2000.0,"src":"AR 2009","page":"51"},"2008":{"v":1000.0,"src":"AR 2009","page":"51","note":"Comparative in the next report"},"2025":{"v":4000.0,"src":"AR 2025","page":"141"},"2000":{"v":1000.0,"src":"AR 2000","page":"9"},"2001":{"v":1000.0,"src":"AR 2001","page":"7"},"2002":{"v":1000.0,"src":"AR 2002","page":"8"},"2003":{"v":1000.0,"src":"AR 2003","page":"8"},"2007":{"v":1000.0,"src":"AR 2007","page":"5"}}},{"id":"members","group":"cap","name":"Member countries","unit":"count","unitLabel":"Number","kind":"stock","good":"up","desc":"Countries that hold shares in ICD (up to 1424H: countries that had ratified the Articles of Agreement).","values":{"2024":{"v":56.0,"src":"AR 2024","page":"7","note":"Shareholders: IsDB, 56 member countries and 5 public financial institutions"},"2022":{"v":55.0,"src":"AR 2022","page":"11","note":"Shareholders: IsDB, 55 member countries and 5 public financial institutions"},"2021":{"v":55.0,"src":"AR 2021","page":"13","note":"Shareholders: IsDB, 55 member countries and 5 public financial institutions"},"2023":{"v":56.0,"src":"AR 2023","page":"11","note":"Shareholders: IsDB, 56 member countries and 5 public financial institutions"},"2020":{"v":55.0,"src":"AR 2020","page":"17","note":"Shareholders: IsDB, 55 member countries and 5 public financial institutions"},"2019":{"v":55.0,"src":"AR 2019","page":"5","note":"Shareholders: IsDB, 55 member countries and 5 public financial institutions"},"2018":{"v":54.0,"src":"AR 2018","page":"23","note":"Shareholders: IsDB, 54 countries and 5 public financial institutions"},"2017":{"v":54.0,"src":"AR 2017","page":"8","note":"54 member countries"},"2016":{"v":53.0,"src":"AR 2016","page":"10","note":"53 member countries"},"2015":{"v":52.0,"src":"AR 2015","page":"3","note":"Shareholders: IDB, 52 countries and 5 public financial institutions"},"2014":{"v":52.0,"src":"AR 2014","page":"11","note":"52 member countries"},"2013":{"v":52.0,"src":"AR 2013","page":"8","note":"Shareholders: IDB, 52 member countries and 5 public financial institutions"},"2011":{"v":51.0,"src":"AR 2011","page":"9","note":"Shareholders: IDB, 51 member countries and 5 public financial institutions"},"2009":{"v":49.0,"src":"AR 2009","page":"10","note":"Shareholders: IDB, 49 member countries and 5 public financial institutions"},"2025":{"v":56.0,"src":"AR 2025","page":"12","note":"Shareholders: IsDB, 56 member countries and 5 public financial institutions"},"2000":{"v":25.0,"src":"AR 2001","page":"4","note":"Countries that had ratified the Articles of Agreement"},"2001":{"v":33.0,"src":"AR 2001","page":"4","note":"Countries that had ratified the Articles of Agreement"},"2002":{"v":36.0,"src":"AR 2002","page":"5","note":"Countries that had ratified the Articles of Agreement (47 had signed)"},"2003":{"v":42.0,"src":"AR 2003","page":"50","note":"Countries that had ratified the Articles of Agreement"},"2005":{"v":44.0,"src":"AR 2005","page":"29","note":"Member countries in Appendix I (6 more had signed)"},"2007":{"v":45.0,"src":"AR 2007","page":"5","note":"Shareholders: IDB, 45 member countries and 5 public financial institutions"}}}],"hero":"total_assets","tiles":["approvals","disbursements","net_income","total_equity","paid_up","members"],"intro":"Every figure that ICD's annual reports give in the same way each year, side by side. Choose two years to compare, or open any figure for its full history and source page.","notes":["Up to 1436H (2015) ICD used the Hijri year of about 354 days. Each Hijri year shows under the calendar year that it mostly covers, for example 1428H as 2007. The first period, 1421H, was about 9 months.","The 2016 report covers 15 months (14 October 2015 to 31 December 2016), when ICD moved to the calendar year. Approvals, disbursements, income and costs for 2016 are for 15 months.","No report was supplied for 1425H (2004), 1427H (2006), 1429H (2008), 1431H (2010) and 1433H (2012). Their figures come from the comparative columns and multi-year tables of later reports.","Each figure comes from the year's own report when it gives one. When a later report restates it, the source note gives the other figure.","From 2023 the statements are consolidated (the Group, with subsidiaries). Earlier years show ICD alone.","Cumulative approvals are counted in different ways across the reports (gross, or without cancelled projects). The 2023 report, for example, gives a lower total than the 2022 report.","Figures from the scanned reports (1421H to 1428H) were read from the page images.","Amounts are in US dollars: M = million, B = billion. Change on previous year compares with the closest earlier year that has a figure.","Return on equity, return on assets and equity to assets are computed on this page from the reported figures."],"updated":"7 December 2026","reports":[{"key":"AR 2000","title":"Annual Report 1421H (2000)"},{"key":"AR 2001","title":"Annual Report 1422H (2001)"},{"key":"AR 2002","title":"Annual Report 1423H (2002)"},{"key":"AR 2003","title":"Annual Report 1424H (2003)"},{"key":"AR 2005","title":"Annual Report 1426H (2005)"},{"key":"AR 2007","title":"Annual Report 1428H (2007)"},{"key":"AR 2009","title":"Annual Report 1430H (2009)"},{"key":"AR 2011","title":"Annual Report 1432H (2011)"},{"key":"AR 2013","title":"Annual Report 1434H (2013)"},{"key":"AR 2014","title":"Annual Report 1435H (2014)"},{"key":"AR 2015","title":"Annual Report 1436H (2015)"},{"key":"AR 2016","title":"Annual Report 2016"},{"key":"AR 2017","title":"Annual Report 2017"},{"key":"AR 2018","title":"Annual Report 2018"},{"key":"AR 2019","title":"Annual Report 2019"},{"key":"AR 2020","title":"Annual Report 2020"},{"key":"AR 2021","title":"Annual Report 2021"},{"key":"AR 2022","title":"Annual Report 2022"},{"key":"AR 2023","title":"Annual Report 2023"},{"key":"AR 2024","title":"Annual Report 2024"},{"key":"AR 2025","title":"Annual Report 2025"}]};</script>
+<script>
+(() => {
+"use strict";
+const $ = (s, el = document) => el.querySelector(s);
+const NS = "http://www.w3.org/2000/svg";
+const YEARS = DATA.years;                       // [{y, label, fiscal, period, report}]
+const YI = Object.fromEntries(YEARS.map((r, i) => [r.y, i]));
+const M = Object.fromEntries(DATA.metrics.map(m => [m.id, m]));
+const state = { a: null, b: null, view: "cards", tmode: "value" };
+
+// ---------- helpers ----------
+function el(tag, attrs = {}, kids = []) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (v == null || v === false) continue;
+    if (k === "text") e.textContent = v;
+    else if (k === "cls") e.className = v;
+    else if (k.startsWith("on")) e.addEventListener(k.slice(2), v);
+    else e.setAttribute(k, v === true ? "" : v);
+  }
+  for (const k of [].concat(kids)) if (k != null) e.append(k.nodeType ? k : document.createTextNode(k));
+  return e;
+}
+function sv(tag, attrs = {}) {
+  const e = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs)) if (v != null) e.setAttribute(k, v);
+  return e;
+}
+const val = (m, y) => { const p = m.values[y]; return p ? p.v : null; };
+const pt = (m, y) => m.values[y] || null;
+const ylabel = y => (YEARS[YI[y]] || {}).label || String(y);
+
+function fmt(m, v, opts = {}) {
+  if (v == null || Number.isNaN(v)) return "–";
+  const u = m.unit;
+  if (u === "pct") return (v * 100).toFixed(1) + "%";
+  if (u === "count") return Math.round(v).toLocaleString("en-US");
+  if (u === "usdm") {
+    const a = Math.abs(v), s = v < 0 ? "−" : "";
+    if (a === 0) return "$0";
+    if (a >= 1000) return s + "$" + (a / 1000).toFixed(a >= 10000 ? 1 : 2) + "B";
+    if (a >= 100 || opts.short) return s + "$" + a.toFixed(0) + "M";
+    return s + "$" + a.toFixed(1) + "M";
+  }
+  return String(v);
+}
+function fmtAxis(m, v) {
+  if (m.unit === "pct") return Math.round(v * 100) + "%";
+  if (m.unit === "usdm") {
+    const a = Math.abs(v), s = v < 0 ? "−" : "";
+    return a >= 1000 ? s + (a / 1000).toFixed(a % 1000 ? 1 : 0) + "B" : s + a.toFixed(0) + "M";
+  }
+  return v >= 1000 ? (v / 1000) + "K" : String(v);
+}
+function niceStep(range, n) {
+  const raw = range / n, p = Math.pow(10, Math.floor(Math.log10(raw))), f = raw / p;
+  return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 2.5 ? 2.5 : f <= 5 ? 5 : 10) * p;
+}
+
+// change between two years: {abs, pct, cagr, dir}
+function change(m, ya, yb) {
+  const a = val(m, ya), b = val(m, yb);
+  if (a == null || b == null || ya === yb) return null;
+  const abs = b - a;
+  const pct = m.unit === "pct" ? null : (a !== 0 && a > 0 ? abs / a : null);
+  const span = yb - ya;
+  const cagr = (m.kind !== "ratio" && a > 0 && b > 0 && Math.abs(span) > 1) ? Math.pow(b / a, 1 / span) - 1 : null;
+  return { abs, pct, cagr, dir: abs > 0 ? 1 : abs < 0 ? -1 : 0 };
+}
+function deltaEl(m, ch, withCagr) {
+  if (!ch) return el("span", { cls: "delta na", text: "no figure to compare" });
+  const good = m.good === "up" ? ch.dir : m.good === "down" ? -ch.dir : 0;
+  const cls = ch.dir === 0 ? "flat" : good > 0 ? "up" : good < 0 ? "down" : "flat";
+  const arrow = ch.dir > 0 ? "▲" : ch.dir < 0 ? "▼" : "■";
+  let txt;
+  if (m.unit === "pct") txt = (ch.abs >= 0 ? "+" : "−") + Math.abs(ch.abs * 100).toFixed(1) + " pts";
+  else if (ch.pct != null) txt = (ch.pct >= 0 ? "+" : "−") + Math.abs(ch.pct * 100).toFixed(Math.abs(ch.pct) >= 10 ? 0 : 1) + "%";
+  else txt = (ch.abs >= 0 ? "+" : "") + fmt(m, ch.abs);
+  const kids = [el("span", { cls: "arr", "aria-hidden": "true", text: arrow }), txt];
+  const span = el("span", { cls: "delta " + cls }, kids);
+  span.setAttribute("aria-label", (ch.dir > 0 ? "up " : ch.dir < 0 ? "down " : "unchanged ") + txt.replace(/^[+−]/, ""));
+  if (withCagr && ch.cagr != null) span.append(el("span", { cls: "small", text: " · " + (ch.cagr * 100).toFixed(1) + "% a year" }));
+  return span;
+}
+function srcText(m, y) {
+  const p = pt(m, y);
+  if (!p) return "";
+  if (p.calc) return "Computed: " + p.calc;
+  return [p.src, p.page ? "PDF page " + p.page : "", p.note || ""].filter(Boolean).join(" · ");
+}
+function prevYear(m, y) {
+  for (let i = YI[y] - 1; i >= 0; i--) if (val(m, YEARS[i].y) != null) return YEARS[i].y;
+  return null;
+}
+
+// ---------- tooltip ----------
+const tip = $("#tip");
+function showTip(m, y, x, yPix) {
+  tip.replaceChildren();
+  const v = val(m, y);
+  tip.append(el("div", { cls: "ty", text: ylabel(y) + (YEARS[YI[y]].period ? " · " + YEARS[YI[y]].period : "") }));
+  tip.append(el("div", { cls: "tv", text: v == null ? "No figure" : fmt(m, v) }));
+  tip.append(el("div", { cls: "small", text: m.name }));
+  const py = prevYear(m, y);
+  if (v != null && py != null) {
+    const ch = change(m, py, y);
+    const d = deltaEl(m, ch, false);
+    tip.append(el("div", {}, [d, el("span", { cls: "small", text: " on " + ylabel(py) })]));
+  }
+  const s = srcText(m, y);
+  if (s) tip.append(el("div", { cls: "ts", text: s }));
+  tip.classList.add("on");
+  const r = tip.getBoundingClientRect();
+  let left = x + 14, top = yPix - r.height - 12;
+  if (left + r.width > innerWidth - 8) left = x - r.width - 14;
+  if (top < 8) top = yPix + 16;
+  tip.style.left = Math.max(8, left) + "px";
+  tip.style.top = top + "px";
+}
+function hideTip() { tip.classList.remove("on"); }
+
+// ---------- chart ----------
+// One series over all years. Flows and ratios: columns. Stocks: a line.
+// Year A and year B are the emphasis colors; every other year is muted.
+function chart(m, opt) {
+  const W = opt.w, H = opt.h, padL = opt.axis ? 48 : 2, padR = 6, padT = 10, padB = opt.axis ? 26 : 16;
+  const pw = W - padL - padR, ph = H - padT - padB;
+  const ys = YEARS.map(r => r.y);
+  const vals = ys.map(y => val(m, y));
+  const have = vals.filter(v => v != null);
+  const svg = sv("svg", { viewBox: `0 0 ${W} ${H}`, width: "100%", role: "img",
+    "aria-label": `${m.name}, ${ylabel(ys[0])} to ${ylabel(ys[ys.length - 1])}. Use the table view for every figure.` });
+  if (!have.length) return svg;
+  let lo = Math.min(0, ...have), hi = Math.max(0, ...have);
+  if (m.kind === "stock" && lo >= 0) lo = 0;
+  if (hi === lo) hi = lo + 1;
+  const step = niceStep(hi - lo, opt.axis ? 4 : 2);
+  hi = Math.ceil(hi / step) * step; lo = Math.floor(lo / step) * step;
+  const band = pw / ys.length;
+  const X = i => padL + band * i + band / 2;
+  const Y = v => padT + ph - (v - lo) / (hi - lo) * ph;
+  if (opt.axis) {
+    for (let t = lo; t <= hi + 1e-9; t += step) {
+      svg.append(sv("line", { x1: padL, x2: W - padR, y1: Y(t), y2: Y(t), stroke: "var(--grid)", "stroke-width": 1 }));
+      const tx = sv("text", { x: padL - 8, y: Y(t) + 4, "text-anchor": "end" }); tx.textContent = fmtAxis(m, t); svg.append(tx);
+    }
+  }
+  svg.append(sv("line", { x1: padL, x2: W - padR, y1: Y(0), y2: Y(0), stroke: "var(--axis)", "stroke-width": 1 }));
+  const colOf = y => y === state.b ? "var(--b)" : y === state.a ? "var(--a)" : "var(--mark)";
+  if (m.kind === "stock") {
+    // area wash + line, broken where a year has no figure
+    let segs = [], cur = [];
+    ys.forEach((y, i) => { if (vals[i] == null) { if (cur.length) segs.push(cur); cur = []; } else cur.push([X(i), Y(vals[i])]); });
+    if (cur.length) segs.push(cur);
+    // dotted connector across gaps
+    const all = ys.map((y, i) => vals[i] == null ? null : [X(i), Y(vals[i])]).filter(Boolean);
+    if (segs.length > 1) svg.append(sv("polyline", { points: all.map(p => p.join(",")).join(" "), fill: "none", stroke: "var(--mark)", "stroke-width": 1.5, "stroke-dasharray": "2 4", "stroke-linecap": "round" }));
+    for (const s of segs) {
+      if (s.length > 1) {
+        const d = "M" + s.map(p => p.join(",")).join("L");
+        svg.append(sv("path", { d: d + `L${s[s.length - 1][0]},${Y(0)}L${s[0][0]},${Y(0)}Z`, fill: "var(--mark-line)", "fill-opacity": .08 }));
+        svg.append(sv("path", { d, fill: "none", stroke: "var(--mark-line)", "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round" }));
+      }
+    }
+    ys.forEach((y, i) => {
+      if (vals[i] == null) return;
+      const em = y === state.a || y === state.b;
+      const alone = (i === 0 || vals[i - 1] == null) && (i === ys.length - 1 || vals[i + 1] == null);
+      if (!em && !alone && !opt.axis) return;
+      svg.append(sv("circle", { cx: X(i), cy: Y(vals[i]), r: em ? 5 : opt.axis ? 3.5 : 2.5, fill: em ? colOf(y) : "var(--mark-line)", stroke: "var(--surface)", "stroke-width": em ? 2 : 1.5 }));
+    });
+  } else {
+    const bw = Math.min(opt.axis ? 22 : 14, band * 0.62);
+    ys.forEach((y, i) => {
+      const v = vals[i]; if (v == null) return;
+      const x0 = X(i) - bw / 2, yv = Y(v), y0 = Y(0), h = Math.abs(yv - y0);
+      if (h < 0.5) { svg.append(sv("rect", { x: x0, y: y0 - 1, width: bw, height: 1.5, fill: colOf(y) })); return; }
+      const r = Math.min(4, h, bw / 2);
+      let d;
+      if (v >= 0) d = `M${x0},${y0}V${yv + r}Q${x0},${yv} ${x0 + r},${yv}H${x0 + bw - r}Q${x0 + bw},${yv} ${x0 + bw},${yv + r}V${y0}Z`;
+      else d = `M${x0},${y0}V${yv - r}Q${x0},${yv} ${x0 + r},${yv}H${x0 + bw - r}Q${x0 + bw},${yv} ${x0 + bw},${yv - r}V${y0}Z`;
+      svg.append(sv("path", { d, fill: colOf(y) }));
+    });
+  }
+  // x labels: year B, year A, then first and last (full axis: also every 2-5 years).
+  // Higher-priority labels go first; a label that would touch a placed one is skipped.
+  const every = opt.axis ? (band >= 34 ? 1 : band >= 17 ? 2 : 5) : 0;
+  const minGap = opt.axis ? 34 : 24;
+  const cand = [];
+  ys.forEach((y, i) => {
+    const pr = y === state.b ? 4 : y === state.a ? 3 : (i === 0 || i === ys.length - 1) ? 2 : (every && y % every === 0) ? 1 : 0;
+    if (pr) cand.push({ i, y, pr });
+  });
+  cand.sort((p, q) => q.pr - p.pr || p.i - q.i);
+  const placed = [];
+  for (const c of cand) {
+    const x = Math.min(Math.max(X(c.i), padL + 10), W - padR - 10);
+    if (placed.some(px => Math.abs(px - x) < minGap)) continue;
+    placed.push(x);
+    const t = sv("text", { x, y: H - (opt.axis ? 6 : 2), "text-anchor": "middle" });
+    t.textContent = opt.axis ? String(c.y) : "'" + String(c.y).slice(2);
+    if (c.pr >= 3) { t.style.fill = "var(--ink)"; t.style.fontWeight = 700; }
+    svg.append(t);
+  }
+  // hit targets, one band per year
+  ys.forEach((y, i) => {
+    const r = sv("rect", { x: padL + band * i, y: 0, width: band, height: H, class: "hit" });
+    const hl = sv("rect", { x: padL + band * i, y: padT, width: band, height: ph, class: "hl" });
+    r.addEventListener("pointermove", e => showTip(m, y, e.clientX, e.clientY));
+    r.addEventListener("pointerleave", hideTip);
+    if (opt.focusable) {
+      r.setAttribute("tabindex", "0");
+      r.setAttribute("aria-label", `${ylabel(y)}: ${vals[i] == null ? "no figure" : fmt(m, vals[i])}`);
+      r.addEventListener("focus", () => { const b = r.getBoundingClientRect(); showTip(m, y, b.left + b.width / 2, b.top + padT); });
+      r.addEventListener("blur", hideTip);
+    }
+    svg.append(r, hl);
+  });
+  return svg;
+}
+
+// ---------- cards view ----------
+function card(m) {
+  const vb = val(m, state.b), va = val(m, state.a);
+  const c = el("button", { type: "button", cls: "card" + (vb == null ? " empty" : ""), "aria-haspopup": "dialog",
+    onclick: () => openDetail(m.id) });
+  c.append(el("div", { cls: "top" }, [el("h3", { text: m.name }), el("span", { cls: "unit", text: m.unitLabel })]));
+  const nums = el("div", { cls: "nums" });
+  nums.append(el("span", { cls: "vb", text: vb == null ? "Not given for " + ylabel(state.b) : fmt(m, vb) }));
+  if (vb != null) nums.append(deltaEl(m, change(m, state.a, state.b), false));
+  c.append(nums);
+  c.append(el("div", { cls: "va", text: ylabel(state.a) + ": " + (va == null ? "no figure" : fmt(m, va)) }));
+  const ch = el("div", { cls: "chart" });
+  ch.append(chart(m, { w: 360, h: 96 }));
+  c.append(ch);
+  const p = pt(m, state.b);
+  c.append(el("div", { cls: "foot" }, [el("span", { text: p ? (p.calc ? "Computed" : p.src + (p.page ? ", p. " + p.page : "")) : "" }), el("span", { text: "Details →" })]));
+  return c;
+}
+function renderHeadline() {
+  const hm = M[DATA.hero];
+  const hero = $("#hero"); hero.replaceChildren();
+  const vb = val(hm, state.b), va = val(hm, state.a), ch = change(hm, state.a, state.b);
+  hero.append(el("div", { cls: "lab", text: hm.name + ", " + ylabel(state.b) }));
+  hero.append(el("div", { cls: "val", text: fmt(hm, vb) }));
+  const line = el("div", { cls: "line" });
+  if (ch) {
+    line.append(deltaEl(hm, ch, true));
+    const times = va > 0 ? vb / va : null;
+    line.append(el("span", { text: " since " + ylabel(state.a) + " (" + fmt(hm, va) + ")" + (times && times >= 1.5 ? ", " + times.toFixed(1) + " times bigger" : "") }));
+  } else line.append(el("span", { text: "No " + ylabel(state.a) + " figure to compare." }));
+  hero.append(line);
+  const sp = el("div", { cls: "spark" }); sp.append(chart(hm, { w: 420, h: 110 })); hero.append(sp);
+  hero.style.cursor = "pointer"; hero.onclick = () => openDetail(hm.id);
+  const tiles = $("#tiles"); tiles.replaceChildren();
+  for (const id of DATA.tiles) {
+    const m = M[id]; if (!m) continue;
+    const b = val(m, state.b);
+    const t = el("button", { type: "button", cls: "tile", "aria-haspopup": "dialog", onclick: () => openDetail(id) });
+    t.append(el("div", { cls: "lab", text: m.name }));
+    if (b == null) {
+      t.append(el("div", { cls: "val", text: "–" }));
+      t.append(el("span", { cls: "small", text: "Not given in the " + ylabel(state.b) + " report" }));
+    } else {
+      t.append(el("div", { cls: "val", text: fmt(m, b) }));
+      t.append(deltaEl(m, change(m, state.a, state.b), false));
+      t.append(el("span", { cls: "small", text: " vs " + ylabel(state.a) }));
+    }
+    tiles.append(t);
+  }
+}
+function renderGroups() {
+  const host = $("#groups"); host.replaceChildren();
+  for (const g of DATA.groups) {
+    const ms = DATA.metrics.filter(m => m.group === g.id);
+    if (!ms.length) continue;
+    const s = el("section", { cls: "group", "aria-labelledby": "g-" + g.id });
+    s.append(el("h2", { id: "g-" + g.id, text: g.name }));
+    if (g.desc) s.append(el("p", { cls: "gdesc", text: g.desc }));
+    const cs = el("div", { cls: "cards" });
+    ms.forEach(m => cs.append(card(m)));
+    s.append(cs);
+    host.append(s);
+  }
+}
+
+// ---------- table view ----------
+function renderTable() {
+  const t = $("#matrix"); t.replaceChildren();
+  const thead = el("thead"), hr = el("tr");
+  hr.append(el("th", { cls: "row", scope: "col", text: "Figure" }));
+  YEARS.forEach(r => hr.append(el("th", { scope: "col", text: r.label, title: r.period || "" })));
+  thead.append(hr); t.append(thead);
+  const tb = el("tbody");
+  for (const g of DATA.groups) {
+    const ms = DATA.metrics.filter(m => m.group === g.id);
+    if (!ms.length) continue;
+    const gr = el("tr", { cls: "g" }); gr.append(el("th", { colspan: YEARS.length + 1, scope: "colgroup", text: g.name })); tb.append(gr);
+    for (const m of ms) {
+      const tr = el("tr");
+      tr.append(el("th", { cls: "row", scope: "row" }, [m.name, el("div", { cls: "small", text: m.unitLabel })]));
+      for (const r of YEARS) {
+        const v = val(m, r.y);
+        let txt = v == null ? "–" : fmt(m, v), cls = v == null ? "na" : "";
+        if (state.tmode === "change" && v != null) {
+          const py = prevYear(m, r.y), ch = py != null ? change(m, py, r.y) : null;
+          if (!ch) { txt = "–"; cls = "na"; }
+          else if (m.unit === "pct") { txt = (ch.abs >= 0 ? "+" : "−") + Math.abs(ch.abs * 100).toFixed(1) + " pts"; }
+          else if (ch.pct != null) { txt = (ch.pct >= 0 ? "+" : "−") + Math.abs(ch.pct * 100).toFixed(0) + "%"; }
+          else txt = (ch.abs >= 0 ? "+" : "") + fmt(m, ch.abs);
+          if (ch) { const good = m.good === "up" ? ch.dir : m.good === "down" ? -ch.dir : 0; cls = good > 0 ? "pos" : good < 0 ? "neg" : ""; }
+        }
+        if (r.y === state.a) cls += " isa";
+        if (r.y === state.b) cls += " isb";
+        const td = el("td", { cls: cls.trim() || null, text: txt });
+        const s = srcText(m, r.y);
+        if (s) { td.dataset.src = "1"; td.title = s; }
+        tr.append(td);
+      }
+      tb.append(tr);
+    }
+  }
+  t.append(tb);
+  const wrap = t.parentElement;
+  requestAnimationFrame(() => { wrap.scrollLeft = wrap.scrollWidth; });
+}
+
+// ---------- detail dialog ----------
+const dlg = $("#detail");
+function openDetail(id) {
+  const m = M[id];
+  dlg.replaceChildren();
+  const head = el("div", { cls: "dhead" });
+  head.append(el("div", {}, [el("h2", { id: "dtitle", text: m.name }), el("p", { text: m.desc + " " + m.unitLabel + "." })]));
+  head.append(el("button", { type: "button", cls: "x", "aria-label": "Close", text: "×", onclick: () => dlg.close() }));
+  dlg.append(head);
+  const body = el("div", { cls: "dbody" });
+  const stats = el("div", { cls: "dstats" });
+  const vb = val(m, state.b), va = val(m, state.a), ch = change(m, state.a, state.b);
+  stats.append(el("div", {}, [el("b", { text: fmt(m, vb) }), ylabel(state.b)]));
+  stats.append(el("div", {}, [el("b", { text: fmt(m, va) }), ylabel(state.a)]));
+  if (ch) stats.append(el("div", {}, [el("b", {}, [deltaEl(m, ch, false)]), "Change"]));
+  if (ch && ch.cagr != null) stats.append(el("div", {}, [el("b", { text: (ch.cagr * 100).toFixed(1) + "%" }), "Average a year"]));
+  const have = YEARS.filter(r => val(m, r.y) != null);
+  if (have.length) {
+    const best = have.reduce((p, r) => val(m, r.y) > val(m, p.y) ? r : p);
+    stats.append(el("div", {}, [el("b", { text: fmt(m, val(m, best.y)) }), "Highest, " + best.label]));
+  }
+  body.append(stats);
+  body.append(chart(m, { w: 920, h: 300, axis: true, focusable: true }));
+  if (m.method) body.append(el("p", { cls: "small", text: m.method }));
+  const tbl = el("table", { cls: "dtable" });
+  tbl.append(el("thead", {}, [el("tr", {}, [el("th", { text: "Year" }), el("th", { text: "Figure" }), el("th", { text: "Change on previous" }), el("th", { cls: "s", text: "Source" })])]));
+  const tb = el("tbody");
+  [...YEARS].reverse().forEach(r => {
+    const v = val(m, r.y);
+    const py = prevYear(m, r.y), c2 = v != null && py != null ? change(m, py, r.y) : null;
+    const tr = el("tr", { cls: (r.y === state.a ? "isa" : r.y === state.b ? "isb" : null) });
+    tr.append(el("td", { text: r.label }), el("td", { text: v == null ? "–" : fmt(m, v) }));
+    tr.append(el("td", {}, [c2 ? deltaEl(m, c2, false) : "–"]));
+    tr.append(el("td", { cls: "s", text: srcText(m, r.y) || (v == null ? "Not reported" : "") }));
+    tb.append(tr);
+  });
+  tbl.append(tb); body.append(tbl);
+  dlg.append(body);
+  dlg.showModal();
+  dlg.scrollTop = 0;
+  head.querySelector(".x").focus({ preventScroll: true });
+}
+dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+dlg.addEventListener("close", hideTip);
+
+// ---------- controls ----------
+function fillSelects() {
+  for (const id of ["ya", "yb"]) {
+    const s = $("#" + id); s.replaceChildren();
+    [...YEARS].reverse().forEach(r => s.append(el("option", { value: r.y, text: r.label })));
+  }
+}
+const first = YEARS[0].y, last = YEARS[YEARS.length - 1].y;
+const PRESETS = [
+  ["Last year", () => [last - 1, last]],
+  ["5 years", () => [last - 5, last]],
+  ["10 years", () => [last - 10, last]],
+  ["First to last", () => [first, last]],
+];
+function renderPresets() {
+  const p = $("#presets"); p.replaceChildren();
+  PRESETS.forEach(([name, f]) => {
+    const [a, b] = f();
+    p.append(el("button", { type: "button", cls: "chipbtn", "aria-pressed": String(a === state.a && b === state.b), text: name,
+      onclick: () => setYears(a, b) }));
+  });
+}
+function setYears(a, b, push = true) {
+  if (!(a in YI)) a = YEARS[Math.max(0, YI[b] - 1)].y;
+  state.a = +a; state.b = +b;
+  $("#ya").value = state.a; $("#yb").value = state.b;
+  if (push) history.replaceState(null, "", "#" + state.a + "-" + state.b + (state.view === "table" ? "-table" : ""));
+  render();
+}
+function setView(v) {
+  state.view = v;
+  document.querySelectorAll("[data-view]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.view === v)));
+  $("#cardsView").hidden = v !== "cards"; $("#tableView").hidden = v !== "table";
+  history.replaceState(null, "", "#" + state.a + "-" + state.b + (v === "table" ? "-table" : ""));
+  render();
+}
+function render() {
+  renderPresets();
+  if (state.view === "cards") { renderHeadline(); renderGroups(); } else renderTable();
+}
+function renderIntro() {
+  $("#lede").textContent = DATA.intro;
+  const meta = $("#meta"); meta.replaceChildren();
+  meta.append(el("span", { text: DATA.reports.length + " annual reports · " + DATA.metrics.length + " figures · " + YEARS[0].label + " to " + YEARS[YEARS.length - 1].label }));
+  meta.append(el("a", { href: "figures.csv", download: "", text: "Download all figures (CSV)" }));
+  meta.append(el("span", { text: "Updated " + DATA.updated }));
+  const n = $("#notes"); n.replaceChildren();
+  n.append(el("h2", { text: "How to read this page" }));
+  const ul = el("ul"); DATA.notes.forEach(t => ul.append(el("li", { text: t }))); n.append(ul);
+  n.append(el("h2", { text: "Sources" }));
+  const ol = el("ul", { cls: "srcs" });
+  DATA.reports.forEach(r => ol.append(el("li", { text: r.title + (r.period ? " (" + r.period + ")" : "") })));
+  n.append(ol);
+}
+
+$("#ya").addEventListener("change", e => setYears(+e.target.value, state.b));
+$("#yb").addEventListener("change", e => setYears(state.a, +e.target.value));
+document.querySelectorAll("[data-view]").forEach(b => b.addEventListener("click", () => setView(b.dataset.view)));
+document.querySelectorAll("[data-tmode]").forEach(b => b.addEventListener("click", () => {
+  state.tmode = b.dataset.tmode;
+  document.querySelectorAll("[data-tmode]").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+  renderTable();
+}));
+addEventListener("scroll", hideTip, { passive: true });
+
+fillSelects(); renderIntro();
+const h = location.hash.match(/^#(\d{4})-(\d{4})(-table)?$/);
+if (h && h[3]) { state.view = "table"; document.querySelectorAll("[data-view]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.view === "table"))); $("#cardsView").hidden = true; $("#tableView").hidden = false; }
+if (h && (+h[1] in YI) && (+h[2] in YI)) setYears(+h[1], +h[2], false); else setYears(last - 1, last, false);
+})();
+</script>
+</body>
+</html>

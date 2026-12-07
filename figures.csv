@@ -1,0 +1,392 @@
+metric,year,value,source,page,note
+total_assets,2024,3624.65,AR 2024,57,Consolidated statement of financial position
+total_liabilities,2024,2424.52,AR 2024,57,
+total_equity,2024,1200.14,AR 2024,57,Total members' equity
+net_income,2024,23.50,AR 2024,58,Net income for the year (consolidated)
+opex,2024,54.00,AR 2024,58,"Staff costs, other administrative expenses and depreciation"
+liquid_assets,2024,1990,AR 2024,53,Financial highlights (rounded)
+operating_assets,2024,1286,AR 2024,53,Financial highlights (rounded)
+paid_up,2024,1589.51,AR 2024,85,Note 21
+subscribed,2024,1720.34,AR 2024,85,Note 21
+authorized,2024,4000,AR 2024,85,Note 21
+approvals,2024,663,AR 2024,29,"The chart on the same page shows 633; the text, the snapshot (page 28) and the product split give 663"
+approvals_n,2024,24,AR 2024,28,
+disbursements,2024,526.76,AR 2024,30,
+cum_approvals,2024,7580,AR 2024,31,About USD 7.58 billion
+cum_disbursements,2024,5040,AR 2024,31,"About USD 5.04 billion (the same page also says ""over USD 5.06 billion"")"
+members,2024,56,AR 2024,7,"Shareholders: IsDB, 56 member countries and 5 public financial institutions"
+total_assets,2022,2882.57,AR 2022,73,Separate statement of financial position
+total_liabilities,2022,1789.28,AR 2022,73,
+total_equity,2022,1093.29,AR 2022,73,Total members' equity
+net_income,2022,11.93,AR 2022,74,Net profit for the year
+opex,2022,42.67,AR 2022,74,"Staff costs, other administrative expenses and depreciation"
+liquid_assets,2022,1723.20,AR 2022,65,Financial highlights
+operating_assets,2022,1127.41,AR 2022,65,Financial highlights
+paid_up,2022,1586.74,AR 2022,119,Note 20
+subscribed,2022,1720.34,AR 2022,119,Note 20
+authorized,2022,4000,AR 2022,119,Note 20
+approvals,2022,525.83,AR 2022,16,
+approvals_n,2022,19,AR 2022,15,"15 finance, 2 energy and 2 industry and mining projects"
+disbursements,2022,310.53,AR 2022,16,
+cum_approvals,2022,7610,AR 2022,18,USD 7.61 billion
+cum_disbursements,2022,4070,AR 2022,19,About USD 4.07 billion
+members,2022,55,AR 2022,11,"Shareholders: IsDB, 55 member countries and 5 public financial institutions"
+total_assets,2021,2964.88,AR 2021,77,
+total_liabilities,2021,1885.53,AR 2021,77,
+total_equity,2021,1079.35,AR 2021,77,Total members' equity
+net_income,2021,8.61,AR 2021,78,Net profit for the year
+opex,2021,46.00,AR 2021,78,"Staff costs, other administrative expenses and depreciation"
+liquid_assets,2021,1893.12,AR 2021,75,Financial highlights (the 2022 report restates it as 1897.89)
+operating_assets,2021,1023.80,AR 2021,75,Financial highlights
+paid_up,2021,1582.92,AR 2021,115,Note 19
+subscribed,2021,1720.34,AR 2021,115,Note 19
+authorized,2021,4000,AR 2021,115,Note 19
+approvals,2021,243.60,AR 2021,19,
+approvals_n,2021,11,AR 2021,17,
+disbursements,2021,208.71,AR 2021,20,
+cum_approvals,2021,7080,AR 2021,20,More than USD 7.08 billion
+cum_disbursements,2021,3750,AR 2021,20,More than USD 3.75 billion
+members,2021,55,AR 2021,13,"Shareholders: IsDB, 55 member countries and 5 public financial institutions"
+total_assets,2023,3218.23,AR 2023,78,Consolidated statement of financial position (Group). From 2023 the statements include subsidiaries
+total_liabilities,2023,2064.83,AR 2023,78,Consolidated (Group)
+total_equity,2023,1153.40,AR 2023,78,Total members' equity (Group)
+net_income,2023,9.31,AR 2023,79,Net profit for the year (Group); 7.85 attributable to ICD shareholders
+opex,2023,50.81,AR 2023,79,"Staff costs, other administrative expenses and depreciation"
+liquid_assets,2023,1765.77,AR 2023,71,Financial highlights
+operating_assets,2023,1175.76,AR 2023,71,Financial highlights
+paid_up,2023,1587.55,AR 2023,122,Note 21
+subscribed,2023,1720.34,AR 2023,122,Note 21
+authorized,2023,4000,AR 2023,122,Note 21
+approvals,2023,531.66,AR 2023,18,
+approvals_n,2023,26,AR 2023,17,"21 finance, 3 industry and mining, 1 transportation and 1 energy project"
+disbursements,2023,438.78,AR 2023,20,
+cum_approvals,2023,6920,AR 2023,21,About USD 6.92 billion. Lower than the 2022 report's USD 7.61 billion: the 2023 report counts fewer projects (451)
+cum_disbursements,2023,4510,AR 2023,21,Over USD 4.51 billion
+members,2023,56,AR 2023,11,"Shareholders: IsDB, 56 member countries and 5 public financial institutions"
+total_assets,2020,3267.83,AR 2020,71,
+total_liabilities,2020,2272.38,AR 2020,71,
+total_equity,2020,995.45,AR 2020,71,Total members' equity
+net_income,2020,-15.23,AR 2020,72,Net loss
+opex,2020,47.35,AR 2020,72,"Staff costs, other administrative expenses and depreciation"
+liquid_assets,2020,2189.00,AR 2020,69,Financial highlights
+operating_assets,2020,1029.40,AR 2020,69,Financial highlights
+paid_up,2020,1525.45,AR 2020,102,Note 18
+subscribed,2020,1720.34,AR 2020,102,Note 18
+authorized,2020,4000,AR 2020,102,Note 18
+approvals,2020,306.6,AR 2020,22,Includes a USD 250 million COVID-19 package
+approvals_n,2020,8,AR 2020,20,
+disbursements,2020,135.48,AR 2020,22,The CEO message on page 9 says USD 136.04 million
+cum_approvals,2020,6800,AR 2020,24,More than USD 6.8 billion
+cum_disbursements,2020,3500,AR 2020,24,More than USD 3.5 billion
+members,2020,55,AR 2020,17,"Shareholders: IsDB, 55 member countries and 5 public financial institutions"
+total_assets,2019,2529.10,AR 2019,57,
+total_liabilities,2019,1562.21,AR 2019,57,
+total_equity,2019,966.89,AR 2019,57,Total members' equity
+net_income,2019,-105.85,AR 2019,57,Net loss
+opex,2019,53.56,AR 2019,57,"Staff costs, other administrative expenses and depreciation"
+liquid_assets,2019,1180.84,AR 2019,55,Financial highlights
+operating_assets,2019,1258.50,AR 2019,55,Financial highlights
+paid_up,2019,1394.38,AR 2019,70,Paid-up capital note
+subscribed,2019,1720.34,AR 2019,70,USD 2 billion available less USD 279.66 million not yet subscribed
+authorized,2019,4000,AR 2019,70,
+approvals,2019,147.5,AR 2019,9,
+approvals_n,2019,11,AR 2019,8,"6 line of finance, 3 term finance and 2 institutional equity projects"
+disbursements,2019,220.0,AR 2019,9,
+cum_approvals,2019,6500,AR 2019,22,Around USD 6.5 billion
+cum_disbursements,2019,3400,AR 2019,22,Around USD 3.4 billion
+members,2019,55,AR 2019,5,"Shareholders: IsDB, 55 member countries and 5 public financial institutions"
+total_assets,2018,3070.83,AR 2018,76,
+total_liabilities,2018,2066.84,AR 2018,76,
+total_equity,2018,1003.99,AR 2018,76,Total members' equity
+net_income,2018,-325.59,AR 2018,77,Net loss
+opex,2018,43.92,AR 2018,77,"Staff costs, other administrative expenses and depreciation"
+liquid_assets,2018,1531.38,AR 2018,72,Financial highlights
+operating_assets,2018,1450.49,AR 2018,72,Financial highlights
+paid_up,2018,1310.93,AR 2018,105,Paid-up capital note
+subscribed,2018,1720.21,AR 2018,105,USD 2 billion available less USD 279.79 million not yet subscribed
+authorized,2018,4000,AR 2018,105,
+approvals,2018,483.2,AR 2018,15,The AR 2024 chart (page 29) shows 473.2
+approvals_n,2018,19,AR 2018,15,Plus one regional project
+disbursements,2018,538.4,AR 2024,29,Chart in the 2024 report; the AR 2019 chart (page 9) shows 538. The 2018 report gives no figure
+cum_approvals,2018,6400,AR 2018,11,Around USD 6.4 billion (gross)
+cum_disbursements,2018,3200,AR 2018,11,Exceeded USD 3.2 billion (gross)
+members,2018,54,AR 2018,23,"Shareholders: IsDB, 54 countries and 5 public financial institutions"
+total_assets,2017,3000.66,AR 2017,55,
+total_liabilities,2017,1938.15,AR 2017,55,
+total_equity,2017,1062.51,AR 2017,55,Total members' equity
+net_income,2017,-107.02,AR 2017,56,Net loss
+opex,2017,45.08,AR 2017,56,"Staff cost, other administrative expenses and depreciation"
+liquid_assets,2017,1296.63,AR 2017,52,Financial highlights
+operating_assets,2017,1537.88,AR 2017,52,Financial highlights (the 2018 report restates it as 1572.53)
+paid_up,2017,1047.41,AR 2017,80,Paid-up capital note
+subscribed,2017,1757.23,AR 2017,80,USD 2 billion available less USD 242.77 million not yet subscribed
+authorized,2017,4000,AR 2017,80,
+approvals,2017,930.8,AR 2017,11,The AR 2019 chart shows 936 and the AR 2024 chart 841.5
+approvals_n,2017,44,AR 2017,10,
+disbursements,2017,292,AR 2017,14,Excludes disbursements by funds under ICD management. The AR 2019 and AR 2024 charts show 299
+cum_approvals,2017,5890,AR 2017,12,USD 5.89 billion gross
+cum_disbursements,2017,2650,AR 2017,8,USD 2.65 billion
+members,2017,54,AR 2017,8,54 member countries
+total_assets,2016,2576.06,AR 2016,63,
+total_liabilities,2016,1552.50,AR 2016,63,
+total_equity,2016,1023.56,AR 2016,63,Total members' equity
+net_income,2016,20.09,AR 2016,64,15-month financial year (14 Oct 2015 to 31 Dec 2016)
+opex,2016,50.27,AR 2016,64,"15 months. Staff cost, other administrative expenses and depreciation"
+liquid_assets,2016,1265.66,AR 2016,58,Financial highlights (the 2017 report restates it as 841.56)
+operating_assets,2016,1122.79,AR 2016,58,Financial highlights
+paid_up,2016,882.37,AR 2016,84,Paid-up capital note
+subscribed,2016,1670.76,AR 2016,84,USD 2 billion available less USD 329.24 million not yet subscribed
+authorized,2016,4000,AR 2016,84,
+approvals,2016,824.42,AR 2016,14,15 months. The AR 2019 chart shows 764
+approvals_n,2016,38,AR 2016,10,15 months
+disbursements,2016,462.35,AR 2016,15,15 months. The AR 2019 chart shows 422
+cum_approvals,2016,4960,AR 2016,12,USD 4.96 billion gross
+cum_disbursements,2016,2400,AR 2016,13,Almost USD 2.4 billion
+members,2016,53,AR 2016,10,53 member countries
+total_assets,2015,1710.29,AR 2015,7,
+total_liabilities,2015,694.43,AR 2015,30,Total assets less members' equity; includes USD 683.55 million long-term borrowing
+total_equity,2015,1015.86,AR 2015,30,Total members' equity
+net_income,2015,20.51,AR 2015,7,
+opex,2015,36.36,AR 2015,29,Staff cost 26.51 + other administrative expenses 9.85
+liquid_assets,2015,436.50,AR 2015,7,Financial highlights (the 2016 report restates it as 450.05)
+operating_assets,2015,1121.77,AR 2015,7,Financial highlights (the 2016 report restates it as 1108.22)
+paid_up,2015,865.43,AR 2015,30,
+subscribed,2015,875.28,AR 2016,84,At 13 October 2015: USD 2 billion available less USD 1124.72 million not yet subscribed
+authorized,2015,4000,AR 2016,84,At 13 October 2015
+approvals,2015,686.5,AR 2015,7,The AR 2019 chart shows 631 for calendar 2015
+approvals_n,2015,34,AR 2015,8,
+disbursements,2015,289.51,AR 2015,7,
+cum_approvals,2015,4040,AR 2015,8,USD 4.04 billion gross
+cum_disbursements,2015,1960,AR 2015,8,USD 1.96 billion
+members,2015,52,AR 2015,3,"Shareholders: IDB, 52 countries and 5 public financial institutions"
+total_assets,2014,1522.07,AR 2014,61,
+total_liabilities,2014,553.16,AR 2014,61,
+total_equity,2014,968.91,AR 2014,61,Total members' equity
+net_income,2014,26.26,AR 2014,62,
+opex,2014,34.15,AR 2014,62,Staff cost 23.18 + other administrative expenses 10.97
+liquid_assets,2014,335.64,AR 2014,8,Financial highlights
+operating_assets,2014,1034.77,AR 2014,8,Financial highlights
+paid_up,2014,799.00,AR 2014,78,
+subscribed,2014,838.96,AR 2014,78,
+authorized,2014,2000,AR 2014,78,
+approvals,2014,525.7,AR 2014,8,The 2015 report restates it as 503.4
+approvals_n,2014,37,AR 2014,8,
+disbursements,2014,360.4,AR 2014,8,
+cum_approvals,2014,3440.84,AR 2014,37,Annex 1 grand total
+cum_disbursements,2014,1754.40,AR 2014,37,Annex 1 grand total
+members,2014,52,AR 2014,11,52 member countries
+total_assets,2013,1217.45,AR 2013,36,Financial summary
+total_liabilities,2013,323.99,AR 2013,36,
+total_equity,2013,893.46,AR 2013,36,
+net_income,2013,24.25,AR 2013,36,
+opex,2013,26.69,AR 2013,36,Staff costs 18.84 + other administrative expenses 7.85
+liquid_assets,2013,207.11,AR 2013,36,
+operating_assets,2013,873.59,AR 2014,8,Five-year highlights in the next report
+paid_up,2013,749.81,AR 2014,78,Comparative in the next report
+subscribed,2013,838.96,AR 2014,78,Comparative in the next report
+authorized,2013,2000,AR 2013,8,
+approvals,2013,429.65,AR 2013,7,31 new projects and 8 capital increases
+approvals_n,2013,31,AR 2013,7,New projects; 8 capital increases in existing equity come on top
+disbursements,2013,308.5,AR 2013,22,
+cum_approvals,2013,3000,AR 2013,7,"Over USD 3 billion"
+cum_disbursements,2013,1320,AR 2013,20,USD 1.32 billion
+members,2013,52,AR 2013,8,"Shareholders: IDB, 52 member countries and 5 public financial institutions"
+total_assets,2012,989.11,AR 2013,36,Comparative in the next report (no 1433H report supplied)
+total_liabilities,2012,218.88,AR 2013,36,Comparative in the next report
+total_equity,2012,770.23,AR 2013,36,Comparative in the next report
+net_income,2012,9.46,AR 2013,36,Comparative in the next report (the 2015 report restates it as 12.25)
+opex,2012,25.52,AR 2013,36,Staff costs 16.78 + other administrative expenses 8.74
+liquid_assets,2012,280.57,AR 2013,36,Comparative in the next report
+operating_assets,2012,574.97,AR 2014,8,Five-year highlights
+paid_up,2012,650.83,AR 2014,51,Five-year balance sheet
+approvals,2012,419.0,AR 2014,8,Five-year highlights
+approvals_n,2012,26,AR 2014,8,Five-year highlights
+disbursements,2012,112.4,AR 2013,22,
+total_assets,2011,844.75,AR 2011,37,
+total_liabilities,2011,155.44,AR 2011,37,
+total_equity,2011,689.31,AR 2011,37,Total members' equity
+net_income,2011,-32.64,AR 2011,38,Net loss after USD 33.6 million of provisions and impairment
+opex,2011,21.49,AR 2011,38,Staff cost 15.59 + other administrative expenses 5.90
+liquid_assets,2011,186.33,AR 2014,8,Five-year highlights
+operating_assets,2011,507.69,AR 2014,8,Five-year highlights
+paid_up,2011,565.82,AR 2011,55,
+subscribed,2011,806.64,AR 2011,55,
+authorized,2011,2000,AR 2011,55,
+approvals,2011,372.26,AR 2011,21,
+approvals_n,2011,18,AR 2014,8,Five-year highlights
+disbursements,2011,145.25,AR 2011,20,The 2014 report shows 142.45
+cum_approvals,2011,2170.64,AR 2011,19,
+cum_disbursements,2011,896.72,AR 2011,19,
+members,2011,51,AR 2011,9,"Shareholders: IDB, 51 member countries and 5 public financial institutions"
+total_assets,2010,717.07,AR 2011,37,Comparative in the next report (no 1431H report supplied)
+total_liabilities,2010,144.44,AR 2011,37,Comparative in the next report
+total_equity,2010,572.63,AR 2011,37,Comparative in the next report
+net_income,2010,8.19,AR 2011,38,Comparative in the next report
+opex,2010,15.85,AR 2011,38,Staff cost 10.45 + other administrative expenses 5.40
+liquid_assets,2010,184.64,AR 2014,8,Five-year highlights
+operating_assets,2010,406.97,AR 2014,8,Five-year highlights
+paid_up,2010,460.24,AR 2011,55,Comparative in the next report
+subscribed,2010,732.88,AR 2011,55,Comparative in the next report
+authorized,2010,2000,AR 2011,55,Comparative in the next report
+approvals,2010,235.6,AR 2014,8,Five-year highlights
+approvals_n,2010,16,AR 2014,8,Five-year highlights
+disbursements,2010,76.03,AR 2011,20,
+total_assets,2009,655.01,AR 2009,36,
+total_liabilities,2009,140.57,AR 2009,36,
+total_equity,2009,514.44,AR 2009,36,Total members' equity
+net_income,2009,20.10,AR 2009,38,
+opex,2009,11.73,AR 2009,33,Staff costs 7.44 + administrative expenses 4.29
+liquid_assets,2009,139.76,AR 2009,33,Financial highlights
+operating_assets,2009,386.80,AR 2009,33,Term financing 189.31 + equity investments 197.49
+paid_up,2009,401.64,AR 2009,51,
+subscribed,2009,728.35,AR 2009,51,
+authorized,2009,2000,AR 2009,51,
+approvals,2009,391.36,AR 2009,23,24 new projects and 4 capital increases
+approvals_n,2009,24,AR 2009,23,
+disbursements,2009,133.92,AR 2009,23,Chart values
+cum_approvals,2009,1562.67,AR 2009,23,
+cum_disbursements,2009,668.39,AR 2009,22,
+members,2009,49,AR 2009,10,"Shareholders: IDB, 49 member countries and 5 public financial institutions"
+total_assets,2008,472.81,AR 2009,36,Comparative in the next report (no 1429H report supplied)
+total_liabilities,2008,15.31,AR 2009,36,Comparative in the next report
+total_equity,2008,457.49,AR 2009,36,Comparative in the next report
+net_income,2008,25.39,AR 2009,38,Comparative in the next report
+opex,2008,8.30,AR 2009,33,Staff costs 5.63 + administrative expenses 2.67
+liquid_assets,2008,60.21,AR 2009,33,Comparative in the next report
+operating_assets,2008,326.01,AR 2009,33,Term financing 163.72 + equity investments 162.29
+paid_up,2008,357.36,AR 2009,51,Comparative in the next report
+subscribed,2008,442.58,AR 2009,51,Comparative in the next report
+authorized,2008,1000,AR 2009,51,Comparative in the next report
+approvals,2008,354.16,AR 2009,23,Table of approvals 1421H to 1430H
+approvals_n,2008,33,AR 2009,23,Table of approvals 1421H to 1430H
+disbursements,2008,140.78,AR 2009,23,Chart values; the highest year up to then
+cum_approvals,2008,1170,AR 2009,22,USD 1.17 billion
+cum_disbursements,2008,534.47,AR 2009,23,Chart values
+total_assets,2025,3249.61,AR 2025,88,Consolidated statement of financial position (Group)
+total_liabilities,2025,1977.35,AR 2025,88,Consolidated (Group)
+total_equity,2025,1272.26,AR 2025,88,Total members' equity (Group)
+net_income,2025,34.94,AR 2025,89,Net income for the year (Group)
+opex,2025,58.53,AR 2025,89,"Staff costs, other administrative expenses and depreciation"
+liquid_assets,2025,1509,AR 2025,80,Financial highlights (rounded)
+operating_assets,2025,1594,AR 2025,80,Financial highlights (rounded)
+paid_up,2025,1589.51,AR 2025,141,Note 21
+subscribed,2025,1720.34,AR 2025,141,USD 2 billion available less USD 279.67 million not yet subscribed
+authorized,2025,4000,AR 2025,141,
+approvals,2025,555.6,AR 2025,18,
+approvals_n,2025,22,AR 2025,17,
+cum_approvals,2025,7100,AR 2025,22,Approximately USD 7.1 billion
+cum_disbursements,2025,5600,AR 2025,22,More than USD 5.6 billion
+members,2025,56,AR 2025,12,"Shareholders: IsDB, 56 member countries and 5 public financial institutions"
+total_assets,2000,91.24,AR 2001,31,Comparative in the 1422H statement (read from the scan). First period: about 9 months from 8 July 2000
+total_liabilities,2000,0.45,AR 2001,31,Accounts payable and other liabilities
+total_equity,2000,90.79,AR 2001,31,Paid-up capital 88.13 + reserve 2.66
+net_income,2000,2.66,AR 2001,32,About 9 months (8 July 2000 to 25 March 2001)
+opex,2000,1.21,AR 2001,32,Staff cost 0.57 + administrative expenses 0.64
+paid_up,2000,88.13,AR 2001,31,
+subscribed,2000,500,AR 2000,9,"Authorized USD 1 billion, of which USD 500 million subscribed"
+authorized,2000,1000,AR 2000,9,
+approvals,2000,35.3,AR 2000,22,"5 operations. The table in the 1430H report (page 23) gives 7 projects, USD 35.29 million"
+approvals_n,2000,5,AR 2000,22,The table in the 1430H report gives 7
+disbursements,2000,0,AR 2009,23,No disbursement in the first period (chart of disbursements 1421H to 1430H)
+cum_approvals,2000,35.29,AR 2001,24,
+cum_disbursements,2000,0,AR 2009,23,
+members,2000,25,AR 2001,4,Countries that had ratified the Articles of Agreement
+total_assets,2001,194.34,AR 2001,31,Read from the scan
+total_liabilities,2001,8.02,AR 2001,31,
+total_equity,2001,186.32,AR 2001,31,Paid-up capital 179.27 + reserve 7.05
+net_income,2001,4.39,AR 2001,32,
+opex,2001,1.88,AR 2001,32,Staff cost 1.06 + administrative expenses 0.82
+paid_up,2001,179.27,AR 2001,31,
+subscribed,2001,500,AR 2001,7,USD 500 million available for subscription
+authorized,2001,1000,AR 2001,7,
+approvals,2001,37.20,AR 2001,24,
+approvals_n,2001,5,AR 2001,5,Five investment operations
+disbursements,2001,20.50,AR 2001,24,
+cum_approvals,2001,72.49,AR 2001,24,
+cum_disbursements,2001,20.50,AR 2001,24,
+members,2001,33,AR 2001,4,Countries that had ratified the Articles of Agreement
+total_assets,2002,277.41,AR 2002,32,
+total_liabilities,2002,2.82,AR 2002,32,
+total_equity,2002,274.59,AR 2002,32,Total members' equity
+net_income,2002,0.93,AR 2002,33,
+opex,2002,3.88,AR 2002,33,Staff cost 2.27 + administrative expenses 1.61
+paid_up,2002,266.60,AR 2002,32,
+subscribed,2002,500,AR 2002,8,USD 500 million available for subscription
+authorized,2002,1000,AR 2002,8,
+approvals,2002,63.57,AR 2002,25,
+approvals_n,2002,11,AR 2002,25,The table in the 1430H report gives 12
+disbursements,2002,30.38,AR 2002,29,Operational disbursement
+cum_approvals,2002,136.07,AR 2002,25,
+cum_disbursements,2002,49.49,AR 2003,5,Stated in the next report
+members,2002,36,AR 2002,5,Countries that had ratified the Articles of Agreement (47 had signed)
+total_assets,2003,284.98,AR 2003,29,Financial summary
+total_liabilities,2003,3.10,AR 2003,29,
+total_equity,2003,281.88,AR 2003,29,Total assets less total liabilities
+net_income,2003,2.50,AR 2003,29,
+opex,2003,4.64,AR 2003,29,Staff costs 2.99 + administrative expenses 1.65
+paid_up,2003,271.40,AR 2003,28,
+subscribed,2003,500,AR 2003,8,USD 500 million available for subscription
+authorized,2003,1000,AR 2003,8,
+approvals,2003,57.03,AR 2003,25,The table in the 1430H report gives 56.43
+approvals_n,2003,11,AR 2003,25,The table in the 1430H report gives 14
+disbursements,2003,24.79,AR 2003,5,Cumulative disbursement rose from 49.49 to 74.28 (page 28 says about USD 25 million)
+cum_approvals,2003,193.66,AR 2003,25,
+cum_disbursements,2003,74.28,AR 2003,5,
+members,2003,42,AR 2003,50,Countries that had ratified the Articles of Agreement
+total_assets,2004,314.31,AR 2005,17,Comparative in the next report (no 1425H report supplied); read from the scan
+total_liabilities,2004,2.45,AR 2005,17,Comparative in the next report
+total_equity,2004,311.86,AR 2005,17,Comparative in the next report
+net_income,2004,6.67,AR 2005,17,Comparative in the next report
+opex,2004,5.60,AR 2005,17,Staff cost 3.79 + administrative expenses 1.80
+liquid_assets,2004,138.84,AR 2005,17,Comparative in the next report
+operating_assets,2004,143.60,AR 2005,17,Term financing 76.05 + equity investments 67.55
+paid_up,2004,275.40,AR 2005,17,
+approvals,2004,107.43,AR 2009,23,Table of approvals 1421H to 1430H
+approvals_n,2004,18,AR 2009,23,Table of approvals 1421H to 1430H
+disbursements,2004,72.1,AR 2005,15,
+cum_approvals,2004,233.8,AR 2005,15,Excluding 11 cancelled projects
+cum_disbursements,2004,146,AR 2005,16,About USD 146 million
+total_assets,2005,320.36,AR 2005,17,Financial highlights; read from the scan
+total_liabilities,2005,8.73,AR 2005,17,
+total_equity,2005,311.63,AR 2005,17,
+net_income,2005,8.13,AR 2005,17,
+opex,2005,6.03,AR 2005,17,Staff cost 3.85 + administrative expenses 2.18
+liquid_assets,2005,124.35,AR 2005,17,
+operating_assets,2005,166.44,AR 2005,17,Term financing 98.86 + equity investments 67.58
+paid_up,2005,282.21,AR 2005,17,
+subscribed,2005,500,AR 2005,17,
+approvals,2005,117.4,AR 2005,15,The table in the 1430H report gives 159.84
+approvals_n,2005,22,AR 2005,15,"6 term financing, 8 equity, 6 corporate financing and 2 line of finance. The 1430H table gives 24"
+disbursements,2005,71.3,AR 2005,15,
+cum_approvals,2005,351.2,AR 2005,15,Excluding 12 cancelled projects
+cum_disbursements,2005,217.4,AR 2005,15,
+members,2005,44,AR 2005,29,Member countries in Appendix I (6 more had signed)
+total_assets,2006,367.59,AR 2007,17,Comparative in the next report (no 1427H report supplied)
+total_liabilities,2006,15.07,AR 2007,17,Comparative in the next report
+total_equity,2006,352.52,AR 2007,17,Comparative in the next report
+net_income,2006,16.74,AR 2007,17,Comparative in the next report
+opex,2006,6.32,AR 2007,17,Staff cost 4.72 + administrative expenses 1.60
+liquid_assets,2006,101.87,AR 2007,17,Comparative in the next report
+operating_assets,2006,246.32,AR 2007,17,Term financing 128.80 + equity investments 117.52
+paid_up,2006,300,AR 2007,4,Stated in the CEO letter of the next report
+approvals,2006,143.40,AR 2009,23,Table of approvals 1421H to 1430H. The 1428H highlights show 102.5
+approvals_n,2006,22,AR 2009,23,Table of approvals 1421H to 1430H
+disbursements,2006,107.48,AR 2007,17,The 1430H chart shows 106.21
+cum_approvals,2006,603.74,AR 2007,10,Gross (including cancelled projects)
+cum_disbursements,2006,323.73,AR 2009,23,Chart values
+total_assets,2007,420.47,AR 2007,17,Financial highlights; read from the scan
+total_liabilities,2007,21.17,AR 2007,17,
+total_equity,2007,399.30,AR 2007,17,
+net_income,2007,23.10,AR 2007,17,
+opex,2007,6.85,AR 2007,17,Staff cost 4.88 + administrative expenses 1.97
+liquid_assets,2007,109.22,AR 2007,17,
+operating_assets,2007,279.01,AR 2007,17,Term financing 141.65 + equity investments 137.36
+paid_up,2007,330,AR 2007,4,CEO letter
+subscribed,2007,500,AR 2007,5,USD 500 million available for subscription
+authorized,2007,1000,AR 2007,5,
+approvals,2007,200.09,AR 2007,10,24 new projects and 3 increases in existing equity. The 1430H table gives 213.42
+approvals_n,2007,24,AR 2007,10,New projects. The 1430H table gives 25
+disbursements,2007,74.09,AR 2007,10,The 1430H chart shows 69.97
+cum_approvals,2007,803.83,AR 2007,10,Gross (including cancelled projects)
+cum_disbursements,2007,399.34,AR 2007,10,
+members,2007,45,AR 2007,5,"Shareholders: IDB, 45 member countries and 5 public financial institutions"
