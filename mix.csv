@@ -1,0 +1,112 @@
+dimension,year,category,share,source,page,note
+region,2009,mena,53.68,AR 2009,27,Share computed from USD amounts (MENA 210.07 of 391.36)
+region,2009,global,25.55,AR 2009,27,Regional projects 100.00
+region,2009,eca,14.05,AR 2009,27,55.00
+region,2009,ssa,4.93,AR 2009,27,Sub-Saharan Africa 19.27 + West Africa 0.02
+region,2009,asia,1.79,AR 2009,27,South Asia 5.00 + East Asia and Pacific 2.00
+region,2011,mena,31,AR 2011,22,
+region,2011,asia,37,AR 2011,22,South Asia 23 + East Asia and Pacific 14
+region,2011,ssa,16,AR 2011,22,
+region,2011,eca,10,AR 2011,22,
+region,2011,global,6,AR 2011,22,Regional projects
+region,2013,global,34.9,AR 2013,22,Global projects
+region,2013,eca,34.1,AR 2013,22,
+region,2013,mena,16.8,AR 2013,22,
+region,2013,ssa,10.5,AR 2013,22,
+region,2013,asia,3.7,AR 2013,22,
+region,2014,ssa,48,AR 2014,12,Estimated shares
+region,2014,eca,21,AR 2014,12,
+region,2014,mena,18,AR 2014,12,
+region,2014,asia,13,AR 2014,12,
+region,2015,mena,27,AR 2015,6,Around 27 percent
+region,2015,ssa,22,AR 2015,6,
+region,2015,global,20,AR 2015,6,Regional projects
+region,2015,eca,18,AR 2015,6,
+region,2015,asia,13,AR 2015,6,
+region,2016,mena,23.4,AR 2016,15,15 months
+region,2016,ssa,20.6,AR 2016,15,
+region,2016,global,19.4,AR 2016,15,Regional/global
+region,2016,asia,18.3,AR 2016,15,
+region,2016,eca,18.3,AR 2016,15,CIS & Europe
+region,2017,eca,46,AR 2017,15,
+region,2017,mena,20,AR 2017,15,
+region,2017,asia,13,AR 2017,15,
+region,2017,global,11,AR 2017,15,Global and regional projects
+region,2017,ssa,10,AR 2017,15,
+region,2018,ssa,66.95,AR 2018,15,Share computed from USD amounts (SSA 323.5 of 483.2)
+region,2018,global,11.18,AR 2018,15,Regional/global 54.0
+region,2018,eca,10.66,AR 2018,15,51.5
+region,2018,asia,9.31,AR 2018,15,45.0
+region,2018,mena,1.90,AR 2018,15,9.2
+region,2019,asia,44,AR 2019,8,
+region,2019,ssa,23,AR 2019,8,
+region,2019,eca,20,AR 2019,8,
+region,2019,mena,13,AR 2019,8,
+region,2020,global,65.2,AR 2020,23,Global (multi-country) projects; includes the COVID-19 package
+region,2020,asia,15.7,AR 2020,23,
+region,2020,eca,14.7,AR 2020,23,
+region,2020,ssa,4.4,AR 2020,23,
+region,2021,mena,31.61,AR 2021,19,
+region,2021,asia,30.79,AR 2021,19,
+region,2021,ssa,29.39,AR 2021,19,
+region,2021,eca,6.16,AR 2021,19,
+region,2021,global,2.05,AR 2021,19,Global
+region,2022,ssa,46.20,AR 2022,16,
+region,2022,eca,34.79,AR 2022,16,
+region,2022,asia,13.31,AR 2022,16,
+region,2022,mena,5.71,AR 2022,16,
+region,2023,eca,34.86,AR 2023,17,
+region,2023,asia,24.53,AR 2023,17,
+region,2023,mena,20.71,AR 2023,17,
+region,2023,ssa,18.96,AR 2023,17,
+region,2023,global,0.94,AR 2023,17,Regional
+region,2024,eca,60.94,AR 2024,29,
+region,2024,ssa,15.69,AR 2024,29,
+region,2024,asia,15.08,AR 2024,29,
+region,2024,mena,8.30,AR 2024,29,
+region,2025,eca,47.86,AR 2025,20,
+region,2025,ssa,21.55,AR 2025,20,
+region,2025,mena,18.00,AR 2025,20,
+region,2025,asia,12.60,AR 2025,20,
+product,2011,equity,37.81,AR 2011,21,Share computed from USD amounts (equity 140.76 of 372.26)
+product,2011,lof,34.92,AR 2011,21,130.00
+product,2011,tf,27.27,AR 2011,21,Long-term 81.50 + murabaha 20.00
+product,2013,equity,50.9,AR 2013,22,
+product,2013,lof,18.8,AR 2013,22,
+product,2013,tf,30.3,AR 2013,22,Term finance 15.5 + corporate finance 14.8
+product,2014,lof,51.69,AR 2014,40,Share computed from USD amounts (LOF 271.7 of 525.6)
+product,2014,tf,32.82,AR 2014,40,172.5
+product,2014,equity,15.49,AR 2014,40,81.4
+product,2015,lof,50,AR 2015,11,
+product,2015,tf,25,AR 2015,11,
+product,2015,funds,17,AR 2015,11,Asset management products
+product,2015,equity,8,AR 2015,11,Institutional equity 5 + corporate equity 3
+product,2016,lof,48,AR 2016,14,15 months
+product,2016,tf,29,AR 2016,14,
+product,2016,funds,14,AR 2016,14,
+product,2016,equity,9,AR 2016,14,Institutional equity 8 + corporate equity 1
+product,2017,lof,62.7,AR 2017,14,
+product,2017,tf,36,AR 2017,14,
+product,2017,funds,0.9,AR 2017,14,
+product,2017,equity,0.4,AR 2017,14,Corporate equity
+product,2018,lof,86.71,AR 2018,15,Share computed from USD amounts (LOF 419.0 of 483.2)
+product,2018,tf,11.38,AR 2018,15,55.0
+product,2018,equity,1.90,AR 2018,15,Corporate equity 9.2
+product,2019,tf,44.07,AR 2019,8,Share computed from USD amounts (term finance 65.0 of 147.5)
+product,2019,lof,42.98,AR 2019,8,63.4
+product,2019,equity,12.95,AR 2019,8,Institutional equity 19.1
+product,2020,lof,83.2,AR 2020,23,
+product,2020,tf,12.4,AR 2020,23,
+product,2020,equity,4.4,AR 2020,23,Institutional equity
+product,2021,tf,50.08,AR 2021,19,
+product,2021,lof,43.51,AR 2021,19,
+product,2021,equity,6.40,AR 2021,19,Institutional equity
+product,2022,lof,66.16,AR 2022,16,
+product,2022,tf,33.84,AR 2022,16,
+product,2023,lof,76.06,AR 2023,18,
+product,2023,tf,22.66,AR 2023,18,
+product,2023,equity,1.28,AR 2023,18,
+product,2024,tf,50.98,AR 2024,29,
+product,2024,lof,49.02,AR 2024,29,
+product,2025,lof,71.56,AR 2025,17,Share computed from USD amounts (LOF 397.6 of 555.6)
+product,2025,tf,28.44,AR 2025,17,158.0
